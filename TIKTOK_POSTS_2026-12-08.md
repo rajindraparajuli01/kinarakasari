@@ -22,3 +22,15 @@ Caption:
 (दृश्यहरू एआई चित्रण हुन्।)
 
 #KinaRaKasari #UKStudy #NepaliStudents #बेलायत #विद्यार्थी #reels
+
+## 3. Hindi: Moon race (h_moon)
+File: day11/h_moon/tt_full.mp4
+Caption:
+🌕 चाँद पर पहले कौन पहुँचेगा? अमेरिका 2028 तक, चीन 2030 से पहले। और भारत का चंद्रयान-3 पहले ही दक्षिणी ध्रुव पर इतिहास रच चुका है!
+
+आपका जवाब: अमेरिका, चीन या भारत? 👇
+
+(कुछ दृश्य एआई चित्रण हैं।)
+Photo: NASA (public domain)
+
+#KinaRaKasari #Moon #Chandrayaan3 #ISRO #Artemis #reels
