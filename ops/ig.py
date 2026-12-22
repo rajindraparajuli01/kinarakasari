@@ -1,0 +1,52 @@
+# Instagram via Composio (ca_AVXA6jgHej3K). Images are hosted by Facebook (fbcdn URL of the FB post/photo), since free file hosts are down.
+# usage: python3 ig.py post <image_url> <caption_file> | story <image_url> | reel <video_url> <caption_file> | comment <media_id> "text" | flush
+import sys,json,subprocess,time,os
+B='https://backend.composio.dev/api/v3'; IG='ca_AVXA6jgHej3K'; D=os.path.dirname(os.path.abspath(__file__)); Q=f'{D}/state/ig_queue.json'
+def run(tool,args):
+    out=subprocess.run(['curl','-s','-m','300','-X','POST',f'{B}/tools/execute/{tool}','-H','Content-Type: application/json','-d',json.dumps({'connected_account_id':IG,'user_id':'kinarakasari','arguments':args})],capture_output=True,text=True).stdout
+    try: return json.loads(out)
+    except Exception: return {'raw':out[:300]}
+def gid(r):
+    d=r.get('data') or {}; d=d.get('response_data',d) if isinstance(d,dict) else d
+    return (d or {}).get('id') if isinstance(d,dict) else None
+def me():
+    r=run('INSTAGRAM_GET_USER_INFO',{'ig_user_id':'me'}); return gid(r)
+def publish(url,cap=None,kind='photo'):
+    u=me(); a={'ig_user_id':u}
+    if kind=='story': a.update(image_url=url,media_type='STORIES')
+    elif kind=='reel': a.update(video_url=url,media_type='REELS',caption=cap)
+    else: a.update(image_url=url,caption=cap)
+    cid=gid(run('INSTAGRAM_CREATE_MEDIA_CONTAINER',a))
+    if not cid: raise Exception('container failed')
+    time.sleep(60 if kind=='reel' else 10)
+    for k in range(6):
+        r=run('INSTAGRAM_CREATE_POST',{'ig_user_id':u,'creation_id':cid}); mid=gid(r)
+        if mid: return mid
+        time.sleep(30)
+    raise Exception('publish failed '+str(r)[:200])
+def comment(mid,text):
+    out=subprocess.run(['curl','-s','-m','60','-X','POST',f'{B}/tools/execute/proxy','-H','Content-Type: application/json','-d',json.dumps({'connected_account_id':IG,'user_id':'kinarakasari','endpoint':f'https://graph.instagram.com/v21.0/{mid}/comments','method':'POST','parameters':[{'name':'message','value':text,'type':'query'}]})],capture_output=True,text=True).stdout
+    try: return (json.loads(out).get('data') or {}).get('id')
+    except Exception: return None
+def load(): return json.load(open(Q)) if os.path.exists(Q) else {'last_feed':0,'queue':[],'done':[]}
+def save(s): os.makedirs(os.path.dirname(Q),exist_ok=True); json.dump(s,open(Q,'w'),ensure_ascii=False,indent=1)
+def flush():
+    s=load(); now=time.time()
+    for e in list(s['queue']):
+        if e['kind']!='story' and now-s['last_feed']<46*60: continue
+        try:
+            mid=publish(e['url'],e.get('caption'),e['kind'])
+            if e['kind']!='story':
+                s['last_feed']=time.time(); c=comment(mid,e['ig_comment']) if e.get('ig_comment') else None
+            else: c=None
+            s['done'].append(dict(name=e['name'],kind=e['kind'],media_id=mid,comment=c,at=int(time.time()))); s['queue'].remove(e); print('IG',e['name'],e['kind'],mid,'comment',c)
+        except Exception as ex: e['tries']=e.get('tries',0)+1; print('IG fail',e['name'],ex)
+        if e.get('tries',0)>=4 and e in s['queue']: s['queue'].remove(e)
+        save(s)
+    print('queue left',[(e['name'],e['kind']) for e in s['queue']], 'next feed in',max(0,int(46*60-(time.time()-s['last_feed']))//60),'min')
+if __name__=='__main__':
+    c=sys.argv[1]
+    if c=='flush': flush()
+    elif c=='comment': print(comment(sys.argv[2],sys.argv[3]))
+    elif c=='post': print(publish(sys.argv[2],open(sys.argv[3]).read()))
+    elif c=='story': print(publish(sys.argv[2],kind='story'))
