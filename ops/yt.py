@@ -2,7 +2,7 @@
 # usage: python3 yt.py whoami <ch> | video <ch> <mp4> <meta.json> | like <ch> <id> | comment <ch> <id> "text" | list <ch> [n]
 # meta.json: title, description, tags[], categoryId, publishAt (ISO, optional -> private+scheduled; else public), thumbnail (optional), playlist (optional), lang
 import sys,json,subprocess,os
-B='https://backend.composio.dev/api/v3'; CA={'kina':('ca_d-8-Meoksfjr','kinarakasari'),'gilded':('ca_bHZiQIr74lTd','gilded')}
+B='https://backend.composio.dev/api/v3'; CA={'kina':('ca_7T9VzQQCH3U6','kinarakasari'),'gilded':('ca_bHZiQIr74lTd','gilded')}
 G='https://www.googleapis.com'
 def proxy(ch,method,ep,body=None,params=None):
     ca,u=CA[ch]; req={'connected_account_id':ca,'user_id':u,'endpoint':ep,'method':method}
