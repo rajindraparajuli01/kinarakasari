@@ -33,10 +33,10 @@ def save(s): os.makedirs(os.path.dirname(Q),exist_ok=True); json.dump(s,open(Q,'
 def recent_caps():
     # captions (first 60 chars) of the latest Instagram posts, to never post the same item twice
     try:
-        u=me(); req={'connected_account_id':IG,'user_id':'kinarakasari','endpoint':f'https://graph.instagram.com/v21.0/{u}/media?fields=caption&limit=25','method':'GET'}
+        u=me(); req={'connected_account_id':IG,'user_id':'kinarakasari','endpoint':f'https://graph.instagram.com/v21.0/{u}/media?fields=id,caption&limit=25','method':'GET'}
         r=json.loads(subprocess.run(['curl','-s','-m','60','-X','POST',f'{B}/tools/execute/proxy','-H','Content-Type: application/json','-d',json.dumps(req)],capture_output=True,text=True).stdout)
-        return {(m.get('caption') or '')[:60] for m in r.get('data',{}).get('data',[])}
-    except Exception as ex: print('recent check failed',ex); return set()
+        return {(m.get('caption') or '')[:60]:m['id'] for m in r.get('data',{}).get('data',[])}
+    except Exception as ex: print('recent check failed',ex); return {}
 def flush():
     _q=json.load(open(Q)) if os.path.exists(Q) else {}
     if _q.get('hold_until',0)>time.time(): print('IG on hold (Instagram blocked actions) until',time.strftime('%d %b %H:%M UTC',time.gmtime(_q['hold_until']))); return
@@ -45,7 +45,8 @@ def flush():
     for e in list(s['queue']):
         if e['kind']!='story' and (fed or now-s['last_feed']<46*60): continue
         if e['kind']!='story' and (e.get('caption') or '')[:60] in recent:
-            print('IG already posted, dropping',e['name']); s['queue'].remove(e); save(s); continue
+            mid=recent[(e.get('caption') or '')[:60]]; c=comment(mid,e['ig_comment']) if e.get('ig_comment') and not e.get('commented') else None
+            s['done'].append(dict(name=e['name'],kind=e['kind'],media_id=mid,comment=c,at=int(time.time()))); print('IG already posted',e['name'],'comment',c); s['queue'].remove(e); save(s); continue
         if e['kind']!='story': fed=True; s['last_feed']=time.time(); save(s)   # one feed post per run, slot used even if the call errors
         try:
             mid=publish(e['url'],e.get('caption'),e['kind'])
@@ -53,7 +54,12 @@ def flush():
                 s['last_feed']=time.time(); c=comment(mid,e['ig_comment']) if e.get('ig_comment') else None
             else: c=None
             s['done'].append(dict(name=e['name'],kind=e['kind'],media_id=mid,comment=c,at=int(time.time()))); s['queue'].remove(e); print('IG',e['name'],e['kind'],mid,'comment',c)
-        except Exception as ex: e['tries']=e.get('tries',0)+1; print('IG fail',e['name'],ex)
+        except Exception as ex:
+            time.sleep(20); mid=recent_caps().get((e.get('caption') or '')[:60]) if e['kind']!='story' else None
+            if mid:   # Instagram often reports an error although the post was created
+                c=comment(mid,e['ig_comment']) if e.get('ig_comment') else None
+                s['done'].append(dict(name=e['name'],kind=e['kind'],media_id=mid,comment=c,at=int(time.time()))); s['queue'].remove(e); print('IG',e['name'],mid,'(posted despite error) comment',c)
+            else: e['tries']=e.get('tries',0)+1; print('IG fail',e['name'],ex)
         if e.get('tries',0)>=4 and e in s['queue']: s['queue'].remove(e)
         save(s)
     print('queue left',[(e['name'],e['kind']) for e in s['queue']], 'next feed in',max(0,int(46*60-(time.time()-s['last_feed']))//60),'min')
