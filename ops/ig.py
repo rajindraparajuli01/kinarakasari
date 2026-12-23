@@ -31,6 +31,8 @@ def comment(mid,text):
 def load(): return json.load(open(Q)) if os.path.exists(Q) else {'last_feed':0,'queue':[],'done':[]}
 def save(s): os.makedirs(os.path.dirname(Q),exist_ok=True); json.dump(s,open(Q,'w'),ensure_ascii=False,indent=1)
 def flush():
+    _q=json.load(open(Q)) if os.path.exists(Q) else {}
+    if _q.get('hold_until',0)>time.time(): print('IG on hold (Instagram blocked actions) until',time.strftime('%d %b %H:%M UTC',time.gmtime(_q['hold_until']))); return
     s=load(); now=time.time()
     for e in list(s['queue']):
         if e['kind']!='story' and now-s['last_feed']<46*60: continue
