@@ -30,12 +30,23 @@ def comment(mid,text):
     except Exception: return None
 def load(): return json.load(open(Q)) if os.path.exists(Q) else {'last_feed':0,'queue':[],'done':[]}
 def save(s): os.makedirs(os.path.dirname(Q),exist_ok=True); json.dump(s,open(Q,'w'),ensure_ascii=False,indent=1)
+def recent_caps():
+    # captions (first 60 chars) of the latest Instagram posts, to never post the same item twice
+    try:
+        u=me(); req={'connected_account_id':IG,'user_id':'kinarakasari','endpoint':f'https://graph.instagram.com/v21.0/{u}/media?fields=caption&limit=25','method':'GET'}
+        r=json.loads(subprocess.run(['curl','-s','-m','60','-X','POST',f'{B}/tools/execute/proxy','-H','Content-Type: application/json','-d',json.dumps(req)],capture_output=True,text=True).stdout)
+        return {(m.get('caption') or '')[:60] for m in r.get('data',{}).get('data',[])}
+    except Exception as ex: print('recent check failed',ex); return set()
 def flush():
     _q=json.load(open(Q)) if os.path.exists(Q) else {}
     if _q.get('hold_until',0)>time.time(): print('IG on hold (Instagram blocked actions) until',time.strftime('%d %b %H:%M UTC',time.gmtime(_q['hold_until']))); return
-    s=load(); now=time.time()
+    s=load(); now=time.time(); fed=False
+    recent=recent_caps()
     for e in list(s['queue']):
-        if e['kind']!='story' and now-s['last_feed']<46*60: continue
+        if e['kind']!='story' and (fed or now-s['last_feed']<46*60): continue
+        if e['kind']!='story' and (e.get('caption') or '')[:60] in recent:
+            print('IG already posted, dropping',e['name']); s['queue'].remove(e); save(s); continue
+        if e['kind']!='story': fed=True; s['last_feed']=time.time(); save(s)   # one feed post per run, slot used even if the call errors
         try:
             mid=publish(e['url'],e.get('caption'),e['kind'])
             if e['kind']!='story':
