@@ -13,7 +13,12 @@ def J(u): return json.loads(R(u))
 out,q=sys.argv[1],sys.argv[2]; n=int(sys.argv[3]) if len(sys.argv)>3 else 3; os.makedirs(out,exist_ok=True)
 slug=re.sub(r'[^a-z0-9]+','_',q.lower()).strip('_')
 api='https://commons.wikimedia.org/w/api.php?'+up.urlencode(dict(action='query',format='json',generator='search',gsrsearch=f'filetype:bitmap {q}',gsrnamespace=6,gsrlimit=30,prop='imageinfo',iiprop='url|size|extmetadata|mime',iiurlwidth=1920))
-pages=sorted(J(api).get('query',{}).get('pages',{}).values(),key=lambda p:p.get('index',99)); k=0
+for _t in range(4):
+    _d=J(api)
+    if (_d.get('error') or {}).get('code')!='cirrussearch-too-busy-error': break
+    print('search busy, waiting',flush=True); time.sleep(45)
+if _d.get('error'): sys.exit('wikimedia error: '+_d['error'].get('info',''))
+pages=sorted(_d.get('query',{}).get('pages',{}).values(),key=lambda p:p.get('index',99)); k=0
 for p in pages:
     ii=(p.get('imageinfo') or [{}])[0]; m=ii.get('extmetadata',{})
     lic=m.get('LicenseShortName',{}).get('value','')
