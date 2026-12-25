@@ -1,0 +1,45 @@
+# Publish one Kina Reel everywhere. usage: python3 reel.py <dir>/<name> "<comment>" "<2nd page comment>"
+# needs <name>.mp4, <name>_cap.txt and <name>_yt.json {title,description,tags}. YouTube Short (public) -> Facebook Reel -> Instagram Reel (queued, video hosted by Facebook) -> TikTok inbox draft.
+# Progress is saved in <name>_pub.json, so a re-run continues and never posts twice.
+import sys,json,os,subprocess,time
+D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); import yt,fb,ig
+P,C,XC=sys.argv[1:4]; name=os.path.basename(P); mp4=P+'.mp4'; cap=open(P+'_cap.txt').read(); SF=P+'_pub.json'
+st=json.load(open(SF)) if os.path.exists(SF) else {}
+def save(k,v): st[k]=v; json.dump(st,open(SF,'w')); print(k,v,flush=True)
+def curl(*a): return json.loads(subprocess.run(['curl','-s','-m','600',*a],capture_output=True).stdout or b'{}')
+def youtube():
+    m=json.load(open(P+'_yt.json'))
+    v=yt.resumable('kina',f'{yt.G}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{'snippet':{**m,'categoryId':'25','defaultLanguage':'ne','defaultAudioLanguage':'ne'},'status':{'privacyStatus':'public','selfDeclaredMadeForKids':False,'containsSyntheticMedia':True}},mp4,'video/mp4')
+    if not v.get('id'): raise Exception(json.dumps(v)[:300])
+    save('youtube',v['id'])
+    subprocess.run(['python3',f'{D}/yt.py','like','kina',v['id']]); subprocess.run(['python3',f'{D}/yt.py','comment','kina',v['id'],C])
+def facebook():
+    t=fb.token(); s=fb.post(f'{fb.PAGE}/video_reels',t,data={'upload_phase':'start'}); vid=s.get('video_id')
+    if not vid: raise Exception(json.dumps(s)[:300])
+    u=curl('-X','POST',s['upload_url'],'-H',f'Authorization: OAuth {t}','-H','offset: 0','-H',f'file_size: {os.path.getsize(mp4)}','--data-binary',f'@{mp4}')
+    f=fb.post(f'{fb.PAGE}/video_reels',t,data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':cap})
+    if not (u.get('success') and f.get('success')): raise Exception(json.dumps([u,f])[:300])
+    save('facebook',vid)
+def fb_engage():
+    t=fb.token(); vid=st['facebook']
+    for k in range(20):
+        i=fb.get(vid,t,fields='source,status,post_id')
+        if i.get('source') and (i.get('status') or {}).get('video_status')=='ready': break
+        time.sleep(15)
+    else: raise Exception('Facebook still processing')
+    s=ig.load(); s['queue'].append(dict(name=name+'_reel',kind='reel',url=i['source'],caption=cap,ig_comment=C)); ig.save(s); save('instagram','queued')
+    pid=f"{fb.PAGE}_{i['post_id']}" if i.get('post_id') else vid
+    for a in (['like',pid],['comment',pid,C],['xengage',pid,XC]): subprocess.run(['python3',f'{D}/fb.py',*a])
+def tiktok():
+    n=os.path.getsize(mp4)
+    r=curl('-X','POST',f'{yt.B}/tools/execute/proxy','-H','Content-Type: application/json','-d',json.dumps({'connected_account_id':'ca_A2PGEBaBQmHA','user_id':'kinarakasari','method':'POST','endpoint':'https://open.tiktokapis.com/v2/post/publish/inbox/video/init/','body':{'source_info':{'source':'FILE_UPLOAD','video_size':n,'chunk_size':n,'total_chunk_count':1}}}))
+    d=(r.get('data') or {}); d=d.get('data') or d
+    if not d.get('upload_url'): raise Exception(json.dumps(r)[:300])
+    c=subprocess.run(['curl','-s','-m','600','-o','/dev/null','-w','%{http_code}','-X','PUT',d['upload_url'],'-H','Content-Type: video/mp4','-H',f'Content-Range: bytes 0-{n-1}/{n}','--data-binary',f'@{mp4}'],capture_output=True,text=True).stdout
+    if c not in ('200','201'): raise Exception('TikTok upload HTTP '+c)
+    save('tiktok',d.get('publish_id'))
+for k,f in (('youtube',youtube),('facebook',facebook),('instagram',fb_engage),('tiktok',tiktok)):
+    if st.get(k): continue
+    try: f()
+    except (Exception,SystemExit) as e: print('FAILED',k,e,flush=True)
+ig.flush()

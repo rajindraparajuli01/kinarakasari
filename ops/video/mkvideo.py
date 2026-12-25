@@ -1,7 +1,9 @@
 # Lean narrated video engine (rebuilt 22 Dec). usage: python3 mkvideo.py <script.json> <out.mp4> [short|long] [en|ne]
 # script.json: {"brand":"gilded"|"kina","scenes":[{"text":narration,"big":on-screen text (optional),"img":path (optional),"stamp":credit (optional)}]}
+# A scene {"bumper":"intro"|"outro"} inserts the channel intro/outro clip there (see bumper.py).
 # Each scene: piper TTS -> slow zoom on the image (or a dark gradient card) + big caption + subtitle line. Output 1080x1920 (short) or 1920x1080 (long).
 import sys,json,os,subprocess,wave,tempfile,textwrap
+from bumper import bumper
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageEnhance
 H=os.path.dirname(os.path.abspath(__file__)); FD=os.path.join(H,'..','fonts')
 spec=json.load(open(sys.argv[1])); OUT=sys.argv[2]; FMT=sys.argv[3] if len(sys.argv)>3 else 'short'; LANG=sys.argv[4] if len(sys.argv)>4 else 'en'
@@ -41,6 +43,7 @@ def overlay(sc):
     return o
 parts=[]
 for i,sc in enumerate(spec['scenes']):
+    if sc.get('bumper'): parts.append(bumper(spec.get('brand','gilded'),sc['bumper'],W,Hh,f'{tmp}/v{i}.mp4')); continue
     a=f'{tmp}/a{i}.wav'; dur=tts(sc['text'],a)+0.35; im=bg(sc.get('img')); ov=overlay(sc); fr=f'{tmp}/f{i}'; os.makedirs(fr)
     n=int(dur*25); z0,z1=(1.0,1.08) if i%2==0 else (1.08,1.0)
     for k in range(0,n):

@@ -17,6 +17,8 @@ for k in (['long','short1','short2','short3'] if which=='all' else [which]):
         if c in cyc: f=next(cyc[c]); s['img']=f; s['stamp']=cred.get(os.path.basename(f),'Wikimedia Commons')
         if s.get('big') is None: s.pop('big',None)
         sc.append(s)
+    if k=='long': sc.insert(next((i for i,x in enumerate(sc) if x['text'].startswith('This is Day')),4),{'bumper':'intro'})   # after the cold-open hook
+    sc.append({'bumper':'outro'})
     json.dump({'brand':'gilded','label':'THE GILDED HOURGLASS','scenes':sc},open(f'{OUT}/{k}.json','w'),indent=1)
     env=dict(os.environ,TMPD=OUT,LS='1.30' if k=='long' else '1.12')
     subprocess.run(['python3',f'{H}/../video/mkvideo.py',f'{OUT}/{k}.json',f'{OUT}/{k}.tmp.mp4','long' if k=='long' else 'short','en'],env=env,check=True)
