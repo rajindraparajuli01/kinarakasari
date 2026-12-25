@@ -1,15 +1,6 @@
 {
- "last_feed": 1798220264.7702508,
- "queue": [
-  {
-   "name": "jreel_reel",
-   "kind": "reel",
-   "url": "https://scontent-iad6-1.xx.fbcdn.net/o1/v/t2/f2/m366/AQPnN_81nGq6qikQdLVv3gCMD1QI4UUx_zT_xxZku2rix3G48pYi6OEo4r3H963Fv8gfeT_vC30Q_vfC-N54zKMeTV3kb7sayK8hzXYK9rRKhw.mp4?_nc_cat=106&_nc_sid=5e9851&_nc_ht=scontent-iad6-1.xx.fbcdn.net&_nc_ohc=UR8B1H2lKawQ7kNvwF_hGlz&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5GQUNFQk9PSy4uQzMuNzIwLmRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHAiLCJ4cHZfYXNzZXRfaWQiOjE2NjQyMzE4ODg4MDcxNjgsImFzc2V0X2FnZV9kYXlzIjowLCJ2aV91c2VjYXNlX2lkIjoxMDEyNywiZHVyYXRpb25fcyI6NTIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=adf91d4d0b26bd5e&_nc_vs=HBksFQIYRWZiX2VwaGVtZXJhbC84NDU1MzhEREZGN0I0RjE2OEVEQURFNTE1RDYxNTFDMF9tdF8xX3ZpZGVvX2Rhc2hpbml0Lm1wNBUAAsgBEgAVAhhAZmJfcGVybWFuZW50LzhEQTAyOTlFMUY3QTRFQTBCOEUzMjQ3NjFFOTQzNDA1X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaAlPPohef0BRUCKAJDMywXQEoUeuFHrhQYGWRhc2hfaDI2NC1iYXNpYy1nZW4yXzcyMHARAHUCZZ6eAQA&_nc_gid=5YP4tGdnt1r7hJD7zoh9NQ&edm=APRAPSkEAAAA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_tpa=Q5bMBQJh3fXVm5sR9sJuwA45GblidkNJhOktCz0NkjiRRQaPI_CAsCva71g4xzpVwTauNpNj6EMVN_jI&_nc_enc=U3xbMPR0Z5lbfazAX4zrqfNuEQQqA_sS6DMfUPFli5J2glICn_keHKq_lEYDPIrLvEIgHsqz6FOhI1JaNA7HAt-0_QkjIt4K9OHMEqCMHdh4FPssFqoHWS20I4QU1J_SCFd0OrlV_IRQgIpU&oh=00_AQURDV7mlY0VMPOopZNjE7zZ58Vdoi1GQJ3dFS9M05zm-Q&oe=6B345B52&bitrate=526515&tag=dash_h264-basic-gen2_720p",
-   "caption": "🇯🇵 जापान जाने नयाँ बाटो खुलेको छ, तर अहिले कसैलाई पैसा नबुझाउनुहोस्। मन्त्रिपरिषद्ले नेपाल–जापान समझदारीपत्र स्वीकृत गरेको छ।\n\n✅ कम्तीमा १८ वर्ष पुगेको हुनुपर्नेछ\n✅ ए–१ तहको जापानी भाषा परीक्षा वा करिब १०० घण्टाको कक्षा चाहिनेछ\n⏳ दुवै देशको हस्ताक्षर हुन बाँकी छ\n⏳ शुल्क र क्षेत्र अझै तोकिएको छैन\n\nजापान जान चाहने साथीलाई पठाउनुहोस् 📲\n\nभिडियोमा प्रयोग गरिएको आवाज एआईबाट बनाइएको हो।\n📷 Photos (file): Fred Cherrygarden, CC BY-SA 4.0; Vitor Coelho Nisida, Public domain, via Wikimedia Commons\n\n#KinaRaKasari #Japan #ForeignEmployment #Nepal\n",
-   "ig_comment": "तपाईं जापान गए कुन काम गर्न चाहनुहुन्छ? 🇯🇵",
-   "tries": 1
-  }
- ],
+ "last_feed": 1798220819.7871609,
+ "queue": [],
  "done": [
   {
    "name": "🎬 हलिउड",
@@ -271,6 +262,13 @@
    "media_id": "18122066030100875",
    "comment": "18035054126877283",
    "at": 1798217595
+  },
+  {
+   "name": "jreel_reel",
+   "kind": "reel",
+   "media_id": "18000039089845507",
+   "comment": "18115008770524168",
+   "at": 1798220821
   }
  ],
  "hold_until": 1798034156.157859

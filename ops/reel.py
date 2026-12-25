@@ -1,5 +1,5 @@
 # Publish one Kina Reel everywhere. usage: python3 reel.py <dir>/<name> "<comment>" "<2nd page comment>"
-# needs <name>.mp4, <name>_cap.txt and <name>_yt.json {title,description,tags}. YouTube Short (public) -> Facebook Reel -> Instagram Reel (queued, video hosted by Facebook) -> TikTok inbox draft.
+# needs <name>.mp4, <name>_cap.txt and <name>_yt.json {title,description,tags}. YouTube Short (public) -> Facebook Reel -> Instagram Reel (queued, video hosted on qu.ax) -> TikTok inbox draft.
 # Progress is saved in <name>_pub.json, so a re-run continues and never posts twice.
 import sys,json,os,subprocess,time
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); import yt,fb,ig
@@ -27,7 +27,10 @@ def fb_engage():
         if i.get('source') and (i.get('status') or {}).get('video_status')=='ready': break
         time.sleep(15)
     else: raise Exception('Facebook still processing')
-    s=ig.load(); s['queue'].append(dict(name=name+'_reel',kind='reel',url=i['source'],caption=cap,ig_comment=C)); ig.save(s); save('instagram','queued')
+    # Instagram rejects Facebook's video links (status ERROR), so it gets the original file from a free host (link lasts ~30 days)
+    h=curl('-m','300','-F',f'files[]=@{mp4}','https://qu.ax/upload.php')
+    if not h.get('files'): raise Exception('qu.ax upload failed '+str(h)[:200])
+    s=ig.load(); s['queue'].append(dict(name=name+'_reel',kind='reel',url=f"https://qu.ax/x/{h['files'][0]['file_name']}.mp4",caption=cap,ig_comment=C)); ig.save(s); save('instagram','queued')
     pid=f"{fb.PAGE}_{i['post_id']}" if i.get('post_id') else vid
     for a in (['like',pid],['comment',pid,C],['xengage',pid,XC]): subprocess.run(['python3',f'{D}/fb.py',*a])
 def tiktok():

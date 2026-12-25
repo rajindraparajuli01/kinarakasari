@@ -1,4 +1,4 @@
-# Instagram via Composio (ca_AVXA6jgHej3K). Images are hosted by Facebook (fbcdn URL of the FB post/photo), since free file hosts are down.
+# Instagram via Composio (ca_AVXA6jgHej3K). Images (not videos: Instagram rejects fbcdn video) are hosted by Facebook (fbcdn URL of the FB post/photo), since free file hosts are down.
 # usage: python3 ig.py post <image_url> <caption_file> | story <image_url> | reel <video_url> <caption_file> | comment <media_id> "text" | flush
 import sys,json,subprocess,time,os
 B='https://backend.composio.dev/api/v3'; IG='ca_AVXA6jgHej3K'; D=os.path.dirname(os.path.abspath(__file__)); Q=f'{D}/state/ig_queue.json'
