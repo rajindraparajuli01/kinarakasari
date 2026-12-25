@@ -11,3 +11,4 @@ No secrets here: Composio auth is injected by the session proxy; Facebook Page t
 - reel.py <dir>/<name> "<comment>" "<2nd page comment>" — one Kina Reel to YouTube Shorts, FB Reels, IG Reels (queue) and TikTok inbox draft; re-run safe.
 - gilded/produce.py dayNN — renders long + 3 Shorts from gilded/dayNN/scripts.json into /home/user/gilded_out/dayNN.
 Setup on a fresh machine: pip install piper-tts; download piper voices en_US-ryan-high and ne_NP-google-medium from huggingface rhasspy/piper-voices into /home/user/voices.
+- TikTok drafts: always give the user, in chat, the steps (Inbox > notification > Next), caption with photo credits, settings (Everyone, comments on, AI-generated content on, cover) and a first comment.
