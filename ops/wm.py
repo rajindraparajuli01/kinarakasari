@@ -23,7 +23,7 @@ for p in pages:
     ii=(p.get('imageinfo') or [{}])[0]; m=ii.get('extmetadata',{})
     lic=m.get('LicenseShortName',{}).get('value','')
     if ii.get('mime')!='image/jpeg' or ii.get('width',0)<1920 or not re.search(r'CC BY|CC0|Public domain|PD',lic,re.I) or 'NC' in lic or 'ND' in lic: continue
-    art=html.unescape(re.sub('<[^>]+>','',m.get('Artist',{}).get('value','unknown'))).strip()
+    art=' '.join(html.unescape(re.sub('<[^>]+>','',m.get('Artist',{}).get('value','unknown'))).split())
     f=f'{out}/{slug}_{k}.jpg'
     for t in range(3):
         try: open(f,'wb').write(R(ii['thumburl'],120)); break
