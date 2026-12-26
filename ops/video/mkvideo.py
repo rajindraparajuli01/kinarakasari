@@ -1,5 +1,6 @@
 # Lean narrated video engine (rebuilt 22 Dec). usage: python3 mkvideo.py <script.json> <out.mp4> [short|long] [en|ne]
 # script.json: {"brand":"gilded"|"kina","scenes":[{"text":narration,"big":on-screen text (optional),"img":path (optional),"stamp":credit (optional)}]}
+# "img" may also be a .mp4 (AI animation, used when no real photo exists): played muted, slowed up to 2x to fill the scene, then held on its last frame.
 # A scene {"bumper":"intro"|"outro"} inserts the channel intro/outro clip there (see bumper.py).
 # Each scene: piper TTS -> slow zoom on the image (or a dark gradient card) + big caption + subtitle line. Output 1080x1920 (short) or 1920x1080 (long).
 import sys,json,os,subprocess,wave,tempfile,textwrap
@@ -23,6 +24,9 @@ def bg(img):
     im=Image.new('RGB',(int(W*1.15),int(Hh*1.15)),(14,12,10)); d=ImageDraw.Draw(im)
     for y in range(im.height): d.line((0,y,im.width,y),fill=(int(14+30*y/im.height),int(12+20*y/im.height),int(10+12*y/im.height)))
     return im
+def clip(v,dr):
+    os.makedirs(dr); subprocess.run(['ffmpeg','-v','error','-y','-i',v,'-vf',f'fps=25,scale={W}:{Hh}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{Hh}','-q:v','3',f'{dr}/%05d.jpg'],check=True)
+    return [f'{dr}/{x}' for x in sorted(os.listdir(dr))]
 def wrap(d,t,font,maxw):
     words=t.split(); lines=[]; cur=''
     for w in words:
@@ -44,14 +48,15 @@ def overlay(sc):
 parts=[]
 for i,sc in enumerate(spec['scenes']):
     if sc.get('bumper'): parts.append(bumper(spec.get('brand','gilded'),sc['bumper'],W,Hh,f'{tmp}/v{i}.mp4')); continue
-    a=f'{tmp}/a{i}.wav'; dur=tts(sc['text'],a)+0.35; im=bg(sc.get('img')); ov=overlay(sc); fr=f'{tmp}/f{i}'; os.makedirs(fr)
+    a=f'{tmp}/a{i}.wav'; dur=tts(sc['text'],a)+0.35; cl=clip(sc['img'],f'{tmp}/c{i}') if (sc.get('img') or '').endswith('.mp4') else None; im=None if cl else bg(sc.get('img')); ov=overlay(sc); fr=f'{tmp}/f{i}'; os.makedirs(fr)
     n=int(dur*25); z0,z1=(1.0,1.08) if i%2==0 else (1.08,1.0)
     for k in range(0,n):
+        if cl: f=Image.open(cl[min(len(cl)-1,int(k*max(.5,min(1,len(cl)/n))))]).convert('RGBA'); f.alpha_composite(ov); f.convert('RGB').save(f'{fr}/{k:05d}.jpg',quality=88); continue
         z=z0+(z1-z0)*k/max(1,n-1); cw,ch=int(im.width/z/1.15*1.0),int(im.height/z/1.15*1.0)
         x=(im.width-cw)//2; y=(im.height-ch)//2; f=im.crop((x,y,x+cw,y+ch)).resize((W,Hh),Image.BILINEAR).convert('RGBA'); f.alpha_composite(ov); f.convert('RGB').save(f'{fr}/{k:05d}.jpg',quality=88)
     v=f'{tmp}/v{i}.mp4'
     subprocess.run(['ffmpeg','-v','error','-y','-framerate','25','-i',f'{fr}/%05d.jpg','-i',a,'-af','apad','-t',f'{dur:.2f}','-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-ar','44100','-ac','2',v],check=True)
-    subprocess.run(['rm','-rf',fr]); parts.append(v); print('scene',i,round(dur,1),flush=True)
+    subprocess.run(['rm','-rf',fr,f'{tmp}/c{i}']); parts.append(v); print('scene',i,round(dur,1),flush=True)
 open(f'{tmp}/l.txt','w').write(''.join(f"file '{p}'\n" for p in parts))
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',f'{tmp}/l.txt','-c','copy','-movflags','+faststart',OUT],check=True)
 print('DONE',OUT,subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',OUT],capture_output=True,text=True).stdout.strip())
