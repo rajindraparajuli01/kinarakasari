@@ -1,0 +1,425 @@
+{
+ "long": [
+  {
+   "text": "In 1859, searchers in the Arctic found the remains of a sailor lying alone.",
+   "big": "1859",
+   "cat": "arctic"
+  },
+  {
+   "text": "In his belongings were papers with a name on them: Harry Peglar.",
+   "big": "HARRY PEGLAR",
+   "cat": "note"
+  },
+  {
+   "text": "But his clothes were wrong.",
+   "big": "WRONG CLOTHES",
+   "cat": "card"
+  },
+  {
+   "text": "They belonged to a man of a different rank. So who was he really?",
+   "big": "WHO WAS HE?",
+   "cat": "card"
+  },
+  {
+   "text": "This is Day 29 of our Mystery series: the sailor in the wrong uniform.",
+   "big": "THE WRONG UNIFORM",
+   "cat": "ships"
+  },
+  {
+   "text": "The story begins in 1845, with two British ships: Erebus and Terror.",
+   "big": "1845",
+   "cat": "ships"
+  },
+  {
+   "text": "Their commander was Sir John Franklin, an experienced polar explorer.",
+   "big": "SIR JOHN FRANKLIN",
+   "cat": "franklin"
+  },
+  {
+   "text": "Their goal was the Northwest Passage, a sea route across the top of North America.",
+   "big": "THE NORTHWEST PASSAGE",
+   "cat": "map"
+  },
+  {
+   "text": "It promised a shorter way between Europe and Asia.",
+   "cat": "map"
+  },
+  {
+   "text": "One hundred and twenty nine men sailed into the ice.",
+   "big": "129 MEN",
+   "cat": "ships"
+  },
+  {
+   "text": "Not one of them came home.",
+   "big": "NO SURVIVORS",
+   "cat": "arctic"
+  },
+  {
+   "text": "For years, nobody in Britain knew what had happened.",
+   "cat": "arctic"
+  },
+  {
+   "text": "Search ships were sent, one after another.",
+   "big": "THE SEARCH",
+   "cat": "ships"
+  },
+  {
+   "text": "Then, in 1859, a search party reached a lonely point on King William Island.",
+   "big": "KING WILLIAM ISLAND",
+   "cat": "map"
+  },
+  {
+   "text": "There they found a short note, left by the expedition itself.",
+   "big": "THE NOTE",
+   "cat": "note"
+  },
+  {
+   "text": "It had been written in two parts, almost a year apart.",
+   "cat": "note"
+  },
+  {
+   "text": "The first message, from May 1847, sounded calm. It said that all was well.",
+   "big": "ALL WELL",
+   "cat": "note"
+  },
+  {
+   "text": "The second, written around the edges in April 1848, did not.",
+   "big": "APRIL 1848",
+   "cat": "note"
+  },
+  {
+   "text": "Franklin was dead. He had died on the eleventh of June, 1847.",
+   "big": "11 JUNE 1847",
+   "cat": "franklin"
+  },
+  {
+   "text": "Twenty four men had already been lost.",
+   "big": "24 LOST",
+   "cat": "arctic"
+  },
+  {
+   "text": "The two ships had been trapped in the ice for nearly two years.",
+   "big": "TRAPPED",
+   "cat": "ships"
+  },
+  {
+   "text": "So the remaining one hundred and five men abandoned them, and started to walk.",
+   "big": "105 MEN WALKED",
+   "cat": "arctic"
+  },
+  {
+   "text": "They dragged boats on sleds along a frozen coast, hoping to reach safety in the south.",
+   "cat": "arctic"
+  },
+  {
+   "text": "None of them survived the journey.",
+   "big": "NONE SURVIVED",
+   "cat": "arctic"
+  },
+  {
+   "text": "Inuit families had seen some of these men. Their accounts were passed down for generations.",
+   "big": "THE INUIT KNEW",
+   "cat": "arctic"
+  },
+  {
+   "text": "For a long time, many people in Britain did not listen.",
+   "cat": "card"
+  },
+  {
+   "text": "But when the ships were finally found, Inuit knowledge had helped lead the way.",
+   "cat": "map"
+  },
+  {
+   "text": "Erebus was located in 2014. Terror was located in 2016.",
+   "big": "2014 AND 2016",
+   "cat": "ships"
+  },
+  {
+   "text": "On land, scattered along the route, searchers had found bones, boats, spoons and buttons.",
+   "cat": "relics"
+  },
+  {
+   "text": "Almost none of the remains could be matched to a name.",
+   "big": "NO NAMES",
+   "cat": "card"
+  },
+  {
+   "text": "Except, perhaps, one.",
+   "cat": "card"
+  },
+  {
+   "text": "The lone sailor carried a seaman's certificate that belonged to Harry Peglar.",
+   "big": "THE CERTIFICATE",
+   "cat": "note"
+  },
+  {
+   "text": "With it were some of the only written papers ever recovered from the expedition.",
+   "big": "THE PEGLAR PAPERS",
+   "cat": "note"
+  },
+  {
+   "text": "They contained poetry, and what seem to be descriptions of events on the journey.",
+   "cat": "note"
+  },
+  {
+   "text": "Peglar was captain of the foretop on Terror. He was a petty officer in charge of men who worked the sails.",
+   "big": "CAPTAIN OF THE FORETOP",
+   "cat": "ships"
+  },
+  {
+   "text": "But the man on the ground was dressed like a steward, a servant on board.",
+   "big": "DRESSED AS A STEWARD",
+   "cat": "card"
+  },
+  {
+   "text": "So people asked a simple question.",
+   "cat": "card"
+  },
+  {
+   "text": "Was this really Peglar? Or had Peglar handed his papers to a friend to carry home?",
+   "big": "PEGLAR, OR A FRIEND?",
+   "cat": "card"
+  },
+  {
+   "text": "The question stayed open for one hundred and sixty six years.",
+   "big": "166 YEARS",
+   "cat": "arctic"
+  },
+  {
+   "text": "Then came a team led by Doctor Douglas Stenton of the University of Waterloo, in Canada.",
+   "big": "THE DNA TEAM",
+   "cat": "lab"
+  },
+  {
+   "text": "They extracted DNA from the remains, at a laboratory at Lakehead University.",
+   "cat": "lab"
+  },
+  {
+   "text": "Then they searched for living relatives, through unbroken family lines.",
+   "big": "LIVING RELATIVES",
+   "cat": "lab"
+  },
+  {
+   "text": "They tested the descendants of the stewards who might have been wearing those clothes.",
+   "cat": "lab"
+  },
+  {
+   "text": "None of them was the answer.",
+   "big": "NOT A STEWARD",
+   "cat": "card"
+  },
+  {
+   "text": "The match was Harry Peglar himself.",
+   "big": "IT WAS PEGLAR",
+   "cat": "note"
+  },
+  {
+   "text": "The papers had told the truth all along.",
+   "cat": "note"
+  },
+  {
+   "text": "His identification was published in May 2026.",
+   "big": "MAY 2026",
+   "cat": "lab"
+  },
+  {
+   "text": "But that leaves a new question. Why was he wearing a steward's clothes?",
+   "big": "WHY THE CLOTHES?",
+   "cat": "card"
+  },
+  {
+   "text": "One possibility is that he had been reduced in rank during the voyage.",
+   "big": "REDUCED IN RANK?",
+   "cat": "card"
+  },
+  {
+   "text": "A curator at Royal Museums Greenwich says that now seems clear, and that his earlier naval record included trouble over his conduct.",
+   "cat": "card"
+  },
+  {
+   "text": "But no document found so far tells us exactly what happened.",
+   "big": "NO PROOF YET",
+   "cat": "note"
+  },
+  {
+   "text": "Peglar was not the only sailor to get his name back.",
+   "cat": "card"
+  },
+  {
+   "text": "The same team identified three men from Erebus: William Orren, David Young and John Bridgens.",
+   "big": "THREE MORE NAMES",
+   "cat": "ships"
+  },
+  {
+   "text": "Young had joined the expedition at only seventeen.",
+   "big": "AGED 17",
+   "cat": "ships"
+  },
+  {
+   "text": "Bridgens turned out to be a distant relative of a journalist who works for the BBC today.",
+   "big": "A FAMILY LINK",
+   "cat": "card"
+  },
+  {
+   "text": "That makes six sailors identified by DNA so far.",
+   "big": "6 IDENTIFIED",
+   "cat": "lab"
+  },
+  {
+   "text": "More than a hundred others are still without a name on their grave.",
+   "cat": "arctic"
+  },
+  {
+   "text": "And the biggest mystery is still there.",
+   "cat": "arctic"
+  },
+  {
+   "text": "Why did one hundred and five men leave their ships, and walk into the ice?",
+   "big": "WHY DID THEY LEAVE?",
+   "cat": "arctic"
+  },
+  {
+   "text": "Hunger, illness and cold have all been suggested. No single answer has been proven.",
+   "cat": "relics"
+  },
+  {
+   "text": "Here is what we know.",
+   "big": "WHAT WE KNOW",
+   "cat": "card"
+  },
+  {
+   "text": "Two ships sailed for the Northwest Passage in 1845, with one hundred and twenty nine men on board.",
+   "cat": "ships"
+  },
+  {
+   "text": "Every one of them was lost.",
+   "cat": "arctic"
+  },
+  {
+   "text": "In 2026, DNA proved that the sailor in the wrong uniform really was Harry Peglar.",
+   "cat": "note"
+  },
+  {
+   "text": "Why he was dressed that way, and why the ships were abandoned, are still open questions.",
+   "big": "STILL OPEN",
+   "cat": "ships"
+  },
+  {
+   "text": "What do you think happened to Harry Peglar on that last voyage? Tell me in the comments.",
+   "cat": "ships"
+  },
+  {
+   "text": "And if you like real mysteries told carefully, subscribe for the next case.",
+   "big": "SUBSCRIBE",
+   "cat": "card"
+  }
+ ],
+ "short1": [
+  {
+   "text": "He died in the wrong uniform. It took 166 years to prove his name.",
+   "big": "HARRY PEGLAR",
+   "cat": "note"
+  },
+  {
+   "text": "In his belongings were papers with a name on them: Harry Peglar.",
+   "big": "HARRY PEGLAR",
+   "cat": "note"
+  },
+  {
+   "text": "But the man on the ground was dressed like a steward, a servant on board.",
+   "big": "DRESSED AS A STEWARD",
+   "cat": "card"
+  },
+  {
+   "text": "Was this really Peglar? Or had Peglar handed his papers to a friend to carry home?",
+   "big": "PEGLAR, OR A FRIEND?",
+   "cat": "card"
+  },
+  {
+   "text": "The match was Harry Peglar himself.",
+   "big": "IT WAS PEGLAR",
+   "cat": "note"
+  },
+  {
+   "text": "But that leaves a new question. Why was he wearing a steward's clothes?",
+   "big": "WHY THE CLOTHES?",
+   "cat": "card"
+  },
+  {
+   "text": "Full story on the channel.",
+   "cat": "card"
+  }
+ ],
+ "short2": [
+  {
+   "text": "129 men sailed into the ice. Not one came home.",
+   "big": "1845",
+   "cat": "ships"
+  },
+  {
+   "text": "The story begins in 1845, with two British ships: Erebus and Terror.",
+   "big": "1845",
+   "cat": "ships"
+  },
+  {
+   "text": "The two ships had been trapped in the ice for nearly two years.",
+   "big": "TRAPPED",
+   "cat": "ships"
+  },
+  {
+   "text": "So the remaining one hundred and five men abandoned them, and started to walk.",
+   "big": "105 MEN WALKED",
+   "cat": "arctic"
+  },
+  {
+   "text": "None of them survived the journey.",
+   "big": "NONE SURVIVED",
+   "cat": "arctic"
+  },
+  {
+   "text": "Why did one hundred and five men leave their ships, and walk into the ice?",
+   "big": "WHY DID THEY LEAVE?",
+   "cat": "arctic"
+  },
+  {
+   "text": "Full story on the channel.",
+   "cat": "arctic"
+  }
+ ],
+ "short3": [
+  {
+   "text": "The note said all was well. A year later, 24 men were dead.",
+   "big": "THE NOTE",
+   "cat": "note"
+  },
+  {
+   "text": "There they found a short note, left by the expedition itself.",
+   "big": "THE NOTE",
+   "cat": "note"
+  },
+  {
+   "text": "The first message, from May 1847, sounded calm. It said that all was well.",
+   "big": "ALL WELL",
+   "cat": "note"
+  },
+  {
+   "text": "The second, written around the edges in April 1848, did not.",
+   "big": "APRIL 1848",
+   "cat": "note"
+  },
+  {
+   "text": "Franklin was dead. He had died on the eleventh of June, 1847.",
+   "big": "11 JUNE 1847",
+   "cat": "franklin"
+  },
+  {
+   "text": "So the remaining one hundred and five men abandoned them, and started to walk.",
+   "big": "105 MEN WALKED",
+   "cat": "arctic"
+  },
+  {
+   "text": "Full story on the channel.",
+   "cat": "arctic"
+  }
+ ]
+}

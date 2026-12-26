@@ -1,0 +1,18 @@
+# Publish one Kina post everywhere. usage: python3 pub.py <dir>/<name> "<kina FB comment>" "<second page comment>" "<IG comment>"
+# needs <name>.json spec, <name>_cap.txt; renders with kpost.py, posts FB feed + story, engagement, queues IG (feed + story) and flushes the IG queue.
+import sys,json,subprocess,os,time,re
+D=os.path.dirname(os.path.abspath(__file__)); P,KC,XC,IC=sys.argv[1:5]; name=os.path.basename(P)
+sh=lambda *a: subprocess.run(['python3',*a],capture_output=True,text=True).stdout.strip()
+print(sh(f'{D}/kpost.py',P+'.json',P))
+o=''
+for k in range(6):
+    o=sh(f'{D}/fb.py','photonow',P+'.jpg',P+'_cap.txt'); print(o[:120])
+    if re.search(r'posted \d+_\d+',o): break
+    time.sleep(60)
+pid=re.search(r'posted (\d+_\d+)',o).group(1)
+st=sh(f'{D}/fb.py','story',P+'_story.jpg'); print(st[:100]); su=re.search(r'https://\S+',st); print(sh(f'{D}/fb.py','like',pid)); print(sh(f'{D}/fb.py','comment',pid,KC)[:80]); print(sh(f'{D}/fb.py','xengage',pid,XC)[:160])
+url=sh(f'{D}/fb.py','imgurl',pid)
+sys.path.insert(0,D); import ig
+s=ig.load(); s['queue'].append(dict(name=name,kind='photo',url=url,caption=open(P+'_cap.txt').read(),ig_comment=IC,story=su and su[0])); ig.save(s)
+L=f'{D}/state/engagement_log.json'; d=json.load(open(L)) if os.path.exists(L) else {'fb':{},'ig':{},'yt':{}}; d['fb'][pid]={'like':1,'comment':1,'x':1,'name':name,'at':int(time.time())}; json.dump(d,open(L,'w'),ensure_ascii=False,indent=1)
+ig.flush()

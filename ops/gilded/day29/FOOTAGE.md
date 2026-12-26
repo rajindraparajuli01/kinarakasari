@@ -1,0 +1,2 @@
+Categories: ships "Category:HMS Terror (ship, 1813)|HMS Erebus Terror painting" · arctic "Category:King William Island|Arctic sea ice Nunavut" · franklin "Category:John Franklin" · map "Franklin expedition map|Northwest Passage map" · note "Victory Point note|Franklin expedition note 1848" · relics "Franklin expedition relics" · lab "DNA laboratory" (reuse day28 lab_*) · card.
+Avoid photos of remains, mummies and graves of the crew. Clips day28 paper_0/code_0 fit "note" if no photo is found. Sources: see build.py.
