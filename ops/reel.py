@@ -53,15 +53,16 @@ def fb_wait():
 def long_engage(): engage(fb_wait()); save('engaged',True)
 def instagram():   # Instagram fetches the file from a public link: Facebook's links are refused, so it takes the copy in our Buffer account ("?f=.mp4" only tells ig.py that it is a video)
     a=buffer('query($i:PostInput!){post(input:$i){assets{source thumbnail}}}',i={'id':st['tiktok']})['post']['assets'][0]; u=a['source']+'?f=.mp4'
-    ig.add(dict(name=name+'_reel',cover=a['thumbnail'] or None,kind='reel',url=u,caption=cap,ig_comment=C,story=u)); save('instagram','queued')
+    ig.add(dict(name=name+'_reel',cover=a['thumbnail'] or None,kind='reel',url=u,caption=cap,ig_comment=C,**({'story':u} if seconds()<=60 else {}))); save('instagram','queued')   # Instagram stories stop at 60 s
 def buffer(query,**v):
     r=curl('-X','POST','https://api.buffer.com','-H','Content-Type: application/json','-d',json.dumps({'query':query,'variables':v}))
     if r.get('errors') or not r.get('data'): raise Exception('Buffer '+json.dumps(r)[:300])
     return r['data']
 def tt_posted(): return next((n['node']['id'] for n in buffer('query($i:PostsInput!){posts(input:$i,first:15){edges{node{id text status}}}}',i={'organizationId':BUF_ORG,'filter':{'channelIds':[BUF_TIKTOK]}})['posts']['edges'] if n['node']['status']!='error' and fb.key(n['node']['text'])==fb.key(cap)),None)
+def seconds(): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',mp4],capture_output=True,text=True,check=True).stdout)
 def shrink(limit):   # Buffer takes 100 MB in one upload, the TikTok inbox 64 MB
     if os.path.getsize(mp4)<=limit: return mp4
-    o=P+'_small.mp4'; s=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',mp4],capture_output=True,text=True,check=True).stdout); r=int(limit*.93*8/s)-192000
+    o=P+'_small.mp4'; r=int(limit*.93*8/seconds())-192000
     subprocess.run(['ffmpeg','-v','error','-y','-i',mp4,'-c:v','libx264','-preset','medium','-b:v',str(r),'-maxrate',str(int(r*1.4)),'-bufsize',str(r*2),'-c:a','aac','-b:a','192k','-movflags','+faststart',o],check=True)
     if os.path.getsize(o)>limit: raise Exception('video still too big for TikTok')
     return o

@@ -31,7 +31,7 @@ sent=[]; m['fb'].get=lambda *a,**k:{'data':[{'id':'9','description':'caption one
 m['yt_posted']=lambda t:'v1'; yt.resumable=lambda *a:sent.append(1); m['subprocess']=types.SimpleNamespace(run=lambda *a,**k:None); m['youtube']()
 m['tt_posted']=lambda:'p1'; m['tt_send']=lambda b:sent.append(1); m['tiktok_draft']=lambda:sent.append(1); m['buffer']=lambda *a,**k:{'post':{'status':'sent','externalLink':'l'}}; m['tiktok']()
 assert not sent and m['st']=={'facebook':'9','youtube':'v1','tiktok':'p1'},(sent,m['st'])
-m['buffer']=lambda *a,**k:{'post':{'assets':[{'source':'https://s/x','thumbnail':''}]}}; m['ig'].add=lambda e:sent.append(e); m['instagram'](); assert sent.pop()['story'].endswith('.mp4') and m['st']['instagram']=='queued'
+m['buffer']=lambda *a,**k:{'post':{'assets':[{'source':'https://s/x','thumbnail':''}]}}; m['ig'].add=lambda e:sent.append(e); m['seconds']=lambda:66; m['instagram'](); assert 'story' not in sent.pop(); m['seconds']=lambda:40; m['instagram'](); assert sent.pop()['story'].endswith('.mp4') and m['st']['instagram']=='queued'
 # long bulletin with publishAt: YouTube goes up private + planned, everything else waits for the time and then runs once
 def plan(sec): real_open(P+'_yt.json','w').write(json.dumps({'title':'title two','publishAt':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(time.time()+sec))}))
 loop=real_open(D+'/reel.py').read(); loop=loop[loop.index("\nfor "):]; ran=[]; metas=[]; os.path.exists(P+'_pub.json') and os.remove(P+'_pub.json'); m['st'].clear(); m['LONG']=True; real_open(P+'_thumb.jpg','w').close()
@@ -39,6 +39,6 @@ m['yt_posted']=lambda t:None; yt.resumable=lambda ch,ep,meta,*a:(meta and metas.
 for k,f in (('facebook','facebook_long'),('tiktok','tiktok'),('engaged','long_engage'),('yt_engaged','yt_long_engage')): m[f]=lambda k=k:(ran.append(k),m['save'](k,1))
 plan(5400); exec(loop,m); assert metas[0]['status']['privacyStatus']=='private' and 'publishAt' in metas[0]['status'] and 'publishAt' not in metas[0]['snippet'] and not ran,(metas,ran)
 plan(-5); exec(loop,m); exec(loop,m); assert ran==['yt_engaged','facebook','tiktok','engaged'] and len(metas)==1,(ran,metas); m['LONG']=False
-m['subprocess']=subprocess; subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i','testsrc2=s=1080x1920:r=25:d=6','-f','lavfi','-i','sine=d=6','-b:v','12M',P+'.mp4'],check=True)
+exec(r[r.index('def seconds'):r.index('def shrink')],m); m['subprocess']=subprocess; subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i','testsrc2=s=1080x1920:r=25:d=6','-f','lavfi','-i','sine=d=6','-b:v','12M',P+'.mp4'],check=True)
 assert os.path.getsize(P+'.mp4')>3_000_000 and os.path.getsize(m['shrink'](3_000_000))<=3_000_000
 print('all posting checks passed')
