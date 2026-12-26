@@ -14,12 +14,12 @@ for k in (['long','short1','short2','short3'] if which=='all' else [which]):
     sc=[]
     for s in S[k]:
         s=dict(s); c=s.pop('cat','card')
-        if c in cyc: f=next(cyc[c]); s['img']=f; s['stamp']='AI animation' if f.endswith('.mp4') else cred.get(os.path.basename(f),'Wikimedia Commons')
+        if c in cyc: s['img']=list(dict.fromkeys(next(cyc[c]) for _ in range(1+len(s['text'])//70))); s['stamp']=' | '.join(dict.fromkeys('AI animation' if f.endswith('.mp4') else cred.get(os.path.basename(f),'Wikimedia Commons') for f in s['img']))   # a new shot about every 5 s
         if s.get('big') is None: s.pop('big',None)
         sc.append(s)
     if k=='long': sc.insert(next((i for i,x in enumerate(sc) if x['text'].startswith('This is Day')),4),{'bumper':'intro'})   # after the cold-open hook
     sc.append({'bumper':'outro'})
     json.dump({'brand':'gilded','label':'THE GILDED HOURGLASS','scenes':sc},open(f'{OUT}/{k}.json','w'),indent=1)
-    env=dict(os.environ,TMPD=OUT,LS='1.30' if k=='long' else '1.12')
+    env=dict(os.environ,TMPD=OUT)
     subprocess.run(['python3',f'{H}/../video/mkvideo.py',f'{OUT}/{k}.json',f'{OUT}/{k}.tmp.mp4','long' if k=='long' else 'short','en'],env=env,check=True)
     os.rename(f'{OUT}/{k}.tmp.mp4',f'{OUT}/{k}.mp4'); print('rendered',k)
