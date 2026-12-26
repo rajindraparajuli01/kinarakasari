@@ -49,7 +49,7 @@ def flush():
             s['done'].append(dict(name=e['name'],kind=e['kind'],media_id=mid,comment=c,at=int(time.time()))); print('IG already posted',e['name'],'comment',c); s['queue'].remove(e); save(s); continue
         if e['kind']!='story': fed=True; s['last_feed']=time.time(); save(s)   # one feed post per run, slot used even if the call errors
         try:
-            mid=publish(e['url'],e.get('caption'),e['kind'])
+            mid=publish(e['url'],e.get('caption'),e['kind'],e.get('cover'))
             if e['kind']!='story':
                 s['last_feed']=time.time(); c=comment(mid,e['ig_comment']) if e.get('ig_comment') else None
             else: c=None
