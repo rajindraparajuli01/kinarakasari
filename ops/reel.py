@@ -1,5 +1,5 @@
 # Publish one Kina Reel everywhere. usage: python3 reel.py <dir>/<name> "<comment>" "<2nd page comment>"
-# needs <name>.mp4, <name>_cap.txt and <name>_yt.json {title,description,tags}. YouTube Short (public) -> Facebook Reel -> Instagram Reel (queued, video hosted on qu.ax) -> TikTok inbox draft.
+# needs <name>.mp4, <name>_cap.txt and <name>_yt.json {title,description,tags}. YouTube Short (public) -> Facebook Reel -> Instagram Reel (queued, video hosted on qu.ax) -> TikTok (public once the app is audited, inbox draft until then).
 # Progress is saved in <name>_pub.json, so a re-run continues and never posts twice.
 import sys,json,os,subprocess,time
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); import yt,fb,ig
@@ -38,12 +38,17 @@ def fb_engage():
     for a in (['like',pid],['comment',pid,C],['xengage',pid,XC]): subprocess.run(['python3',f'{D}/fb.py',*a])
 def tiktok():
     n=os.path.getsize(mp4)
-    r=curl('-X','POST',f'{yt.B}/tools/execute/proxy','-H','Content-Type: application/json','-d',json.dumps({'connected_account_id':'ca_A2PGEBaBQmHA','user_id':'kinarakasari','method':'POST','endpoint':'https://open.tiktokapis.com/v2/post/publish/inbox/video/init/','body':{'source_info':{'source':'FILE_UPLOAD','video_size':n,'chunk_size':n,'total_chunk_count':1}}}))
-    d=(r.get('data') or {}); d=d.get('data') or d
+    src={'source':'FILE_UPLOAD','video_size':n,'chunk_size':n,'total_chunk_count':1}
+    def init(ep,body):
+        r=curl('-X','POST',f'{yt.B}/tools/execute/proxy','-H','Content-Type: application/json','-d',json.dumps({'connected_account_id':'ca_A2PGEBaBQmHA','user_id':'kinarakasari','method':'POST','endpoint':f'https://open.tiktokapis.com/v2/post/publish/{ep}/','body':body}))
+        d=r.get('data') or {}; return r,d.get('data') or d
+    # public post first; TikTok refuses it until the app passes its audit, then the video goes to the inbox as a draft
+    how='tiktok_public'; r,d=init('video/init',{'source_info':src,'post_info':{'title':cap[:2200],'privacy_level':'PUBLIC_TO_EVERYONE','is_aigc':True,'video_cover_timestamp_ms':4000}})
+    if (d.get('error') or {}).get('code')=='unaudited_client_can_only_post_to_private_accounts': how='tiktok_draft'; r,d=init('inbox/video/init',{'source_info':src})
     if not d.get('upload_url'): raise Exception(json.dumps(r)[:300])
     c=subprocess.run(['curl','-s','-m','600','-o','/dev/null','-w','%{http_code}','-X','PUT',d['upload_url'],'-H','Content-Type: video/mp4','-H',f'Content-Range: bytes 0-{n-1}/{n}','--data-binary',f'@{mp4}'],capture_output=True,text=True).stdout
     if c not in ('200','201'): raise Exception('TikTok upload HTTP '+c)
-    save('tiktok',d.get('publish_id'))
+    save('tiktok',d.get('publish_id')); print(how)
 for k,f in (('youtube',youtube),('facebook',facebook),('instagram',fb_engage),('tiktok',tiktok)):
     if st.get(k): continue
     try: f()
