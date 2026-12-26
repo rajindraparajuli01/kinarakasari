@@ -1,7 +1,7 @@
 # Publish one Kina Reel everywhere. usage: python3 reel.py <dir>/<name> "<comment>" "<2nd page comment>" [long]
 # "long" = the daily bulletin: YouTube and Facebook get <name>.mp4 (wide, <name>_thumb.jpg on YouTube), TikTok gets <name>_v.mp4 (a tall cut of the top stories, under 10 min); no stories and no Instagram.
 #   "publishAt" (UTC, 2026-12-27T13:45:00Z) in <name>_yt.json: YouTube is uploaded now and goes public by itself at that time; run the same command again from 15 min before it, and the rest waits for that time.
-# needs <name>.mp4, <name>_cap.txt and <name>_yt.json {title,description,tags}. YouTube Short (public) -> Facebook Reel -> Instagram Reel (queued, video hosted on qu.ax) -> TikTok (public via Buffer, inbox draft if that fails).
+# needs <name>.mp4, <name>_cap.txt and <name>_yt.json {title,description,tags}. YouTube Short (public) -> Facebook Reel -> TikTok (public via Buffer, inbox draft if that fails) -> Instagram Reel (queued; it uses the copy in Buffer).
 # Progress is saved in <name>_pub.json, so a re-run continues and never posts twice.
 import sys,json,os,subprocess,time,base64,datetime
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); import yt,fb,ig
@@ -51,16 +51,9 @@ def fb_wait():
         time.sleep(15)
     raise Exception('Facebook still processing')
 def long_engage(): engage(fb_wait()); save('engaged',True)
-def fb_engage():
-    pid=fb_wait()
-    # Instagram rejects Facebook's video links (status ERROR), so it gets the original file from a free host (link lasts ~30 days)
-    h=curl('-m','300','-F',f'files[]=@{mp4}','https://qu.ax/upload.php')
-    if not h.get('files'): raise Exception('qu.ax upload failed '+str(h)[:200])
-    # cover = the hook, which now opens the video
-    subprocess.run(['ffmpeg','-v','error','-y','-ss','1.2','-i',mp4,'-frames:v','1','-q:v','2',P+'_cover.jpg'],check=True); c=curl('-m','120','-F',f'files[]=@{P}_cover.jpg','https://qu.ax/upload.php')
-    cover=f"https://qu.ax/x/{c['files'][0]['file_name']}.jpg" if c.get('files') else None
-    ig.add(dict(name=name+'_reel',cover=cover,kind='reel',url=f"https://qu.ax/x/{h['files'][0]['file_name']}.mp4",caption=cap,ig_comment=C,story=f"https://qu.ax/x/{h['files'][0]['file_name']}.mp4")); save('instagram','queued')
-    engage(pid)
+def instagram():   # Instagram fetches the file from a public link: Facebook's links are refused, so it takes the copy in our Buffer account ("?f=.mp4" only tells ig.py that it is a video)
+    a=buffer('query($i:PostInput!){post(input:$i){assets{source thumbnail}}}',i={'id':st['tiktok']})['post']['assets'][0]; u=a['source']+'?f=.mp4'
+    ig.add(dict(name=name+'_reel',cover=a['thumbnail'] or None,kind='reel',url=u,caption=cap,ig_comment=C,story=u)); save('instagram','queued')
 def buffer(query,**v):
     r=curl('-X','POST','https://api.buffer.com','-H','Content-Type: application/json','-d',json.dumps({'query':query,'variables':v}))
     if r.get('errors') or not r.get('data'): raise Exception('Buffer '+json.dumps(r)[:300])
@@ -107,7 +100,7 @@ def tiktok_draft():
     c=subprocess.run(['curl','-s','-m','600','-o','/dev/null','-w','%{http_code}','-X','PUT',d['upload_url'],'-H','Content-Type: video/mp4','-H',f'Content-Range: bytes 0-{n-1}/{n}','--data-binary',f'@{f}'],capture_output=True,text=True).stdout
     if c not in ('200','201'): raise Exception('TikTok upload HTTP '+c)
     save('tiktok',d.get('publish_id')); print('TikTok DRAFT in the inbox')
-for k,f in (('youtube',youtube),('yt_engaged',yt_long_engage),('facebook',facebook_long),('tiktok',tiktok),('engaged',long_engage)) if LONG else (('youtube',youtube),('facebook',facebook),('instagram',fb_engage),('tiktok',tiktok)):
+for k,f in (('youtube',youtube),('yt_engaged',yt_long_engage),('facebook',facebook_long),('tiktok',tiktok),('engaged',long_engage)) if LONG else (('youtube',youtube),('facebook',facebook),('engaged',long_engage),('tiktok',tiktok),('instagram',instagram)):
     if st.get(k): continue
     if LONG and k!='youtube' and wait()>0:
         if wait()>900: print('planned for later: run this again from 15 min before the time',flush=True); break

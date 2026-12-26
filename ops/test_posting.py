@@ -31,6 +31,7 @@ sent=[]; m['fb'].get=lambda *a,**k:{'data':[{'id':'9','description':'caption one
 m['yt_posted']=lambda t:'v1'; yt.resumable=lambda *a:sent.append(1); m['subprocess']=types.SimpleNamespace(run=lambda *a,**k:None); m['youtube']()
 m['tt_posted']=lambda:'p1'; m['tt_send']=lambda b:sent.append(1); m['tiktok_draft']=lambda:sent.append(1); m['buffer']=lambda *a,**k:{'post':{'status':'sent','externalLink':'l'}}; m['tiktok']()
 assert not sent and m['st']=={'facebook':'9','youtube':'v1','tiktok':'p1'},(sent,m['st'])
+m['buffer']=lambda *a,**k:{'post':{'assets':[{'source':'https://s/x','thumbnail':''}]}}; m['ig'].add=lambda e:sent.append(e); m['instagram'](); assert sent.pop()['story'].endswith('.mp4') and m['st']['instagram']=='queued'
 # long bulletin with publishAt: YouTube goes up private + planned, everything else waits for the time and then runs once
 def plan(sec): real_open(P+'_yt.json','w').write(json.dumps({'title':'title two','publishAt':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(time.time()+sec))}))
 loop=real_open(D+'/reel.py').read(); loop=loop[loop.index("\nfor "):]; ran=[]; metas=[]; os.path.exists(P+'_pub.json') and os.remove(P+'_pub.json'); m['st'].clear(); m['LONG']=True; real_open(P+'_thumb.jpg','w').close()
