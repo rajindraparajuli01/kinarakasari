@@ -12,11 +12,11 @@
   {
    "text": "He was dead. And nobody knew who he was.",
    "big": "WHO WAS HE?",
-   "cat": "card"
+   "cat": "beach"
   },
   {
    "text": "For more than seventy years, he had no name.",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "This is Day 28 of our Mystery series: the Somerton Man.",
@@ -39,7 +39,7 @@
   },
   {
    "text": "By morning, he had died.",
-   "cat": "card"
+   "cat": "beach"
   },
   {
    "text": "Police found no wallet and no identity papers.",
@@ -48,11 +48,11 @@
   },
   {
    "text": "In his pockets were a few ordinary things: a bus ticket, a railway ticket, chewing gum, cigarettes and matches.",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "And there was something stranger.",
-   "cat": "card"
+   "cat": "inside"
   },
   {
    "text": "Labels appeared to have been removed from his clothing.",
@@ -66,17 +66,17 @@
   {
    "text": "He was in his forties, fit and healthy. Some doctors suspected poisoning.",
    "big": "POISON?",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "But no poison was ever found.",
    "big": "NO POISON FOUND",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "The cause of death was never determined.",
    "big": "CAUSE: UNKNOWN",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "His fingerprints were sent around the world. No match came back.",
@@ -118,7 +118,8 @@
   {
    "text": "Printed on it were two words: Tam\u00e1m Shud.",
    "big": "TAM\u00c1M SHUD",
-   "cat": "paper"
+   "cat": "paper",
+   "say": "Printed on it were two words: Tamahm shooed."
   },
   {
    "text": "The phrase means ended, or finished.",
@@ -132,7 +133,7 @@
   },
   {
    "text": "Police appealed to the public to find the copy it had been torn from.",
-   "cat": "card"
+   "cat": "phone"
   },
   {
    "text": "A man came forward. He said he had found a copy of the Rubaiyat in the back of his car, parked near the beach, around the time of the death.",
@@ -164,7 +165,7 @@
   },
   {
    "text": "When police showed her a plaster cast of the man's face, she said she did not know him.",
-   "cat": "card"
+   "cat": "phone"
   },
   {
    "text": "She was never accused of anything, and the meaning of the number has never been explained.",
@@ -186,11 +187,11 @@
   },
   {
    "text": "His grave said that he was the unknown man found at Somerton beach.",
-   "cat": "card"
+   "cat": "beach"
   },
   {
    "text": "Over the years, people left flowers there, though nobody knew who he was.",
-   "cat": "card"
+   "cat": "adelaide"
   },
   {
    "text": "The theories grew.",
@@ -200,7 +201,7 @@
   {
    "text": "Some suggested he was a spy, because of the code and the year, so early in the Cold War.",
    "big": "A SPY?",
-   "cat": "card"
+   "cat": "code"
   },
   {
    "text": "Others thought it was a private tragedy, a story of love or loss.",
@@ -251,7 +252,7 @@
   },
   {
    "text": "But it is important to be careful here.",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "The researchers' identification has not been formally confirmed by the South Australian coroner.",
@@ -265,7 +266,7 @@
   },
   {
    "text": "And even if the name is right, the biggest questions remain.",
-   "cat": "card"
+   "cat": "tree"
   },
   {
    "text": "Why was he in Adelaide?",
@@ -295,7 +296,8 @@
   },
   {
    "text": "A hidden scrap of paper said Tam\u00e1m Shud, ended, and led to a book with an unsolved code.",
-   "cat": "paper"
+   "cat": "paper",
+   "say": "A hidden scrap of paper said Tamahm shooed, ended, and led to a book with an unsolved code."
   },
   {
    "text": "In 2022, researchers named him as Carl Webb, but the case is still officially open.",
@@ -313,7 +315,7 @@
   {
    "text": "And if you like real mysteries told carefully, subscribe for the next case.",
    "big": "SUBSCRIBE",
-   "cat": "card"
+   "cat": "beach"
   }
  ],
  "short1": [
@@ -330,7 +332,7 @@
   {
    "text": "He was dead. And nobody knew who he was.",
    "big": "WHO WAS HE?",
-   "cat": "card"
+   "cat": "beach"
   },
   {
    "text": "Labels appeared to have been removed from his clothing.",
@@ -366,7 +368,8 @@
   {
    "text": "Printed on it were two words: Tam\u00e1m Shud.",
    "big": "TAM\u00c1M SHUD",
-   "cat": "paper"
+   "cat": "paper",
+   "say": "Printed on it were two words: Tamahm shooed."
   },
   {
    "text": "The phrase means ended, or finished.",
@@ -377,6 +380,11 @@
    "text": "It came from the last page of a famous book of poems, the Rubaiyat of Omar Khayyam.",
    "big": "THE RUBAIYAT",
    "cat": "book"
+  },
+  {
+   "text": "There were several lines of capital letters that looked like a code.",
+   "big": "A CODE?",
+   "cat": "code"
   },
   {
    "text": "Nobody has ever cracked it convincingly.",
@@ -392,22 +400,22 @@
   {
    "text": "Doctors suspected poison. They never found any.",
    "big": "POISON?",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "He was in his forties, fit and healthy. Some doctors suspected poisoning.",
    "big": "POISON?",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "But no poison was ever found.",
    "big": "NO POISON FOUND",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "The cause of death was never determined.",
    "big": "CAUSE: UNKNOWN",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "His fingerprints were sent around the world. No match came back.",

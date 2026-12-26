@@ -1,5 +1,5 @@
 # Lean narrated video engine (rebuilt 22 Dec). usage: python3 mkvideo.py <script.json> <out.mp4> [short|long] [en|ne]
-# script.json: {"brand":"gilded"|"kina","scenes":[{"text":narration,"big":on-screen text (optional),"img":path (optional),"stamp":credit (optional)}]}
+# script.json: {"brand":"gilded"|"kina","scenes":[{"text":narration,"say":spoken form if it differs, e.g. [[phonemes]] (optional),"big":on-screen text (optional),"img":path (optional),"stamp":credit (optional)}]}
 # "img" may also be a .mp4 (AI animation, used when no real photo exists): played muted, slowed up to 2x to fill the scene, then held on its last frame.
 # A scene {"bumper":"intro"|"outro"} inserts the channel intro/outro clip there (see bumper.py); if a script has none, the intro goes first and the outro last.
 # Each scene: piper TTS in the user's cloned voice (clone.py; it stops rather than fall back to the stock voice) -> slow zoom on the image (or a dark gradient card) + big caption + subtitle line. Output 1080x1920 (short) or 1920x1080 (long).
@@ -58,7 +58,7 @@ def overlay(sc):
 kinds=[x.get('bumper') for x in spec['scenes']]   # every video gets both (user, 26 Dec)
 if 'intro' not in kinds: spec['scenes'].insert(0,{'bumper':'intro'})
 if 'outro' not in kinds: spec['scenes'].append({'bumper':'outro'})
-parts=[]; tts([(sc['text'],f'{tmp}/a{i}.wav') for i,sc in enumerate(spec['scenes']) if not sc.get('bumper')])
+parts=[]; tts([(sc.get('say') or sc['text'],f'{tmp}/a{i}.wav') for i,sc in enumerate(spec['scenes']) if not sc.get('bumper')])
 for i,sc in enumerate(spec['scenes']):
     if sc.get('bumper'): parts.append(bumper(spec.get('brand','gilded'),sc['bumper'],W,Hh,f'{tmp}/v{i}.mp4')); continue
     a=f'{tmp}/a{i}.wav'; dur=length(a)+0.35; cl=clip(sc['img'],f'{tmp}/c{i}') if (sc.get('img') or '').endswith('.mp4') else None; im=None if cl else bg(sc.get('img')); ov=overlay(sc); fr=f'{tmp}/f{i}'; os.makedirs(fr)
