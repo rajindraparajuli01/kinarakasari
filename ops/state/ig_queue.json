@@ -1,15 +1,6 @@
 {
- "last_feed": 1798298863.4202437,
+ "last_feed": 1798303181.0840738,
  "queue": [
-  {
-   "name": "nflreel_reel",
-   "cover": "https://images.buffer.com/thumbnail/wF13Ew2_ov7gQXhNzIyyw4pjzdSdyPL6INMbH1u-DR0?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6b2fa74ea5ce6d526cb95c32%2F6b2fdc866744d51de746c283&offset=1200",
-   "kind": "reel",
-   "url": "https://buffer-media-uploads.s3.amazonaws.com/6b2fa74ea5ce6d526cb95c32/6b2fdc866744d51de746c283?f=.mp4",
-   "caption": "🔥 महँगा खेलाडीको क्लब पैसाले होइन, गोलाप्रथाले टुंग्यायो! नेपाल फुटबल लिगको पहिलो अक्सनमा शनिबार १२६ खेलाडी बिक्री भए। कसलाई कुन क्लबले लग्यो भन्ने कुरा यो भिडियोमा हेर्नुहोस्।\n\n⚽ फुटबल मन पराउने साथीलाई पठाउनुहोस्। सबैभन्दा बलियो टोली कुन क्लबले बनायो? 👇\n\nयो आवाज हाम्रो आफ्नै आवाजको एआई क्लोन हो। केही दृश्य एआई एनिमेसन हुन्।\n📷 दशरथ रंगशाला (फाइल तस्बिर): Nirjal stha, CC BY-SA 4.0, via Wikimedia Commons\n🎵 Music: \"Deliberate Thought\" by Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#KinaRaKasari #NepalFootballLeague #NFL #NepaliFootball #Nepal",
-   "ig_comment": "तपाईंको विचारमा सबैभन्दा बलियो टोली कुन क्लबले बनायो? ⚽👇",
-   "story": "https://buffer-media-uploads.s3.amazonaws.com/6b2fa74ea5ce6d526cb95c32/6b2fdc866744d51de746c283?f=.mp4"
-  },
   {
    "name": "qrreel_reel",
    "cover": "https://images.buffer.com/thumbnail/AmGRZvg19XAPYWKAEGVPnfDLG7t-QAsiFpYBCNg95_A?url=https%3A%2F%2Fbuffer-media-uploads.s3.amazonaws.com%2F6b2fa74ea5ce6d526cb95c32%2F6b2fd4f71d8c8e1d2d325179&offset=1200",
@@ -34,6 +25,20 @@
    "caption": "🇳🇵 नेपालको राष्ट्रिय झण्डालाई आजको निश्चित ज्यामितीय रूप दिने इन्जिनियर तथा वास्तुविद् शंकरनाथ रिमालको ९१ वर्षको उमेरमा निधन भएको छ। उनले शनिबार साँझ काठमाडौंको नक्सालस्थित निवासमा अन्तिम सास लिएको रिमाल समाजका महासचिव रवि रिमालले बताए।\n\n📐 राजा महेन्द्रको आग्रहमा उनले सन् १९६२ मा झण्डाको नाप र आकारको मापदण्ड तयार पारेका थिए। त्यसअघि झण्डाका सूर्य र चन्द्रमामा मानिसको अनुहार हुन्थ्यो। उनको डिजाइनमा ती अनुहार हटाइए।\n📜 यही झण्डा बनाउने २४ चरणको विधि नेपालको संविधानमै लेखिएको छ।\n🌍 संसारमा आयताकार वा वर्गाकार नभएको राष्ट्रिय झण्डा नेपालको मात्र हो।\n\nहार्दिक श्रद्धाञ्जली। 🙏\n\n🎨 चित्र: संविधानमा तोकिएको नापअनुसार हामीले बनाएको झण्डाको ग्राफिक\n\n#KinaRaKasari #Nepal #NepalFlag #ShankarNathRimal\n",
    "ig_comment": "हार्दिक श्रद्धाञ्जली। 🙏 नेपालको झण्डाको कुन कुरामा तपाईंलाई गर्व लाग्छ? 🇳🇵",
    "story": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.30808-6/939203510_122116189953564428_4878439380476606101_n.jpg?_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6e20c1&_nc_ohc=TICjp7D1tF4Q7kNvwGNA-Ki&_nc_oc=AdpOUTsIEs-47cOQW1EGxgjWFu9jNndoMKQz_SeBDROYAccCGJ7l1WLwKMzQ5HEDvGs&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AMAeTUEEAAAA&_nc_gid=-DFIg4F_HG0_EXiQsI_cPA&_nc_tpa=Q5bMBQL8Z3FI0bpG5Q7Y_KHlaAdIl02gIxn62Cj90v6UJwz8Ld4LQ-SgQWvQfCbrRRq1dgxbF1snwxYW&oh=00_AQX81Xb4W44E5w0W74VH4txZjosCPwpJmZLAH3tZavU6ug&oe=6B35C5ED"
+  },
+  {
+   "name": "nflreel_reel",
+   "kind": "story",
+   "url": "https://buffer-media-uploads.s3.amazonaws.com/6b2fa74ea5ce6d526cb95c32/6b2fdc866744d51de746c283?f=.mp4",
+   "tries": 2
+  },
+  {
+   "name": "nrn",
+   "kind": "photo",
+   "url": "https://scontent-iad3-1.xx.fbcdn.net/v/t39.30808-6/982480254_122116203393564428_5757603165374765438_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=e5c1b6&_nc_ohc=iIc7RhtdWB0Q7kNvwEpr5KR&_nc_oc=AdonkmhFkSZ5ruXiCPzbD_BuRh5GFuYgFHpVjNTNQU7G_wlCAfUiyZo9Ux8ShGglkEI&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&edm=AMAeTUEEAAAA&_nc_gid=CpdmgUlhkwk-PXB6umSDuA&_nc_tpa=Q5bMBQKXgObaMDRwMLAOR1uSqn8B75cFfsiYQSajTSgTn1awmWwvYvlMVa6KI36oQHsXsFdejdPdL-9U&oh=00_AQUNU6eBrBDnzrdiMG1W-zIeuL_7541Kdw4LQ4aZ161glQ&oe=6B35C40A",
+   "caption": "🚗 गैरआवासीय नेपाली (एनआरएन) का लागि सवारी चालक अनुमतिपत्रको छुट्टै सुविधा सोमबारदेखि सुरु गर्ने तयारी यातायात व्यवस्था विभागले गरेको छ।\n\n📌 अहिलेसम्म नेपाली, विदेशी र कूटनीतिज्ञ गरी तीन वर्गमा मात्र लाइसेन्स दिइँदै आएको थियो। अब एनआरएनका लागि चौथो वर्ग थपिँदै छ।\n📝 नेपाल आएका एनआरएनले विभागको अनलाइन प्रणालीमा प्रदेश छानेर नयाँ लाइसेन्स, वर्ग थप र नवीकरणका लागि आवेदन दिन सक्नेछन्।\n🪪 आवेदनका लागि गैरआवासीय नेपाली नागरिकताको विवरण चाहिनेछ।\n⏳ विदेशमै बसेर अनलाइन नवीकरण गर्ने सुविधा भने अझै सुरु भएको छैन। त्यसको तयारी भइरहेको विभागले जनाएको छ।\n\nविदेशमा रहेका आफन्त र साथीलाई यो जानकारी पठाइदिनुहोस्। 👇\n\n📷 वीरेन्द्र राजमार्ग (फाइल तस्बिर): Gaurav Dhwaj Khadka, CC BY-SA 4.0, via Wikimedia Commons\n\n#KinaRaKasari #NRN #DrivingLicence #Nepal\n",
+   "ig_comment": "विदेशमा बस्ने आफन्तलाई यो जानकारी पठाइदिनुहोस्। 🚗👇",
+   "story": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.30808-6/981940530_122116203471564428_6891168757012704333_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6e20c1&_nc_ohc=l5Tk3FoK9_4Q7kNvwEO3SBl&_nc_oc=Adr87lVqRQSSuAb0ZO3FXnV9nJOOxg37XPFVSdw6PWs-xrG2QSn6v-pNMKyOQxKDi24&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AMAeTUEEAAAA&_nc_gid=byl3Cyz9NZpcPLFZ3bVRwA&_nc_tpa=Q5bMBQJL4t0N97PK_EmdtSxnpyad4UNyNW-4ucoJPNiTvfL1w82YlcTgeuTctXtT45RP3v1gVR0Cbsuu&oh=00_AQXrt788ZF_Mgw26YtnuWaE6qWuUIjJvO-wvUjTUsR5s_w&oe=6B35CEBA"
   }
  ],
  "done": [
@@ -444,6 +449,13 @@
    "media_id": "18097844972217492",
    "comment": null,
    "at": 1798299103
+  },
+  {
+   "name": "nflreel_reel",
+   "kind": "reel",
+   "media_id": "18206213767387357",
+   "comment": "17923808898468737",
+   "at": 1798303182
   }
  ],
  "hold_until": 1798034156.157859
