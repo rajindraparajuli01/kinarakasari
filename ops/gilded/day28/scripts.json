@@ -44,7 +44,7 @@
   {
    "text": "Police found no wallet and no identity papers.",
    "big": "NO WALLET",
-   "cat": "card"
+   "cat": "finger"
   },
   {
    "text": "In his pockets were a few ordinary things: a bus ticket, a railway ticket, chewing gum, cigarettes and matches.",
@@ -57,11 +57,11 @@
   {
    "text": "Labels appeared to have been removed from his clothing.",
    "big": "LABELS REMOVED",
-   "cat": "card"
+   "cat": "inside"
   },
   {
    "text": "Doctors examined him carefully.",
-   "cat": "card"
+   "cat": "lab"
   },
   {
    "text": "He was in his forties, fit and healthy. Some doctors suspected poisoning.",
@@ -71,7 +71,7 @@
   {
    "text": "But no poison was ever found.",
    "big": "NO POISON FOUND",
-   "cat": "card"
+   "cat": "lab"
   },
   {
    "text": "The cause of death was never determined.",
@@ -81,49 +81,49 @@
   {
    "text": "His fingerprints were sent around the world. No match came back.",
    "big": "FINGERPRINTS",
-   "cat": "card"
+   "cat": "finger"
   },
   {
    "text": "Then, in January 1949, staff at Adelaide railway station found a brown suitcase.",
    "big": "THE SUITCASE",
-   "cat": "station"
+   "cat": "suitcase"
   },
   {
    "text": "It had been checked into the cloakroom on the thirtieth of November, the day before the man was found.",
    "big": "30 NOVEMBER",
-   "cat": "station"
+   "cat": "suitcase"
   },
   {
    "text": "Inside were clothes, tools, and a few personal items.",
-   "cat": "station"
+   "cat": "inside"
   },
   {
    "text": "Some items carried the name T. Keane. But no missing T. Keane was ever found.",
    "big": "T. KEANE",
-   "cat": "card"
+   "cat": "inside"
   },
   {
    "text": "Police believed the suitcase belonged to the dead man. But it did not reveal his name.",
-   "cat": "station"
+   "cat": "suitcase"
   },
   {
    "text": "Months later, a pathologist made another discovery.",
-   "cat": "card"
+   "cat": "paper"
   },
   {
    "text": "Sewn into a small hidden pocket in the man's trousers was a tiny rolled up piece of paper.",
    "big": "A HIDDEN POCKET",
-   "cat": "card"
+   "cat": "paper"
   },
   {
    "text": "Printed on it were two words: Tam\u00e1m Shud.",
    "big": "TAM\u00c1M SHUD",
-   "cat": "book"
+   "cat": "paper"
   },
   {
    "text": "The phrase means ended, or finished.",
    "big": "\"ENDED\"",
-   "cat": "book"
+   "cat": "paper"
   },
   {
    "text": "It came from the last page of a famous book of poems, the Rubaiyat of Omar Khayyam.",
@@ -146,17 +146,17 @@
   },
   {
    "text": "And on the back cover were faint pencil marks.",
-   "cat": "book"
+   "cat": "code"
   },
   {
    "text": "There were several lines of capital letters that looked like a code.",
    "big": "A CODE?",
-   "cat": "book"
+   "cat": "code"
   },
   {
    "text": "There was also a telephone number.",
    "big": "A PHONE NUMBER",
-   "cat": "card"
+   "cat": "phone"
   },
   {
    "text": "The number led to a nurse who lived near the beach.",
@@ -169,16 +169,16 @@
   {
    "text": "She was never accused of anything, and the meaning of the number has never been explained.",
    "big": "NEVER EXPLAINED",
-   "cat": "card"
+   "cat": "phone"
   },
   {
    "text": "The code was studied by police, codebreakers and amateurs for decades.",
-   "cat": "book"
+   "cat": "code"
   },
   {
    "text": "Nobody has ever cracked it convincingly.",
    "big": "UNCRACKED",
-   "cat": "book"
+   "cat": "code"
   },
   {
    "text": "In 1949, the unknown man was buried in Adelaide.",
@@ -195,7 +195,7 @@
   {
    "text": "The theories grew.",
    "big": "THE THEORIES",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "Some suggested he was a spy, because of the code and the year, so early in the Cold War.",
@@ -209,7 +209,7 @@
   },
   {
    "text": "There was no evidence that settled any of it.",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "Then, in 2021, after years of requests, the authorities exhumed his body for new forensic testing.",
@@ -218,7 +218,7 @@
   },
   {
    "text": "Researchers had also been working on another source.",
-   "cat": "card"
+   "cat": "lab"
   },
   {
    "text": "Professor Derek Abbott of the University of Adelaide had spent years on the case.",
@@ -228,7 +228,7 @@
   {
    "text": "Together with genealogist Colleen Fitzpatrick, he obtained DNA from hairs caught in a plaster cast made of the man after death.",
    "big": "DNA FROM HAIRS",
-   "cat": "card"
+   "cat": "lab"
   },
   {
    "text": "They built a family tree, searching through thousands of relatives.",
@@ -247,7 +247,7 @@
   },
   {
    "text": "Abbott said he was extremely confident in the result.",
-   "cat": "card"
+   "cat": "lab"
   },
   {
    "text": "But it is important to be careful here.",
@@ -256,12 +256,12 @@
   {
    "text": "The researchers' identification has not been formally confirmed by the South Australian coroner.",
    "big": "NOT YET OFFICIAL",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "South Australia Police have described their coronial investigation as complex and ongoing.",
    "big": "ONGOING",
-   "cat": "adelaide"
+   "cat": "file"
   },
   {
    "text": "And even if the name is right, the biggest questions remain.",
@@ -273,11 +273,11 @@
   },
   {
    "text": "Why were the labels gone from his clothes?",
-   "cat": "card"
+   "cat": "inside"
   },
   {
    "text": "What did the code mean?",
-   "cat": "book"
+   "cat": "code"
   },
   {
    "text": "And how did he die?",
@@ -287,7 +287,7 @@
   {
    "text": "Here is what we know.",
    "big": "WHAT WE KNOW",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "On the first of December, 1948, a well dressed man was found dead on Somerton beach, with no identification.",
@@ -295,11 +295,11 @@
   },
   {
    "text": "A hidden scrap of paper said Tam\u00e1m Shud, ended, and led to a book with an unsolved code.",
-   "cat": "book"
+   "cat": "paper"
   },
   {
    "text": "In 2022, researchers named him as Carl Webb, but the case is still officially open.",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "The cause of his death is still unknown.",
@@ -335,7 +335,7 @@
   {
    "text": "Labels appeared to have been removed from his clothing.",
    "big": "LABELS REMOVED",
-   "cat": "card"
+   "cat": "inside"
   },
   {
    "text": "In July 2022, they announced a name.",
@@ -345,33 +345,33 @@
   {
    "text": "The researchers' identification has not been formally confirmed by the South Australian coroner.",
    "big": "NOT YET OFFICIAL",
-   "cat": "card"
+   "cat": "file"
   },
   {
    "text": "Full story on the channel.",
-   "cat": "card"
+   "cat": "file"
   }
  ],
  "short2": [
   {
    "text": "A dead man had a secret pocket. Inside were two words.",
    "big": "A HIDDEN POCKET",
-   "cat": "card"
+   "cat": "paper"
   },
   {
    "text": "Sewn into a small hidden pocket in the man's trousers was a tiny rolled up piece of paper.",
    "big": "A HIDDEN POCKET",
-   "cat": "card"
+   "cat": "paper"
   },
   {
    "text": "Printed on it were two words: Tam\u00e1m Shud.",
    "big": "TAM\u00c1M SHUD",
-   "cat": "book"
+   "cat": "paper"
   },
   {
    "text": "The phrase means ended, or finished.",
    "big": "\"ENDED\"",
-   "cat": "book"
+   "cat": "paper"
   },
   {
    "text": "It came from the last page of a famous book of poems, the Rubaiyat of Omar Khayyam.",
@@ -381,11 +381,11 @@
   {
    "text": "Nobody has ever cracked it convincingly.",
    "big": "UNCRACKED",
-   "cat": "book"
+   "cat": "code"
   },
   {
    "text": "Full story on the channel.",
-   "cat": "book"
+   "cat": "code"
   }
  ],
  "short3": [
@@ -402,7 +402,7 @@
   {
    "text": "But no poison was ever found.",
    "big": "NO POISON FOUND",
-   "cat": "card"
+   "cat": "lab"
   },
   {
    "text": "The cause of death was never determined.",
@@ -412,7 +412,7 @@
   {
    "text": "His fingerprints were sent around the world. No match came back.",
    "big": "FINGERPRINTS",
-   "cat": "card"
+   "cat": "finger"
   },
   {
    "text": "The cause of his death is still unknown.",
