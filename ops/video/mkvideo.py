@@ -19,7 +19,7 @@ if 'outro' not in kinds: spec['scenes'].append({'bumper':'outro'})
 SC=spec['scenes']; say=lambda s: s['text'] if '[[' in s.get('say','') else s.get('say') or s['text']   # [[phonemes]] belonged to the old voice
 
 # ---------- voice
-C='/home/user/voices/cache'; os.makedirs(C,exist_ok=True); key=lambda t:f"{C}/{hashlib.sha1(f'zonos|{LANG}|{t}'.encode()).hexdigest()}.wav"
+C='/home/user/voices/cache'; os.makedirs(C,exist_ok=True); key=lambda t:f"{C}/{hashlib.sha1((("zonos|en|" if LANG=="en" else "ngo1.1|ne|")+t).encode()).hexdigest()}.wav"
 def speak():
     todo=[[t,key(t)] for t in dict.fromkeys(say(s) for s in SC if 'text' in s) if not os.path.exists(key(t))]
     if not todo: return

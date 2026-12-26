@@ -12,4 +12,7 @@ mkdir -p /home/user/voices && cd /home/user/voices
 cd /home/user && uv venv -q -p 3.12 zvenv
 uv pip install -q -p zvenv/bin/python torch torchaudio --index-url https://download.pytorch.org/whl/cpu
 uv pip install -q -p zvenv/bin/python "git+https://github.com/huggingface/transformers" accelerate soundfile zyphra-textnorm librosa faster-whisper
+# Nepali voice (video/clone_ne.py): the two tools need different library versions
+uv venv -q -p 3.12 nvenv && uv pip install -q -p nvenv/bin/python torch torchaudio --index-url https://download.pytorch.org/whl/cpu && uv pip install -q -p nvenv/bin/python qwen-tts soundfile
+uv venv -q -p 3.11 cvenv && uv pip install -q -p cvenv/bin/python torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && uv pip install -q -p cvenv/bin/python chatterbox-tts "setuptools<81"
 [ -f voices/ref.wav ] || echo 'STILL MISSING: /home/user/voices/ref.wav (ask the user for the backup of the voice sample)'
