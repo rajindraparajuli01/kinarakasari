@@ -8,7 +8,7 @@ No secrets here: Composio auth is injected by the session proxy; Facebook Page t
 - yt.py whoami|video|like|comment|list <kina|gilded> — YouTube via Composio proxy (resumable upload, thumbnail, playlist).
 - video/mkvideo.py script.json out.mp4 short|long en|ne — piper TTS (/home/user/voices) + slow zoom photos + big captions.
 - video/bumper.py — channel intro/exit in the user's own original style (26 Dec): Kina teal logo + FOLLOW card, Gilded gold seal + FOLLOW->FOLLOWING click; SUBSCRIBE on wide videos. mkvideo.py adds both to EVERY video by itself: Shorts/Reels start with the intro (2.5 s / 1.6 s) and end with the 4 s exit; a {"bumper":"intro"} scene places the intro elsewhere (long videos: after the hook).
-- reel.py <dir>/<name> "<comment>" "<2nd page comment>" — one Kina Reel to YouTube Shorts, FB Reels, IG Reels (queue) and TikTok inbox draft; re-run safe.
+- reel.py <dir>/<name> "<comment>" "<2nd page comment>" — one Kina Reel to YouTube Shorts, FB Reels, IG Reels (queue) and TikTok (public via Buffer's free plan, key = network secret for api.buffer.com + uploads.buffer.com; inbox draft if that fails); re-run safe.
 - gilded/produce.py dayNN — renders long + 3 Shorts from gilded/dayNN/scripts.json into /home/user/gilded_out/dayNN.
 Setup on a fresh machine: pip install piper-tts; download piper voices en_US-ryan-high and ne_NP-google-medium from huggingface rhasspy/piper-voices into /home/user/voices.
 - TikTok drafts: always give the user, in chat, the steps (Inbox > notification > Next), caption with photo credits, settings (Everyone, comments on, AI-generated content on, cover) and a first comment.
