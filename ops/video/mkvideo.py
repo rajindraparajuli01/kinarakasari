@@ -10,7 +10,7 @@ H=os.path.dirname(os.path.abspath(__file__)); FD=os.path.join(H,'..','fonts')
 spec=json.load(open(sys.argv[1])); OUT=sys.argv[2]; FMT=sys.argv[3] if len(sys.argv)>3 else 'short'; LANG=sys.argv[4] if len(sys.argv)>4 else 'en'
 W,Hh=(1080,1920) if FMT=='short' else (1920,1080)
 VOICE={'en':'/home/user/voices/en_US-ryan-high.onnx','ne':'/home/user/voices/ne_NP-chitwan-medium.onnx'}[LANG]
-LS=float(os.environ.get('LS','1.12' if FMT=='short' else '1.30'))
+LS=float(os.environ.get('LS','1.35' if LANG=='ne' else '1.12' if FMT=='short' else '1.30'))   # faster Nepali blurs once cloned (tested 26 Dec)
 gold=(232,190,92) if spec.get('brand','gilded')=='gilded' else (255,212,0)
 F=lambda w,s:ImageFont.truetype(f'{FD}/Mukta-{w}.ttf',s,layout_engine=ImageFont.Layout.RAQM)
 tmp=tempfile.mkdtemp(dir=os.environ.get('TMPD','/tmp'))
