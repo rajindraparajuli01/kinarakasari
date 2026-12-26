@@ -2,20 +2,30 @@
 # script.json: {"brand":"gilded"|"kina","scenes":[{"text":narration,"big":on-screen text (optional),"img":path (optional),"stamp":credit (optional)}]}
 # "img" may also be a .mp4 (AI animation, used when no real photo exists): played muted, slowed up to 2x to fill the scene, then held on its last frame.
 # A scene {"bumper":"intro"|"outro"} inserts the channel intro/outro clip there (see bumper.py); if a script has none, the intro goes first and the outro last.
-# Each scene: piper TTS -> slow zoom on the image (or a dark gradient card) + big caption + subtitle line. Output 1080x1920 (short) or 1920x1080 (long).
-import sys,json,os,subprocess,wave,tempfile,textwrap
+# Each scene: piper TTS in the user's cloned voice (clone.py; it stops rather than fall back to the stock voice) -> slow zoom on the image (or a dark gradient card) + big caption + subtitle line. Output 1080x1920 (short) or 1920x1080 (long).
+import sys,json,os,subprocess,wave,tempfile,textwrap,hashlib,shutil
 from bumper import bumper
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageEnhance
 H=os.path.dirname(os.path.abspath(__file__)); FD=os.path.join(H,'..','fonts')
 spec=json.load(open(sys.argv[1])); OUT=sys.argv[2]; FMT=sys.argv[3] if len(sys.argv)>3 else 'short'; LANG=sys.argv[4] if len(sys.argv)>4 else 'en'
 W,Hh=(1080,1920) if FMT=='short' else (1920,1080)
-VOICE={'en':'/home/user/voices/en_US-ryan-high.onnx','ne':'/home/user/voices/ne_NP-google-medium.onnx'}[LANG]
+VOICE={'en':'/home/user/voices/en_US-ryan-high.onnx','ne':'/home/user/voices/ne_NP-chitwan-medium.onnx'}[LANG]
 LS=float(os.environ.get('LS','1.12' if FMT=='short' else '1.30'))
 gold=(232,190,92) if spec.get('brand','gilded')=='gilded' else (255,212,0)
 F=lambda w,s:ImageFont.truetype(f'{FD}/Mukta-{w}.ttf',s,layout_engine=ImageFont.Layout.RAQM)
 tmp=tempfile.mkdtemp(dir=os.environ.get('TMPD','/tmp'))
-def tts(t,f):
-    subprocess.run([sys.executable,'-m','piper','-m',VOICE,'-f',f,'--length-scale',str(LS),'--sentence-silence','0.25'],input=t.encode(),capture_output=True,check=True)
+def tts(items):   # [(text, wav)]; cloned lines are cached, so a restarted render does not redo them
+    C='/home/user/voices/cache'; os.makedirs(C,exist_ok=True); key=lambda t:f"{C}/{hashlib.sha1(f'{VOICE}|{LS}|{t}'.encode()).hexdigest()}.wav"; todo=[]
+    for t in dict.fromkeys(t for t,_ in items):
+        if os.path.exists(key(t)): continue
+        w=f'{tmp}/t{len(todo)}.wav'; todo.append((w,key(t)))
+        subprocess.run([sys.executable,'-m','piper','-m',VOICE,'-f',w,'--length-scale',str(LS),'--sentence-silence','0.25'],input=t.encode(),capture_output=True,check=True)
+    ps=[(g,subprocess.Popen(['/home/user/vcenv/bin/python','-W','ignore',f'{H}/clone.py']+[w for w,_ in g],env=dict(os.environ,THREADS='2'),stdout=subprocess.DEVNULL,stderr=open(f'{tmp}/clone{i}.log','w'))) for i,g in enumerate((todo[::2],todo[1::2])) if g]
+    for i,(g,p) in enumerate(ps):
+        if p.wait(): raise SystemExit('voice clone failed: '+open(f'{tmp}/clone{i}.log').read()[-600:])
+        for w,k in g: shutil.copy(w,k+'.part'); os.replace(k+'.part',k)
+    for t,f in items: shutil.copy(key(t),f)
+def length(f):
     with wave.open(f) as w: return w.getnframes()/w.getframerate()
 def bg(img):
     if img and os.path.exists(img):
@@ -48,10 +58,10 @@ def overlay(sc):
 kinds=[x.get('bumper') for x in spec['scenes']]   # every video gets both (user, 26 Dec)
 if 'intro' not in kinds: spec['scenes'].insert(0,{'bumper':'intro'})
 if 'outro' not in kinds: spec['scenes'].append({'bumper':'outro'})
-parts=[]
+parts=[]; tts([(sc['text'],f'{tmp}/a{i}.wav') for i,sc in enumerate(spec['scenes']) if not sc.get('bumper')])
 for i,sc in enumerate(spec['scenes']):
     if sc.get('bumper'): parts.append(bumper(spec.get('brand','gilded'),sc['bumper'],W,Hh,f'{tmp}/v{i}.mp4')); continue
-    a=f'{tmp}/a{i}.wav'; dur=tts(sc['text'],a)+0.35; cl=clip(sc['img'],f'{tmp}/c{i}') if (sc.get('img') or '').endswith('.mp4') else None; im=None if cl else bg(sc.get('img')); ov=overlay(sc); fr=f'{tmp}/f{i}'; os.makedirs(fr)
+    a=f'{tmp}/a{i}.wav'; dur=length(a)+0.35; cl=clip(sc['img'],f'{tmp}/c{i}') if (sc.get('img') or '').endswith('.mp4') else None; im=None if cl else bg(sc.get('img')); ov=overlay(sc); fr=f'{tmp}/f{i}'; os.makedirs(fr)
     n=int(dur*25); z0,z1=(1.0,1.08) if i%2==0 else (1.08,1.0)
     for k in range(0,n):
         if cl: f=Image.open(cl[min(len(cl)-1,int(k*max(.5,min(1,len(cl)/n))))]).convert('RGBA'); f.alpha_composite(ov); f.convert('RGB').save(f'{fr}/{k:05d}.jpg',quality=88); continue

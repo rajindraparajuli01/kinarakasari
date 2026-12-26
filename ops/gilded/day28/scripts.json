@@ -61,7 +61,7 @@
   },
   {
    "text": "Doctors examined him carefully.",
-   "cat": "lab"
+   "cat": "file"
   },
   {
    "text": "He was in his forties, fit and healthy. Some doctors suspected poisoning.",
@@ -71,7 +71,7 @@
   {
    "text": "But no poison was ever found.",
    "big": "NO POISON FOUND",
-   "cat": "lab"
+   "cat": "card"
   },
   {
    "text": "The cause of death was never determined.",
@@ -233,17 +233,17 @@
   {
    "text": "They built a family tree, searching through thousands of relatives.",
    "big": "A FAMILY TREE",
-   "cat": "card"
+   "cat": "tree"
   },
   {
    "text": "In July 2022, they announced a name.",
    "big": "JULY 2022",
-   "cat": "card"
+   "cat": "tree"
   },
   {
    "text": "They said the Somerton Man was Carl Webb, an electrical engineer from Melbourne, born in 1905.",
    "big": "CARL WEBB?",
-   "cat": "card"
+   "cat": "tree"
   },
   {
    "text": "Abbott said he was extremely confident in the result.",
@@ -340,7 +340,7 @@
   {
    "text": "In July 2022, they announced a name.",
    "big": "JULY 2022",
-   "cat": "card"
+   "cat": "tree"
   },
   {
    "text": "The researchers' identification has not been formally confirmed by the South Australian coroner.",
@@ -402,7 +402,7 @@
   {
    "text": "But no poison was ever found.",
    "big": "NO POISON FOUND",
-   "cat": "lab"
+   "cat": "card"
   },
   {
    "text": "The cause of death was never determined.",
