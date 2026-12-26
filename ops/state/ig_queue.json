@@ -1,6 +1,14 @@
 {
- "last_feed": 1798249312.3320115,
- "queue": [],
+ "last_feed": 1798253266.736062,
+ "queue": [
+  {
+   "name": "aus",
+   "kind": "photo",
+   "url": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.30808-6/980796634_122116022523564428_3643889813982820017_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=e5c1b6&_nc_ohc=B5xXQ2bbs_wQ7kNvwFboqCo&_nc_oc=AdoW400dq0ImhvMWQ7lWM7NWQcMhLvvj7BGOYNi2hoemMyN4yGGH32KrWGNWq5hTv9A&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AMAeTUEEAAAA&_nc_gid=hT9G1vKDOZo_YQ8_8hRexQ&_nc_tpa=Q5bMBQIITZoQmsmPU78djiWTYDE-_HHIOYfcerXWUYUJ66X7ijG8Grdtv0MgwCYsVd51H37Xib752t8y&oh=00_AQUWjy3yodEt-VNISEg1bHtpSFeZGi6ny6JJhvTIqNGlBA&oe=6B350A16",
+   "caption": "❄️ Snow in summer! 🇦🇺 Parts of south-eastern Australia got a rare December snowfall on Christmas Eve, just days after a heatwave.\n\n📌 It fell in the Snowy Mountains of New South Wales, and lasted about an hour at Charlotte Pass.\n📌 If snow also fell there on Christmas Day, it would be mainland Australia's first white Christmas since 2006.\n📌 December is the middle of summer in Australia, and temperatures often pass 30°C.\n📌 Sydney was forecast to have its coldest Christmas Day since 2012.\n\nKnow someone living in Australia? Tag them and ask if they saw it 👇\n\n❓ Snow at Christmas or sunshine at Christmas: which would you choose?\n\n📷 Photo (file, satellite view of the Snowy Mountains after an earlier snowfall): NASA Earth Observatory / Michala Garrison, Landsat data from USGS, Public domain\n\n#KinaRaKasari #Australia #WhiteChristmas #Snow\n",
+   "ig_comment": "Which would you choose: a snowy Christmas or a sunny one? ❄️☀️"
+  }
+ ],
  "done": [
   {
    "name": "🎬 हलिउड",
@@ -276,6 +284,13 @@
    "media_id": "18150262366733634",
    "comment": "18124595758956609",
    "at": 1798249475
+  },
+  {
+   "name": "snowreel_reel",
+   "kind": "reel",
+   "media_id": "17883835809563992",
+   "comment": "18020826266970879",
+   "at": 1798253267
   }
  ],
  "hold_until": 1798034156.157859
