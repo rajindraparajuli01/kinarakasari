@@ -1,7 +1,7 @@
 # Lean narrated video engine (rebuilt 22 Dec). usage: python3 mkvideo.py <script.json> <out.mp4> [short|long] [en|ne]
 # script.json: {"brand":"gilded"|"kina","scenes":[{"text":narration,"big":on-screen text (optional),"img":path (optional),"stamp":credit (optional)}]}
 # "img" may also be a .mp4 (AI animation, used when no real photo exists): played muted, slowed up to 2x to fill the scene, then held on its last frame.
-# A scene {"bumper":"intro"|"outro"} inserts the channel intro/outro clip there (see bumper.py).
+# A scene {"bumper":"intro"|"outro"} inserts the channel intro/outro clip there (see bumper.py); if a script has none, the intro goes first and the outro last.
 # Each scene: piper TTS -> slow zoom on the image (or a dark gradient card) + big caption + subtitle line. Output 1080x1920 (short) or 1920x1080 (long).
 import sys,json,os,subprocess,wave,tempfile,textwrap
 from bumper import bumper
@@ -45,6 +45,9 @@ def overlay(sc):
     lab=spec.get('label');
     if lab: d.text((40,40 if FMT=='long' else 80),lab,font=F('Bold',34),fill=gold,anchor='lt',stroke_width=2,stroke_fill=(0,0,0))
     return o
+kinds=[x.get('bumper') for x in spec['scenes']]   # every video gets both (user, 26 Dec)
+if 'intro' not in kinds: spec['scenes'].insert(0,{'bumper':'intro'})
+if 'outro' not in kinds: spec['scenes'].append({'bumper':'outro'})
 parts=[]
 for i,sc in enumerate(spec['scenes']):
     if sc.get('bumper'): parts.append(bumper(spec.get('brand','gilded'),sc['bumper'],W,Hh,f'{tmp}/v{i}.mp4')); continue

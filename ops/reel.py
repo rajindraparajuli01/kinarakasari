@@ -30,7 +30,10 @@ def fb_engage():
     # Instagram rejects Facebook's video links (status ERROR), so it gets the original file from a free host (link lasts ~30 days)
     h=curl('-m','300','-F',f'files[]=@{mp4}','https://qu.ax/upload.php')
     if not h.get('files'): raise Exception('qu.ax upload failed '+str(h)[:200])
-    s=ig.load(); s['queue'].append(dict(name=name+'_reel',kind='reel',url=f"https://qu.ax/x/{h['files'][0]['file_name']}.mp4",caption=cap,ig_comment=C)); ig.save(s); save('instagram','queued')
+    # cover = the hook frame at 4 s, because the video now opens with the channel intro
+    subprocess.run(['ffmpeg','-v','error','-y','-ss','4','-i',mp4,'-frames:v','1','-q:v','2',P+'_cover.jpg'],check=True); c=curl('-m','120','-F',f'files[]=@{P}_cover.jpg','https://qu.ax/upload.php')
+    cover=f"https://qu.ax/x/{c['files'][0]['file_name']}.jpg" if c.get('files') else None
+    s=ig.load(); s['queue'].append(dict(name=name+'_reel',cover=cover,kind='reel',url=f"https://qu.ax/x/{h['files'][0]['file_name']}.mp4",caption=cap,ig_comment=C)); ig.save(s); save('instagram','queued')
     pid=f"{fb.PAGE}_{i['post_id']}" if i.get('post_id') else vid
     for a in (['like',pid],['comment',pid,C],['xengage',pid,XC]): subprocess.run(['python3',f'{D}/fb.py',*a])
 def tiktok():

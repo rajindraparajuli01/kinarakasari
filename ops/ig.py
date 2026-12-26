@@ -11,10 +11,10 @@ def gid(r):
     return (d or {}).get('id') if isinstance(d,dict) else None
 def me():
     r=run('INSTAGRAM_GET_USER_INFO',{'ig_user_id':'me'}); return gid(r)
-def publish(url,cap=None,kind='photo'):
+def publish(url,cap=None,kind='photo',cover=None):
     u=me(); a={'ig_user_id':u}
     if kind=='story': a.update(image_url=url,media_type='STORIES')
-    elif kind=='reel': a.update(video_url=url,media_type='REELS',caption=cap)
+    elif kind=='reel': a.update(video_url=url,media_type='REELS',caption=cap,**({'cover_url':cover} if cover else {}))
     else: a.update(image_url=url,caption=cap)
     cid=gid(run('INSTAGRAM_CREATE_MEDIA_CONTAINER',a))
     if not cid: raise Exception('container failed')
