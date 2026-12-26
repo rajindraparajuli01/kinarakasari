@@ -21,6 +21,7 @@ def facebook():
     f=fb.post(f'{fb.PAGE}/video_reels',t,data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':cap})
     if not (u.get('success') and f.get('success')): raise Exception(json.dumps([u,f])[:300])
     save('facebook',vid)
+    subprocess.run(['python3',f'{D}/fb.py','videostory',mp4])
 def fb_engage():
     t=fb.token(); vid=st['facebook']
     for k in range(20):
@@ -34,7 +35,7 @@ def fb_engage():
     # cover = the hook frame at 4 s, because the video now opens with the channel intro
     subprocess.run(['ffmpeg','-v','error','-y','-ss','4','-i',mp4,'-frames:v','1','-q:v','2',P+'_cover.jpg'],check=True); c=curl('-m','120','-F',f'files[]=@{P}_cover.jpg','https://qu.ax/upload.php')
     cover=f"https://qu.ax/x/{c['files'][0]['file_name']}.jpg" if c.get('files') else None
-    s=ig.load(); s['queue'].append(dict(name=name+'_reel',cover=cover,kind='reel',url=f"https://qu.ax/x/{h['files'][0]['file_name']}.mp4",caption=cap,ig_comment=C)); ig.save(s); save('instagram','queued')
+    s=ig.load(); s['queue'].append(dict(name=name+'_reel',cover=cover,kind='reel',url=f"https://qu.ax/x/{h['files'][0]['file_name']}.mp4",caption=cap,ig_comment=C,story=f"https://qu.ax/x/{h['files'][0]['file_name']}.mp4")); ig.save(s); save('instagram','queued')
     pid=f"{fb.PAGE}_{i['post_id']}" if i.get('post_id') else vid
     for a in (['like',pid],['comment',pid,C],['xengage',pid,XC]): subprocess.run(['python3',f'{D}/fb.py',*a])
 def buffer(query,**v):

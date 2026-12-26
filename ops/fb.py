@@ -1,6 +1,6 @@
 # Facebook Page actions for Kina Ra Kasari via Composio (proxy injects the Composio key; the Page token is fetched fresh and never printed).
 # usage: python3 fb.py photonow <img> <caption_file> | story <img> | like <post_id> | comment <post_id> "text" | xengage <post_id> "text" | feed N | imgurl <post_id> | schedvideo <mp4> <unix> <caption_file> | pages
-import sys,json,subprocess,urllib.parse as up
+import os,sys,json,subprocess,urllib.parse as up
 B='https://backend.composio.dev/api/v3'; FBCA='ca_fZ-Ae5NdQWoS'; PAGE='1541190739067748'
 def pages():
     out=subprocess.run(['curl','-s','-m','60','-X','POST',f'{B}/tools/execute/FACEBOOK_GET_USER_PAGES','-H','Content-Type: application/json','-d',json.dumps({'connected_account_id':FBCA,'user_id':'kinarakasari','arguments':{}})],capture_output=True,text=True).stdout
@@ -22,6 +22,11 @@ def get(path,tok,**q):
 def imgurl(pid,tok):
     oid=get(pid,tok,fields='attachments{target{id}}')['attachments']['data'][0]['target']['id']
     return max(get(oid,tok,fields='images')['images'],key=lambda i:i['width'])['source']
+def video_story(mp4,tok):
+    s=post(f'{PAGE}/video_stories',tok,data={'upload_phase':'start'})
+    if not s.get('video_id'): return s
+    subprocess.run(['curl','-s','-m','600','-X','POST',s['upload_url'],'-H',f'Authorization: OAuth {tok}','-H','offset: 0','-H',f'file_size: {os.path.getsize(mp4)}','--data-binary',f'@{mp4}'],capture_output=True)
+    return post(f'{PAGE}/video_stories',tok,data={'upload_phase':'finish','video_id':s['video_id']})
 if __name__=='__main__':
     cmd=sys.argv[1]
     if cmd=='pages': print([(p['id'],p['name']) for p in pages()]); sys.exit()
@@ -31,7 +36,8 @@ if __name__=='__main__':
     elif cmd=='story':
         r=post(f'{PAGE}/photos',t,{'source':sys.argv[2]},{'published':'false'})
         r2=post(f'{PAGE}/photo_stories',t,data={'photo_id':r.get('id','')}) if r.get('id') else r
-        print('story',r2.get('post_id') or r2)
+        print('story',r2.get('post_id') or r2,max(get(r['id'],t,fields='images')['images'],key=lambda i:i['width'])['source'] if r.get('id') else '')
+    elif cmd=='videostory': r=video_story(sys.argv[2],t); print('videostory',r.get('post_id') or r)
     elif cmd=='like': print('like',post(f'{sys.argv[2]}/likes',t).get('success'))
     elif cmd=='comment': r=post(f'{sys.argv[2]}/comments',t,data={'message':sys.argv[3]}); print('comment',r.get('id') or r)
     elif cmd=='xengage':
