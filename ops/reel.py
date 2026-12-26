@@ -1,8 +1,9 @@
 # Publish one Kina Reel everywhere. usage: python3 reel.py <dir>/<name> "<comment>" "<2nd page comment>" [long]
-# "long" = the daily explainer: YouTube gets <name>.mp4 (wide) with <name>_thumb.jpg, Facebook and TikTok get <name>_v.mp4 (the same video rendered tall); no stories and no Instagram.
+# "long" = the daily bulletin: YouTube and Facebook get <name>.mp4 (wide, <name>_thumb.jpg on YouTube), TikTok gets <name>_v.mp4 (a tall cut of the top stories, under 10 min); no stories and no Instagram.
+#   "publishAt" (UTC, 2026-12-27T13:45:00Z) in <name>_yt.json: YouTube is uploaded now and goes public by itself at that time; run the same command again from 15 min before it, and the rest waits for that time.
 # needs <name>.mp4, <name>_cap.txt and <name>_yt.json {title,description,tags}. YouTube Short (public) -> Facebook Reel -> Instagram Reel (queued, video hosted on qu.ax) -> TikTok (public via Buffer, inbox draft if that fails).
 # Progress is saved in <name>_pub.json, so a re-run continues and never posts twice.
-import sys,json,os,subprocess,time,base64
+import sys,json,os,subprocess,time,base64,datetime
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); import yt,fb,ig
 P,C,XC=sys.argv[1:4]; LONG=sys.argv[4:]==['long']; name=os.path.basename(P); mp4=P+('_v.mp4' if LONG else '.mp4'); cap=open(P+'_cap.txt').read(); SF=P+'_pub.json'
 st=json.load(open(SF)) if os.path.exists(SF) else {}
@@ -12,14 +13,19 @@ def curl(*a): return json.loads(subprocess.run(['curl','-s','-m','600',*a],captu
 def yt_posted(title):   # an upload can succeed and lose its reply, so every step first looks for its own earlier upload
     c=yt.data(yt.proxy('kina','GET',f'{yt.G}/youtube/v3/channels?part=contentDetails&mine=true'))['items'][0]['contentDetails']['relatedPlaylists']['uploads']
     return next((x['snippet']['resourceId']['videoId'] for x in yt.data(yt.proxy('kina','GET',f'{yt.G}/youtube/v3/playlistItems?part=snippet&playlistId={c}&maxResults=15'))['items'] if fb.key(x['snippet']['title'])==fb.key(title)),None)
+def wait():   # seconds until the planned time
+    a=json.load(open(P+'_yt.json')).get('publishAt'); return datetime.datetime.fromisoformat(a.replace('Z','+00:00')).timestamp()-time.time() if a else 0
 def youtube():
-    m=json.load(open(P+'_yt.json')); v={'id':yt_posted(m['title'])}
-    if not v['id']: v=yt.resumable('kina',f'{yt.G}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{'snippet':{**m,'categoryId':'25','defaultLanguage':'ne','defaultAudioLanguage':'ne'},'status':{'privacyStatus':'public','selfDeclaredMadeForKids':False,'containsSyntheticMedia':True}},P+'.mp4','video/mp4')
+    m=json.load(open(P+'_yt.json')); at=m.pop('publishAt',None); v={'id':yt_posted(m['title'])}
+    if not v['id']: v=yt.resumable('kina',f'{yt.G}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{'snippet':{**m,'categoryId':'25','defaultLanguage':'ne','defaultAudioLanguage':'ne'},'status':{**({'privacyStatus':'private','publishAt':at} if wait()>60 else {'privacyStatus':'public'}),'selfDeclaredMadeForKids':False,'containsSyntheticMedia':True}},P+'.mp4','video/mp4')
     if not v.get('id'): raise Exception(json.dumps(v)[:300])
     save('youtube',v['id'])
     if LONG and not os.path.exists(P+'_thumb.jpg'): subprocess.run(['ffmpeg','-v','error','-y','-ss','1.2','-i',P+'.mp4','-frames:v','1','-vf','scale=1280:720','-q:v','2',P+'_thumb.jpg'],check=True)
     if LONG: print('thumbnail',bool(yt.resumable('kina',f"{yt.G}/upload/youtube/v3/thumbnails/set?videoId={v['id']}&uploadType=resumable",{},P+'_thumb.jpg','image/jpeg').get('items')),flush=True)
-    subprocess.run(['python3',f'{D}/yt.py','like','kina',v['id']]); subprocess.run(['python3',f'{D}/yt.py','comment','kina',v['id'],C])
+    if not LONG: yt_engage()
+def yt_engage():
+    for a in (['like','kina',st['youtube']],['comment','kina',st['youtube'],C]): subprocess.run(['python3',f'{D}/yt.py',*a])
+def yt_long_engage(): yt_engage(); save('yt_engaged',True)
 def facebook():
     t=fb.token(); vid=fb.posted(cap,t,'videos')
     if vid: save('facebook',vid); return
@@ -32,7 +38,7 @@ def facebook():
     subprocess.run(['python3',f'{D}/fb.py','videostory',mp4])
 def facebook_long():
     t=fb.token(); m=json.load(open(P+'_yt.json')); v={'id':fb.posted(cap,t,'videos')}
-    if not v['id']: v=fb.post(f'{fb.PAGE}/videos',t,{'source':mp4},{'title':m['title'],'description':cap})
+    if not v['id']: v=fb.post(f'{fb.PAGE}/videos',t,{'source':P+'.mp4'},{'title':m['title'],'description':cap},1800)
     if not v.get('id'): raise Exception(json.dumps(v)[:300])
     save('facebook',v['id'])
 def engage(pid):
@@ -101,8 +107,11 @@ def tiktok_draft():
     c=subprocess.run(['curl','-s','-m','600','-o','/dev/null','-w','%{http_code}','-X','PUT',d['upload_url'],'-H','Content-Type: video/mp4','-H',f'Content-Range: bytes 0-{n-1}/{n}','--data-binary',f'@{f}'],capture_output=True,text=True).stdout
     if c not in ('200','201'): raise Exception('TikTok upload HTTP '+c)
     save('tiktok',d.get('publish_id')); print('TikTok DRAFT in the inbox')
-for k,f in (('youtube',youtube),('facebook',facebook_long),('engaged',long_engage),('tiktok',tiktok)) if LONG else (('youtube',youtube),('facebook',facebook),('instagram',fb_engage),('tiktok',tiktok)):
+for k,f in (('youtube',youtube),('yt_engaged',yt_long_engage),('facebook',facebook_long),('tiktok',tiktok),('engaged',long_engage)) if LONG else (('youtube',youtube),('facebook',facebook),('instagram',fb_engage),('tiktok',tiktok)):
     if st.get(k): continue
+    if LONG and k!='youtube' and wait()>0:
+        if wait()>900: print('planned for later: run this again from 15 min before the time',flush=True); break
+        time.sleep(wait()+20)
     try: f()
     except (Exception,SystemExit) as e: print('FAILED',k,e,flush=True)
 if not LONG: ig.flush()

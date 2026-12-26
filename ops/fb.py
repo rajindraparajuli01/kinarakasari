@@ -12,8 +12,8 @@ def token(pid=PAGE):
 def second():
     for p in pages():
         if p['id']!=PAGE: return p['id'],p['access_token']
-def post(path,tok,files=None,data=None):
-    a=['curl','-s','-m','600','-X','POST',f'https://graph.facebook.com/v21.0/{path}','--form-string',f'access_token={tok}']
+def post(path,tok,files=None,data=None,limit=600):
+    a=['curl','-s','-m',str(limit),'-X','POST',f'https://graph.facebook.com/v21.0/{path}','--form-string',f'access_token={tok}']
     for k,v in (data or {}).items(): a+=['--form-string',f'{k}={v}']
     for k,v in (files or {}).items(): a+=['-F',f'{k}=@{v}']
     return json.loads(subprocess.run(a,capture_output=True).stdout or b'{}')

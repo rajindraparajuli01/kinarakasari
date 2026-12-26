@@ -4,6 +4,7 @@
 # gfx: {"type":"count","to":1400,"pre":"","suf":"+","label":..} | {"type":"bars","title":..,"items":[[label,value,shown text]..]} | {"type":"list","title":..,"items":[..]} | {"type":"steps","title":..,"items":[[year,text]..]}
 #      {"type":"versus","a":[title,text],"b":[title,text]} | {"type":"map","on":["BGD"],"box":[lon0,lat0,lon1,lat1],"pins":[[name,lon,lat]..],"path":[[lon,lat]..]}
 # A scene {"bumper":"intro"|"outro"} places the channel intro/exit; by default the intro follows the first scene (the hook) and the exit comes last.
+# "part":true = one piece of a longer video: no automatic intro/exit. Parts rendered in the same format are joined with join.sh.
 # Steps: voice (clone.py, cached) -> camera shots with depth (cv2) -> captions and graphics on top (HyperFrames) -> voice + quiet music + sounds at -14 LUFS.
 import sys,json,os,subprocess,wave,tempfile,hashlib,shutil,html,re
 import numpy as np,cv2
@@ -14,8 +15,8 @@ W,Hh=(1080,1920) if FMT=='short' else (1920,1080); BR=spec.get('brand','gilded')
 MUSIC={'kina':'"Deliberate Thought"','gilded':'"Dark Fog"'}[BR]+' Kevin MacLeod (incompetech.com), CC BY 4.0'   # the licence needs this credit: it is also shown on screen
 tmp=tempfile.mkdtemp(dir=os.environ.get('TMPD','/tmp')); run=lambda *a: subprocess.run([str(x) for x in a],check=True)
 kinds=[x.get('bumper') for x in spec['scenes']]
-if 'intro' not in kinds: spec['scenes'].insert(1,{'bumper':'intro'})
-if 'outro' not in kinds: spec['scenes'].append({'bumper':'outro'})
+if not spec.get('part') and 'intro' not in kinds: spec['scenes'].insert(1,{'bumper':'intro'})
+if not spec.get('part') and 'outro' not in kinds: spec['scenes'].append({'bumper':'outro'})
 SC=spec['scenes']; say=lambda s: s['text'] if '[[' in s.get('say','') else s.get('say') or s['text']   # [[phonemes]] belonged to the old voice
 
 # ---------- voice
