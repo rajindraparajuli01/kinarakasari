@@ -1,6 +1,6 @@
 # Instagram via Composio (ca_AVXA6jgHej3K). Images (not videos: Instagram rejects fbcdn video) are hosted by Facebook (fbcdn URL of the FB post/photo), since free file hosts are down.
 # usage: python3 ig.py post <image_url> <caption_file> | story <image_url> | reel <video_url> <caption_file> | comment <media_id> "text" | flush
-import sys,json,subprocess,time,os
+import sys,json,subprocess,time,os,fcntl,contextlib
 B='https://backend.composio.dev/api/v3'; IG='ca_AVXA6jgHej3K'; D=os.path.dirname(os.path.abspath(__file__)); Q=f'{D}/state/ig_queue.json'
 def run(tool,args):
     out=subprocess.run(['curl','-s','-m','300','-X','POST',f'{B}/tools/execute/{tool}','-H','Content-Type: application/json','-d',json.dumps({'connected_account_id':IG,'user_id':'kinarakasari','arguments':args})],capture_output=True,text=True).stdout
@@ -29,7 +29,17 @@ def comment(mid,text):
     try: return (json.loads(out).get('data') or {}).get('id')
     except Exception: return None
 def load(): return json.load(open(Q)) if os.path.exists(Q) else {'last_feed':0,'queue':[],'done':[]}
-def save(s): os.makedirs(os.path.dirname(Q),exist_ok=True); json.dump(s,open(Q,'w'),ensure_ascii=False,indent=1)
+def save(s):
+    os.makedirs(os.path.dirname(Q),exist_ok=True)
+    with open(Q+'.tmp','w') as f: json.dump(s,f,ensure_ascii=False,indent=1)
+    os.replace(Q+'.tmp',Q)
+@contextlib.contextmanager
+def lock():   # one process at a time may use the queue; the lock ends by itself if the process dies
+    os.makedirs(os.path.dirname(Q),exist_ok=True); d=os.open(os.path.dirname(Q),os.O_RDONLY)
+    try: fcntl.flock(d,fcntl.LOCK_EX); yield
+    finally: os.close(d)
+def add(item):
+    with lock(): s=load(); s['queue'].append(item); save(s)
 def recent_caps():
     # captions (first 60 chars) of the latest Instagram posts, to never post the same item twice
     try:
@@ -41,6 +51,8 @@ def stories():
     r=json.loads(subprocess.run(['curl','-s','-m','60','-X','POST',f'{B}/tools/execute/proxy','-H','Content-Type: application/json','-d',json.dumps({'connected_account_id':IG,'user_id':'kinarakasari','endpoint':'https://graph.instagram.com/v21.0/me/stories?fields=id','method':'GET'})],capture_output=True,text=True).stdout)
     return {m['id'] for m in r['data']['data']}
 def flush():
+    with lock(): _flush()
+def _flush():
     _q=json.load(open(Q)) if os.path.exists(Q) else {}
     if _q.get('hold_until',0)>time.time(): print('IG on hold (Instagram blocked actions) until',time.strftime('%d %b %H:%M UTC',time.gmtime(_q['hold_until']))); return
     s=load(); now=time.time(); fed=False

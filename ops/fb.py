@@ -22,6 +22,12 @@ def get(path,tok,**q):
 def imgurl(pid,tok):
     oid=get(pid,tok,fields='attachments{target{id}}')['attachments']['data'][0]['target']['id']
     return max(get(oid,tok,fields='images')['images'],key=lambda i:i['width'])['source']
+key=lambda s: ' '.join((s or '').split())[:60]   # how a post is recognised: the start of its caption
+def posted(cap,tok,edge='posts'):
+    # id of a recent Page post ('posts') or video ('videos') with this caption, None if there is none; stops if Facebook does not answer, because then nobody knows
+    f={'posts':'message','videos':'description'}[edge]; r=get(f'{PAGE}/{edge}',tok,fields=f'id,{f}',limit=15)
+    if 'data' not in r: raise Exception('Facebook lookup failed '+json.dumps(r)[:200])
+    return next((x['id'] for x in r['data'] if key(x.get(f))==key(cap)),None)
 def video_story(mp4,tok):
     s=post(f'{PAGE}/video_stories',tok,data={'upload_phase':'start'})
     if not s.get('video_id'): return s

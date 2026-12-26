@@ -5,7 +5,7 @@
 #      {"type":"versus","a":[title,text],"b":[title,text]} | {"type":"map","on":["BGD"],"box":[lon0,lat0,lon1,lat1],"pins":[[name,lon,lat]..],"path":[[lon,lat]..]}
 # A scene {"bumper":"intro"|"outro"} places the channel intro/exit; by default the intro follows the first scene (the hook) and the exit comes last.
 # Steps: voice (clone.py, cached) -> camera shots with depth (cv2) -> captions and graphics on top (HyperFrames) -> voice + quiet music + sounds at -14 LUFS.
-import sys,json,os,subprocess,wave,tempfile,hashlib,shutil,html,re,glob
+import sys,json,os,subprocess,wave,tempfile,hashlib,shutil,html,re
 import numpy as np,cv2
 from bumper import bumper
 H=os.path.dirname(os.path.abspath(__file__)); SR=44100; FPS=25; GAP=.22
@@ -183,7 +183,7 @@ def sound():
     q=subprocess.run(['ffmpeg','-hide_banner','-i',f'{tmp}/mix.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr; j=json.loads(q[q.rindex('{'):])
     run('ffmpeg','-v','error','-y','-i',f'{tmp}/mix.wav','-af',f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']},alimiter=limit=0.84:level=0",'-ar',SR,'-ac','2',f'{tmp}/audio.wav')
 
-os.makedirs(f'{tmp}/assets'); [shutil.copy(f'{H}/../fonts/Mukta-{n}.ttf',f'{tmp}/assets') for n in ('SemiBold','Bold','ExtraBold')]; shutil.copy(sorted(glob.glob('/root/.npm/_npx/*/node_modules/hyperframes/dist/vendor/npm/gsap@3.1*/dist/gsap.min.js'))[-1],f'{tmp}/assets')
+os.makedirs(f'{tmp}/assets'); [shutil.copy(f'{H}/../fonts/Mukta-{n}.ttf',f'{tmp}/assets') for n in ('SemiBold','Bold','ExtraBold')]; shutil.copy(f'{H}/scenes/qr/assets/gsap.min.js',f'{tmp}/assets')
 page(); sound(); print('length',TOTAL,'work folder',tmp,flush=True); shoot()
 if os.environ.get('STOP'): sys.exit()
 run('node','/root/.claude/skills/hyperframes/scripts/plugin-cli.mjs','render',tmp,'-o',f'{tmp}/pic.mp4','-f',FPS,'--crf','20','-w','4','--quiet')

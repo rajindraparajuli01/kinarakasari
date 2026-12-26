@@ -3,6 +3,7 @@ No secrets here: Composio auth is injected by the session proxy; Facebook Page t
 - kpost.py spec.json out  -> Kina post (1080x1350) + story (1080x1920), design v3 dark, v6 logo (assets/logo_v6.jpg), Mukta fonts (fonts/).
 - pub.py <dir>/<name> "<kina comment>" "<2nd page comment>" "<IG comment>" -> render, FB feed+story, likes/comments from both Pages, IG queued (fbcdn URL) and flushed.
 - fb.py (photonow|story|like|comment|xengage|feed|imgurl|schedvideo|picture|pages) — Page 1541190739067748 only; 2nd Page only likes/comments.
+- test_posting.py — run after any change to pub/ig/reel/fb: fakes lost replies and checks that nothing is posted twice or lost.
 - ig.py flush — posts queued IG items ≥46 min apart (state/ig_queue.json), comments once on each.
 - wm.py outdir "query" n — Wikimedia Commons HD (≥1920) free-licence photos + credits.txt (Action API; may be rate-limited from cloud IPs).
 - yt.py whoami|video|like|comment|list <kina|gilded> — YouTube via Composio proxy (resumable upload, thumbnail, playlist).
