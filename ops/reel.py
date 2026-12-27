@@ -36,10 +36,23 @@ def facebook():
     if not (u.get('success') and f.get('success')): raise Exception(json.dumps([u,f])[:300])
     save('facebook',vid)
     subprocess.run(['python3',f'{D}/fb.py','videostory',mp4])
+def fb_chunks(t,path,title):   # one 580 MB request got no answer (27 Dec), so long videos go up in parts of the size Facebook asks for
+    e=f'{fb.PAGE}/videos'; r=s=fb.post(e,t,data={'upload_phase':'start','file_size':os.path.getsize(path)}); part=P+'_part.bin'
+    with open(path,'rb') as f:
+        while r.get('start_offset')!=r.get('end_offset'):
+            a,b=int(r['start_offset']),int(r['end_offset']); f.seek(a); open(part,'wb').write(f.read(b-a))
+            for k in range(4):
+                r=fb.post(e,t,{'video_file_chunk':part},{'upload_phase':'transfer','upload_session_id':s['upload_session_id'],'start_offset':a})
+                if 'start_offset' in r: break
+                time.sleep(10)
+            else: raise Exception('chunk '+json.dumps(r)[:300])
+    if 'upload_session_id' not in s: raise Exception(json.dumps(s)[:300])
+    os.remove(part); r=fb.post(e,t,data={'upload_phase':'finish','upload_session_id':s['upload_session_id'],'title':title,'description':cap})
+    if not r.get('success'): raise Exception(json.dumps(r)[:300])
+    return s['video_id']
 def facebook_long():
     t=fb.token(); m=json.load(open(P+'_yt.json')); v={'id':fb.posted(cap,t,'videos')}
-    if not v['id']: v=fb.post(f'{fb.PAGE}/videos',t,{'source':P+'.mp4'},{'title':m['title'],'description':cap},1800)
-    if not v.get('id'): raise Exception(json.dumps(v)[:300])
+    if not v['id']: v={'id':fb_chunks(t,P+'.mp4',m['title'])}
     save('facebook',v['id'])
 def engage(pid):
     for a in (['like',pid],['comment',pid,C],['xengage',pid,XC]): subprocess.run(['python3',f'{D}/fb.py',*a])
