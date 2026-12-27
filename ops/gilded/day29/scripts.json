@@ -29,8 +29,8 @@
     ],
     "box": [
      -140,
-     46,
-     8,
+     44,
+     22,
      79
     ],
     "pins": [
@@ -390,7 +390,7 @@
   {
    "text": "In 1845, Sir John Franklin took two British ships to search for the Northwest Passage, a sea route across the top of North America.",
    "big": "1845",
-   "cat": "franklin"
+   "cat": "map"
   },
   {
    "text": "The two ships had been trapped in the ice for nearly two years. So the remaining one hundred and five men abandoned them, and started to walk. They dragged boats on sleds along a frozen coast, hoping to reach safety in the south.",
