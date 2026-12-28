@@ -1,6 +1,6 @@
 # ops — automation for Kina Ra Kasari + The Gilded Hourglass (rebuilt 22 Dec 2026 after the old workspace was lost)
 No secrets here: Composio auth is injected by the session proxy; Facebook Page tokens are fetched fresh and never stored.
-- kpost.py spec.json out  -> Kina post (1080x1350) + story (1080x1920), design v3 dark, v6 logo (assets/logo_v6.jpg), Mukta fonts (fonts/).
+- kpost.py spec.json out  -> Kina post (1080x1350) + story (1080x1920), design v4 (user, 28 Dec): `theme` = topic colours (alert, money, politics, tech, sport, nature, joy), `sum` = 2-3 full sentences (25-45 words) on the photo with ^colour 1^ and ~colour 2~ key facts; the full details go in the caption; v6 logo (assets/logo_v6.jpg), Mukta fonts (fonts/).
 - pub.py <dir>/<name> "<kina comment>" "<2nd page comment>" "<IG comment>" -> render, FB feed+story, likes/comments from both Pages, IG queued (fbcdn URL) and flushed.
 - fb.py (photonow|story|like|comment|xengage|feed|imgurl|schedvideo|picture|pages) — Page 1541190739067748 only; 2nd Page only likes/comments.
 - test_posting.py — run after any change to pub/ig/reel/fb: fakes lost replies and checks that nothing is posted twice or lost.
