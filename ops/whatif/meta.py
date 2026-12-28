@@ -16,7 +16,7 @@ On the way: Hurricane Milton from above, the fire outside a spaceship window, th
 Where should we fall next: Jupiter, or a black hole? Tell us in the comments and subscribe.
 
 {A3} {V}
-Footage: NASA, NOAA Ocean Exploration and U.S. Air Force (public domain).
+Footage: NASA, NOAA Ocean Exploration and U.S. Air Force (public domain). Photo of the Trieste: U.S. Navy (public domain).
 {M}
 {TX}
 

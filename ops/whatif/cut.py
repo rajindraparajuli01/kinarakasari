@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor as T
 D='/home/user/blend/'; FT='/home/user/kinarakasari/ops/fonts/Mukta-ExtraBold.ttf'
 def path(s): return next(p for p in (f'{D}{d}/{s}.mp4' for d in ('sea','nasa','clips')) if os.path.exists(p))
 BOX={'kitt':'crop=600:440:20:20','brimstone':'crop=600:400:20:60','climb':'crop=900:506:190:250'}   # cut frames and burnt-in text off
-def credit(s): return '3D animation' if s.startswith('fall_') or s.startswith('hole_') else 'Footage: U.S. Air Force, 1960' if s=='kitt' else 'Footage: NOAA Ocean Exploration' if os.path.exists(f'{D}sea/{s}.mp4') else 'Footage: NASA'
+def credit(s): return 'Photo: U.S. Navy' if s=='trieste' else '3D animation' if s.startswith('fall_') or s.startswith('hole_') else 'Footage: U.S. Air Force, 1960' if s=='kitt' else 'Footage: NOAA Ocean Exploration' if os.path.exists(f'{D}sea/{s}.mp4') else 'Footage: NASA'
 def one(a):
     out,src,st,x,d,wide,m=a; W,H=(1920,1080) if wide else (1080,1920); vf=[]
     b={('beryl',545):'928:522:170:100',('icps',30):'2608:1467:576:20',('pmc',64):'672:378:622:300',('pmc',83):'1008:567:454:250'}.get((src,int(st)),''); vf+=['crop='+b] if b else [BOX[src]] if src in BOX else []
