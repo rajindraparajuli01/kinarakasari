@@ -62,12 +62,15 @@ def cam(f,m,u,k):
     return cv2.remap(im,X+d*px*q,Y+d*py*q,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
 def frames(f):   # footage or animation: cropped to fill, slowed at most 2x
     p=subprocess.Popen(['ffmpeg','-v','error','-i',f,'-vf',f'fps={FPS},scale={W}:{Hh}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{Hh}','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
-    while len(b:=p.stdout.read(W*Hh*3))==W*Hh*3: yield np.frombuffer(b,'u1').reshape(Hh,W,3)
+    try:
+        while len(b:=p.stdout.read(W*Hh*3))==W*Hh*3: yield np.frombuffer(b,'u1').reshape(Hh,W,3)
+    finally: p.kill(); p.stdout.close(); p.wait()   # an unfinished decoder keeps 200 MB: long films ran out of memory
 def footage(f,n):
     c=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout)*FPS; r=max(.5,min(1,c/n)); g=frames(f); cur=next(g); at=0
     for k in range(n):
         while at<int(k*r): cur=next(g,cur); at+=1
         yield cur
+    g.close()
 def shots(s,n,j):   # a cut about every 3 s; one photo gives several framings
     L=s.get('img') or []; L=[L] if isinstance(L,str) else L
     if not L: g=(np.linspace(1,.35,Hh)[:,None,None]*np.array([44,26,6] if BR=='kina' else [10,20,34])).astype('u1'); yield from (np.broadcast_to(g,(Hh,W,3)) for _ in range(n)); return
