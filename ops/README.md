@@ -2,6 +2,8 @@
 No secrets here: Composio auth is injected by the session proxy; Facebook Page tokens are fetched fresh and never stored.
 - kpost.py spec.json out  -> Kina post (1080x1350) + story (1080x1920), design v4 (user, 28 Dec): `theme` = topic colours (alert, money, politics, tech, sport, nature, joy), `sum` = 2-3 full sentences (25-45 words) on the photo with ^colour 1^ and ~colour 2~ key facts; the full details go in the caption; v6 logo (assets/logo_v6.jpg), Mukta fonts (fonts/).
 - pub.py <dir>/<name> "<kina comment>" "<2nd page comment>" "<IG comment>" -> render, FB feed+story, likes/comments from both Pages, IG queued (fbcdn URL) and flushed.
+- trends.py: what Nepal watches and searches now (YouTube Nepal chart + Google Trends Nepal).
+- AUDIT 28 Dec (user: "focus on the content that can get viral"): YouTube 46 subscribers, Facebook 18, Instagram 6. Median Short 29 views; best: football auction 1,656, falcon worth USD 550,000 715, glacial lake 373, cricket coach 297, squad 234. Instagram photos reach 0-2 people, Reels up to 132. TikTok viewers stay 4-18 s of a 45-55 s video. Weak: policy news, foreign athletes, Hindi versions. What wins in Nepal: the name of the day, money with a big number, Nepal compared with other countries, Nepal's mysteries and history, sport, brands giving jobs or prizes. Missed: the four Nepali peacekeepers (21-24 Dec).
 - fb.py (photonow|story|like|comment|xengage|feed|imgurl|schedvideo|picture|pages) — Page 1541190739067748 only; 2nd Page only likes/comments.
 - test_posting.py — run after any change to pub/ig/reel/fb: fakes lost replies and checks that nothing is posted twice or lost.
 - ig.py flush — posts queued IG items ≥46 min apart (state/ig_queue.json), comments once on each.
