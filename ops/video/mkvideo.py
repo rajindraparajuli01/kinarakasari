@@ -36,7 +36,7 @@ vo={}; t=0.
 for i,s in enumerate(SC):
     s['t0']=t
     if s.get('bumper'): s['mp4']=bumper(BR,s['bumper'],W,Hh,f'{tmp}/b{i}.mp4'); d=float(subprocess.run(['ffprobe','-v','error','-show_entries','stream=duration','-select_streams','v','-of','csv=p=0',s['mp4']],capture_output=True,text=True).stdout)
-    else: vo[i]=voice(say(s)); d=len(vo[i])/SR+GAP
+    else: vo[i]=voice(say(s)); d=max(len(vo[i])/SR+GAP,s.get('min',0))   # min: a pause to think, for quiz scenes
     s['d']=round(d*FPS)/FPS; t+=s['d']
 TOTAL=round(t,2)
 
@@ -138,7 +138,7 @@ def gfx(i,g,a,d):
 def page():
     for i,s in enumerate(SC):
         if s.get('bumper'): continue
-        a,d=s['t0'],s['d']; words(i,s,a,d-GAP)
+        a,d=s['t0'],s['d']; words(i,s,a,len(vo[i])/SR)
         if s.get('gfx'): gfx(i,s['gfx'],a,d)
         elif s.get('big'):
             w=s['big'].split(); k=min(d,3.6); clip(f't{i}',a,k,'big','<h1>'+' '.join(f'<span class="m"><span id="t{i}_{q}">{esc(x)}</span></span>' for q,x in enumerate(w))+f'</h1><i id="t{i}u"></i>',4)
