@@ -62,10 +62,10 @@ def bumper(brand,kind,W,H,out):
     y0=cy+q/2; word='FOLLOW' if tall else 'SUBSCRIBE'
     if G:
         ti,mask=gold(['THE GILDED','HOURGLASS'] if tall and intro else ['THE GILDED HOURGLASS'] if intro else [word+' FOR MORE'],F('Anton-Regular',(150 if intro else 136 if tall else 122)*k),k); gy=y0+(110 if intro else 80)*k+ti.height/2
-        if intro: subs=[(text('REAL HISTORY  •  UNSOLVED MYSTERIES',F('Montserrat',44*k,700),(240,185,80,255),k),gy+ti.height/2+40*k,.75)]
+        if intro: subs=[(text('WHAT IF  •  REAL  •  UNBELIEVABLE',F('Montserrat',44*k,700),(240,185,80,255),k),gy+ti.height/2+40*k,.75)]
         else:
             by=gy+ti.height/2+90*k; fb=F('Montserrat',50*k,800); b1=pill(word,fb,(254,44,85),(255,255,255),k); b2=pill('FOLLOWING' if tall else 'SUBSCRIBED',fb,(66,66,66),(255,255,255),k,True)
-            subs=[(text('A NEW MYSTERY EVERY DAY',F('Montserrat',44*k,700),(255,240,215,255),k),by+130*k,.8),(text('@thegildedhourglass',F('Montserrat',46*k,700),(240,185,80,255),k),by+205*k,.9)]
+            subs=[(text('NEW VIDEOS EVERY DAY',F('Montserrat',44*k,700),(255,240,215,255),k),by+130*k,.8),(text('@thegildedhourglass',F('Montserrat',46*k,700),(240,185,80,255),k),by+205*k,.9)]
     elif intro: subs=[(text('KINA RA KASARI',F('Poppins-ExtraBold',86*k),(255,255,255,255),k),y0+100*k,.7),(text('NEWS  •  FACTS  •  EXPLAINED',F('Poppins-SemiBold',42*k),(245,166,50,255),k),y0+172*k,.78)]
     else:
         by=y0+235*k; b1=pill(word,F('Poppins-ExtraBold',66*k),(255,255,255),(8,10,14),k)
