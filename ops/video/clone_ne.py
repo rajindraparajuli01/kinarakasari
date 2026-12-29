@@ -15,7 +15,7 @@ if step=='speak':
                 torch.manual_seed(seed*10+k); w,sr=m.generate_custom_voice(text=s,speaker='nepal_male',language='Auto',temperature=.7,top_p=.9); r=len(s)*sr/len(w[0])
                 if best is None or abs(r-13)<abs(best[0]-13): best=(r,w[0])
                 if 8<r<20: break   # letters a second: outside this it skipped words or added noise
-            out+=[best[1],np.zeros(int(.2*sr))]
+            out+=[best[1],np.zeros(int(.12*sr))]
         sf.write(o+'.raw.wav',np.concatenate(out),sr); subprocess.run(['ffmpeg','-v','error','-y','-i',o+'.raw.wav','-af',f'atempo={SPEED}',o+'.said.wav'],check=True)
 else:
     import torchaudio,parselmouth as P,numpy as np

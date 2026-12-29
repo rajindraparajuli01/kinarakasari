@@ -72,4 +72,4 @@ def bat():
     bl=grid('blade',9,60,pos,wb,lambda a,b:(a*.3,b)); g,N,L=nodes('grip'); N['Principled BSDF'].inputs['Base Color'].default_value=(.02,.04,.16,1); N['Principled BSDF'].inputs['Roughness'].default_value=.6
     h=grid('handle',24,90,lambda a,b:(math.cos(a*math.tau)*(.0165+.0011*math.sin(b*180)),.016+math.sin(a*math.tau)*(.0165+.0011*math.sin(b*180)),.545+.29*b),g); h.parent=bl; bl.location=(.17,-.30,.006); bl.rotation_euler=(-.40,-.10,.12)
     return lambda u:look_s((-.55+1.0*u,-1.65,.42-.06*u),(.02,-.12,.36),42,(.05,-.25,.4),5)
-SHOTS=[(3.2,hit),(3,lie),(3.6,dolly),(3.6,bat)]
+SHOTS=[(3.2,hit),(2,lie),(2.8,dolly),(2.8,bat)]
