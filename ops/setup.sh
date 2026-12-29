@@ -14,5 +14,8 @@ uv pip install -q -p zvenv/bin/python torch torchaudio --index-url https://downl
 uv pip install -q -p zvenv/bin/python "git+https://github.com/huggingface/transformers" accelerate soundfile zyphra-textnorm librosa faster-whisper
 # Nepali voice (video/clone_ne.py): the two tools need different library versions
 uv venv -q -p 3.12 nvenv && uv pip install -q -p nvenv/bin/python torch torchaudio --index-url https://download.pytorch.org/whl/cpu && uv pip install -q -p nvenv/bin/python qwen-tts soundfile
-uv venv -q -p 3.11 cvenv && uv pip install -q -p cvenv/bin/python torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && uv pip install -q -p cvenv/bin/python chatterbox-tts "setuptools<81"
+uv venv -q -p 3.11 cvenv && uv pip install -q -p cvenv/bin/python torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && uv pip install -q -p cvenv/bin/python chatterbox-tts praat-parselmouth "setuptools<81"
 [ -f voices/ref.wav ] || echo 'STILL MISSING: /home/user/voices/ref.wav (ask the user for the backup of the voice sample)'
+# free AI video clips (video/ai.py): LTX-Video 2B, 9 GB of files
+mkdir -p ltx && cd ltx && B=https://huggingface.co && for u in oxide-lab/LTX-Video-0.9.8-2B-distilled/resolve/main/ltxv-2b-0.9.8-distilled.safetensors; do curl -sLf -C - -O $B/$u; done
+uv venv -q --python 3.12 venv && uv pip install -q -p venv/bin/python torch --index-url https://download.pytorch.org/whl/cpu && uv pip install -q -p venv/bin/python diffusers transformers accelerate gguf sentencepiece protobuf imageio imageio-ffmpeg ftfy

@@ -15,10 +15,17 @@ if step=='speak':
                 torch.manual_seed(seed*10+k); w,sr=m.generate_custom_voice(text=s,speaker='nepal_male',language='Auto',temperature=.7,top_p=.9); r=len(s)*sr/len(w[0])
                 if best is None or abs(r-13)<abs(best[0]-13): best=(r,w[0])
                 if 8<r<20: break   # letters a second: outside this it skipped words or added noise
-            out+=[best[1],np.zeros(int(.25*sr))]
+            out+=[best[1],np.zeros(int(.2*sr))]
         sf.write(o+'.raw.wav',np.concatenate(out),sr); subprocess.run(['ffmpeg','-v','error','-y','-i',o+'.raw.wav','-af',f'atempo={SPEED}',o+'.said.wav'],check=True)
 else:
-    import torchaudio
+    import torchaudio,parselmouth as P,numpy as np
+    from parselmouth.praat import call
+    def lively(f,k=1.45):   # Nepali newsreaders (Radio Nepal, Ujyaalo, 29 Dec) move their pitch 4-5 semitones, this voice only 2.8: widen the melody around its middle
+        x=P.Sound(f); g=call(x,'To Manipulation',.01,75,350); t=call(g,'Extract pitch tier'); n=call(t,'Get number of points')
+        if n<5: return
+        q=[(call(t,'Get time from index',i),call(t,'Get value at index',i)) for i in range(1,n+1)]; m=float(np.median([v for _,v in q])); call(t,'Remove points between',0,x.duration)
+        for a,v in q: call(t,'Add point',a,min(max(m*(v/m)**k,80),320))
+        call([t,g],'Replace pitch tier'); call(g,'Get resynthesis (overlap-add)').save(f,'WAV')
     from chatterbox.vc import ChatterboxVC
     m=ChatterboxVC.from_pretrained('cpu'); m.set_target_voice('/home/user/voices/ref.wav')
-    for t,o in f: torch.manual_seed(seed); torchaudio.save(o+'.new.wav',m.generate(o+'.said.wav'),m.sr)
+    for t,o in f: lively(o+'.said.wav'); torch.manual_seed(seed); torchaudio.save(o+'.new.wav',m.generate(o+'.said.wav'),m.sr)

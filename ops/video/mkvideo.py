@@ -9,7 +9,7 @@
 import sys,json,os,subprocess,wave,tempfile,hashlib,shutil,html,re
 import numpy as np,cv2
 from bumper import bumper
-H=os.path.dirname(os.path.abspath(__file__)); SR=44100; FPS=25; GAP=.22
+H=os.path.dirname(os.path.abspath(__file__)); SR=44100; FPS=25; GAP=.42 if (sys.argv+['']*2)[4]=='ne' else .22   # like a newsreader: short breaths inside a story, a clear pause before the next one
 spec=json.load(open(sys.argv[1])); OUT=os.path.abspath(sys.argv[2]); FMT=sys.argv[3] if len(sys.argv)>3 else 'short'; LANG=sys.argv[4] if len(sys.argv)>4 else 'en'
 W,Hh=(1080,1920) if FMT=='short' else (1920,1080); BR=spec.get('brand','gilded'); ACC='#e8be5c' if BR=='gilded' else '#ffd400'; ACC2='#8c5a1e' if BR=='gilded' else '#00b8cc'
 MUSIC={'kina':'"Deliberate Thought"','gilded':'"Dark Fog"'}[BR]+' Kevin MacLeod (incompetech.com), CC BY 4.0'   # the licence needs this credit: it is also shown on screen
@@ -20,7 +20,7 @@ if not spec.get('part') and 'outro' not in kinds: spec['scenes'].append({'bumper
 SC=spec['scenes']; say=lambda s: s['text'] if '[[' in s.get('say','') else s.get('say') or s['text']   # [[phonemes]] belonged to the old voice
 
 # ---------- voice
-C='/home/user/voices/cache'; os.makedirs(C,exist_ok=True); key=lambda t:f"{C}/{hashlib.sha1((("zonos|en|" if LANG=="en" else "ngo1.1|ne|")+t).encode()).hexdigest()}.wav"
+C='/home/user/voices/cache'; os.makedirs(C,exist_ok=True); key=lambda t:f"{C}/{hashlib.sha1((("zonos|en|" if LANG=="en" else "ngo2|ne|")+t).encode()).hexdigest()}.wav"
 def speak():
     todo=[[t,key(t)] for t in dict.fromkeys(say(s) for s in SC if 'text' in s) if not os.path.exists(key(t))]
     if not todo: return
@@ -29,7 +29,7 @@ def speak():
     if p.returncode: raise SystemExit('voice failed: '+p.stderr[-600:])
 def pcm(f,af='anull'): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',af,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').copy()
 def voice(t):   # even level, no long gaps
-    x=pcm(key(t),'highpass=f=75,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-16:TP=-2:LRA=7,silenceremove=start_periods=1:start_threshold=-42dB:stop_periods=-1:stop_duration=0.32:stop_threshold=-42dB:stop_silence=0.26')
+    x=pcm(key(t),'highpass=f=75,equalizer=f=150:t=q:w=1:g=2.5,equalizer=f=350:t=q:w=1:g=-1.5,equalizer=f=3500:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-16:TP=-2:LRA=7,silenceremove=start_periods=1:start_threshold=-42dB:stop_periods=-1:stop_duration=0.26:stop_threshold=-42dB:stop_silence=0.2')
     n=int(.012*SR); x[:n]*=np.linspace(0,1,n); x[-n:]*=np.linspace(1,0,n); return x
 speak()
 vo={}; t=0.
