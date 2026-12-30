@@ -3,14 +3,17 @@ import subprocess,json,os
 from concurrent.futures import ThreadPoolExecutor as T
 D='/home/user/blend/'; FT='/home/user/kinarakasari/ops/fonts/Mukta-ExtraBold.ttf'
 def path(s): return next(p for p in (f'{D}{d}/{s}.mp4' for d in ('sea','nasa','clips')) if os.path.exists(p))
-BOX={'merc':'crop=3400:1912:220:150','kitt':'crop=600:440:20:20','brimstone':'crop=600:400:20:60','climb':'crop=900:506:190:250'}   # cut frames and burnt-in text off
-def credit(s): return 'Photo: U.S. Navy' if s=='trieste' else '3D animation' if s.startswith(('fall_','hole_','planets_','worlds_')) else 'Footage: U.S. Air Force, 1960' if s=='kitt' else 'Footage: NOAA Ocean Exploration' if os.path.exists(f'{D}sea/{s}.mp4') else 'Footage: NASA'
+BOX={'lights':'crop=1660:934:80:140','merc':'crop=3400:1912:220:150','kitt':'crop=600:440:20:20','brimstone':'crop=600:400:20:60','climb':'crop=900:506:190:250'}   # cut frames and burnt-in text off
+def credit(s): return 'AI video' if s.startswith('ai_') or s.endswith('_w') else 'Photo: U.S. Navy' if s=='trieste' else '3D animation' if s.startswith(('fall_','hole_','planets_','worlds_','sun_','sunw_')) else 'Footage: U.S. Air Force, 1960' if s=='kitt' else 'Footage: NOAA Ocean Exploration' if os.path.exists(f'{D}sea/{s}.mp4') else 'Footage: NASA'
 def one(a):
     out,src,st,x,d,wide,m=a; W,H=(1920,1080) if wide else (1080,1920); vf=[]
+    T_=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',path(src)],capture_output=True,text=True).stdout); st=max(0,min(st,T_-d-.1))   # a shot never runs past the end of its clip; a clip that is too short is slowed down
+    if T_<d+.1: vf.append(f'setpts={(d+.2)/T_:.3f}*PTS')
     if src=='edl': BOX['edl']='crop=1900:1068:10:500' if st<30 else 'crop=2240:1260:850:270' if st<164 else 'crop=1320:742:285:1210'
     if src=='jup': BOX['jup']='crop=1500:844:210:262'
     b={('beryl',545):'928:522:170:100',('icps',30):'2608:1467:576:20',('pmc',64):'672:378:622:300',('pmc',83):'1008:567:454:250'}.get((src,int(st)),''); vf+=['crop='+b] if b else [BOX[src]] if src in BOX else []
     if wide: vf.append(f'scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(in_w-{W})*{x}:(in_h-{H})/2')
+    elif src in ('ecl','corona'): vf.append(f'scale={W}:{H}:flags=lanczos')   # filmed upright
     else: vf.append(f"scale=-2:1240:flags=lanczos,crop='min(in_w,1080)':1240:(in_w-min(in_w\\,1080))*{x}:0,split[a][b];[b]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,gblur=16,scale=1080:1920,eq=brightness=-.16[c];[c][a]overlay=(W-w)/2:130")   # tall: the clip large in the upper part, its own blurred light behind
     vf.append('fps=25,unsharp=5:5:.5')
     if m:
