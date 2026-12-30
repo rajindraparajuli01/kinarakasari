@@ -131,7 +131,7 @@ for k,f in (('youtube',youtube),('yt_engaged',yt_long_engage),('facebook',facebo
     if st.get(k): continue
     if LONG and k!='youtube' and wait()>0:
         if wait()>900: print('planned for later: run this again from 15 min before the time',flush=True); break
-        time.sleep(wait()+20)
+        time.sleep(wait()+120)
     try: f()
     except (Exception,SystemExit) as e: print('FAILED',k,e,flush=True)
 if not LONG: ig.flush()
