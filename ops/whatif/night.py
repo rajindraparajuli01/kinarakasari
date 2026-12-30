@@ -9,7 +9,7 @@ Q=[('italy',.52,.42,'ITALY','Number one. You know this shape.','Italy. Even in t
 ('korea',.60,.40,'SOUTH KOREA','Number five. It looks like an island, but it is not.','South Korea! The dark land above it is North Korea.')]
 sm=lambda x:(lambda x:x*x*(3-2*x))(min(1,max(0,x)))
 def view(im,x,y,z):   # x,y: point of the picture that sits at 50 % / 34 % of the screen
-    h,w=im.shape[:2]; s=w/W/z; M=np.float32([[s,0,x*w-W/2*s],[0,s,y*h-H*.34*s]]); return cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REFLECT)
+    h,w=im.shape[:2]; s=w/W/z; M=np.float32([[s,0,x*w-W/2*s],[0,s,y*h-H*.34*s]]); return cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_CONSTANT,borderValue=(5,5,16))
 def write(n,frames):
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-c:v','libx264','-crf','15','-preset','fast','-pix_fmt','yuv420p',f'{D}clips/night_{n}.mp4'],stdin=subprocess.PIPE)
     for f in frames: p.stdin.write(np.ascontiguousarray(f).tobytes())
