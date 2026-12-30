@@ -1,6 +1,6 @@
 # YouTube via Composio proxy (rebuilt 22 Dec). Channels: kina (ca_d-8-Meoksfjr), gilded (ca_bHZiQIr74lTd).
 # usage: python3 yt.py whoami <ch> | video <ch> <mp4> <meta.json> | like <ch> <id> | comment <ch> <id> "text" | list <ch> [n]
-# meta.json: title, description, tags[], categoryId, publishAt (ISO, optional -> private+scheduled; else public), thumbnail (optional), playlist (optional), lang
+# meta.json: title, description, tags[], categoryId, publishAt (ISO, optional -> private+scheduled; else public), thumbnail (jpg path), playlist (optional), lang
 import sys,json,subprocess,os
 B='https://backend.composio.dev/api/v3'; CA={'kina':('ca_7T9VzQQCH3U6','kinarakasari'),'gilded':('ca_bHZiQIr74lTd','gilded')}
 G='https://www.googleapis.com'
@@ -23,6 +23,7 @@ if __name__=='__main__':
     if cmd=='whoami': print(json.dumps(data(proxy(ch,'GET',f'{G}/youtube/v3/channels?part=snippet&mine=true')).get('items',[{}])[0].get('snippet',{}).get('title')))
     elif cmd=='video':
         f,m=sys.argv[3],json.load(open(sys.argv[4]))
+        if not os.path.exists(m.get('thumbnail') or ''): sys.exit('make the thumbnail first (Shorts: cover.py, 1080x1920) and name it in "thumbnail"')
         st={'privacyStatus':'private','publishAt':m['publishAt'],'selfDeclaredMadeForKids':False} if m.get('publishAt') else {'privacyStatus':'public','selfDeclaredMadeForKids':False}
         st['containsSyntheticMedia']=True
         sn={k:m[k] for k in ('title','description','tags','categoryId') if k in m}

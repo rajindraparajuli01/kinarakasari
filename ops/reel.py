@@ -2,10 +2,12 @@
 # "long" = the daily bulletin: YouTube and Facebook get <name>.mp4 (wide, <name>_thumb.jpg on YouTube), TikTok gets <name>_v.mp4 (a tall cut of the top stories, under 10 min); no stories and no Instagram.
 #   "publishAt" (UTC, 2026-12-27T13:45:00Z) in <name>_yt.json: YouTube is uploaded now and goes public by itself at that time; run the same command again from 15 min before it, and the rest waits for that time.
 # needs <name>.mp4, <name>_cap.txt and <name>_yt.json {title,description,tags}. YouTube Short (public) -> Facebook Reel -> TikTok (public via Buffer, inbox draft if that fails) -> Instagram Reel (queued; it uses the copy in Buffer).
+# <name>_cover.jpg (cover.py) = the Reel's thumbnail on YouTube, Facebook and Instagram; on TikTok it is the last 0.2 s of the video, because TikTok only takes a frame.
 # Progress is saved in <name>_pub.json, so a re-run continues and never posts twice.
 import sys,json,os,subprocess,time,base64,datetime
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); import yt,fb,ig
-P,C,XC=sys.argv[1:4]; LONG=sys.argv[4:]==['long']; name=os.path.basename(P); mp4=P+('_v.mp4' if LONG else '.mp4'); cap=open(P+'_cap.txt').read(); SF=P+'_pub.json'
+P,C,XC=sys.argv[1:4]; LONG=sys.argv[4:]==['long']; name=os.path.basename(P); mp4=P+('_v.mp4' if LONG else '.mp4'); cap=open(P+'_cap.txt').read(); SF=P+'_pub.json'; COVER=P+'_cover.jpg'
+if __name__=='__main__' and not LONG and not os.path.exists(COVER): sys.exit('make the cover first: python3 cover.py ... '+COVER)
 st=json.load(open(SF)) if os.path.exists(SF) else {}
 BUF_ORG,BUF_TIKTOK='6b2fa74ea5ce6d526cb95c32','6b2fa7b601be4a856c0684c0'
 def save(k,v): st[k]=v; json.dump(st,open(SF,'w')); print(k,v,flush=True)
@@ -21,7 +23,8 @@ def youtube():
     if not v.get('id'): raise Exception(json.dumps(v)[:300])
     save('youtube',v['id'])
     if LONG and not os.path.exists(P+'_thumb.jpg'): subprocess.run(['ffmpeg','-v','error','-y','-ss','1.2','-i',P+'.mp4','-frames:v','1','-vf','scale=1280:720','-q:v','2',P+'_thumb.jpg'],check=True)
-    if LONG: print('thumbnail',bool(yt.resumable('kina',f"{yt.G}/upload/youtube/v3/thumbnails/set?videoId={v['id']}&uploadType=resumable",{},P+'_thumb.jpg','image/jpeg').get('items')),flush=True)
+    th=P+'_thumb.jpg' if LONG else COVER
+    if os.path.exists(th): print('thumbnail',bool(yt.resumable('kina',f"{yt.G}/upload/youtube/v3/thumbnails/set?videoId={v['id']}&uploadType=resumable",{},th,'image/jpeg').get('items')),flush=True)
     if not LONG: yt_engage()
 def yt_engage():
     for a in (['like','kina',st['youtube']],['comment','kina',st['youtube'],C]): subprocess.run(['python3',f'{D}/yt.py',*a])
@@ -35,6 +38,7 @@ def facebook():
     f=fb.post(f'{fb.PAGE}/video_reels',t,data={'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':cap})
     if not (u.get('success') and f.get('success')): raise Exception(json.dumps([u,f])[:300])
     save('facebook',vid)
+    if os.path.exists(COVER): print('Facebook cover',fb.post(f'{vid}/thumbnails',t,{'source':COVER},{'is_preferred':'true'}).get('success'),flush=True)
     subprocess.run(['python3',f'{D}/fb.py','videostory',mp4])
 def fb_chunks(t,path,title):   # one 580 MB request got no answer (27 Dec), so long videos go up in parts of the size Facebook asks for
     e=f'{fb.PAGE}/videos'; r=s=fb.post(e,t,data={'upload_phase':'start','file_size':os.path.getsize(path)}); part=P+'_part.bin'
@@ -66,14 +70,23 @@ def fb_wait():
 def long_engage(): engage(fb_wait()); save('engaged',True)
 def instagram():   # Instagram fetches the file from a public link: Facebook's links are refused, so it takes the copy in our Buffer account ("?f=.mp4" only tells ig.py that it is a video)
     a=buffer('query($i:PostInput!){post(input:$i){assets{source thumbnail}}}',i={'id':st['tiktok']})['post']['assets'][0]; u=a['source']+'?f=.mp4'
-    ig.add(dict(name=name+'_reel',cover=a['thumbnail'] or None,kind='reel',url=u,caption=cap,ig_comment=C,**({'story':u} if seconds()<=60 else {}))); save('instagram','queued')   # Instagram stories stop at 60 s
+    ig.add(dict(name=name+'_reel',cover=cover_url() or a['thumbnail'] or None,kind='reel',url=u,caption=cap,ig_comment=C,**({'story':u} if seconds()<=60 else {}))); save('instagram','queued')   # Instagram stories stop at 60 s
+def cover_url():   # Instagram wants a public link: an unpublished Page photo gives one
+    if not os.path.exists(COVER): return None
+    t=fb.token(); i=fb.post(f'{fb.PAGE}/photos',t,{'source':COVER},{'published':'false'}).get('id')
+    return max(fb.get(i,t,fields='images')['images'],key=lambda x:x['width'])['source'] if i else None
+def tt_cover():   # the video for TikTok with the cover as its last 0.2 s
+    if LONG or not os.path.exists(COVER): return mp4,1200
+    o=P+'_tt.mp4'; n=seconds()
+    subprocess.run(['ffmpeg','-v','error','-y','-i',mp4,'-i',COVER,'-filter_complex',f"[1]scale=1080:1920[c];[0][c]overlay=enable='gte(t,{n-.2:.2f})'",'-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',o],check=True)
+    return o,int(n*1000)-100
 def buffer(query,**v):
     r=curl('-X','POST','https://api.buffer.com','-H','Content-Type: application/json','-d',json.dumps({'query':query,'variables':v}))
     if r.get('errors') or not r.get('data'): raise Exception('Buffer '+json.dumps(r)[:300])
     return r['data']
 def tt_posted(): return next((n['node']['id'] for n in buffer('query($i:PostsInput!){posts(input:$i,first:15){edges{node{id text status}}}}',i={'organizationId':BUF_ORG,'filter':{'channelIds':[BUF_TIKTOK]}})['posts']['edges'] if n['node']['status']!='error' and fb.key(n['node']['text'])==fb.key(cap)),None)
 def seconds(): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',mp4],capture_output=True,text=True,check=True).stdout)
-def shrink(limit):   # Buffer takes 100 MB in one upload, the TikTok inbox 64 MB
+def shrink(limit,mp4=mp4):   # Buffer takes 100 MB in one upload, the TikTok inbox 64 MB
     if os.path.getsize(mp4)<=limit: return mp4
     o=P+'_small.mp4'; r=int(limit*.93*8/seconds())-192000
     subprocess.run(['ffmpeg','-v','error','-y','-i',mp4,'-c:v','libx264','-preset','medium','-b:v',str(r),'-maxrate',str(int(r*1.4)),'-bufsize',str(r*2),'-c:a','aac','-b:a','192k','-movflags','+faststart',o],check=True)
@@ -97,11 +110,11 @@ def tiktok():
         time.sleep(10)
     print('TikTok still sending, check post',pid,flush=True)
 def tt_send(b64):
-    f=shrink(95_000_000); n=os.path.getsize(f)
+    f,at=tt_cover(); f=shrink(95_000_000,f); n=os.path.getsize(f)
     u=curl('-X','POST','https://uploads.buffer.com/uploads','-H','Tus-Resumable: 1.0.0','-H','Content-Type: application/offset+octet-stream','-H',f'Upload-Length: {n}','-H',f"Upload-Metadata: filename {b64(name+'.mp4')},organizationId {b64(BUF_ORG)}",'--data-binary',f'@{f}')
     if not u.get('id'): raise Exception('Buffer upload '+json.dumps(u)[:300])
     for k in range(20):
-        p=buffer('mutation($i:CreatePostInput!){createPost(input:$i){... on PostActionSuccess{post{id}} ... on MutationError{message}}}',i={'text':cap[:2200],'channelId':BUF_TIKTOK,'schedulingType':'automatic','mode':'shareNow','needsApproval':False,'assets':[{'video':{'id':u['id'],'metadata':{'thumbnailOffset':1200}}}],'metadata':{'tiktok':{'isAiGenerated':True}}})['createPost']
+        p=buffer('mutation($i:CreatePostInput!){createPost(input:$i){... on PostActionSuccess{post{id}} ... on MutationError{message}}}',i={'text':cap[:2200],'channelId':BUF_TIKTOK,'schedulingType':'automatic','mode':'shareNow','needsApproval':False,'assets':[{'video':{'id':u['id'],'metadata':{'thumbnailOffset':at}}}],'metadata':{'tiktok':{'isAiGenerated':True}}})['createPost']
         if p.get('post') or 'ready' not in p.get('message','') and 'process' not in p.get('message',''): break
         time.sleep(10)
     if not p.get('post'): raise Exception('Buffer post '+json.dumps(p)[:300])
