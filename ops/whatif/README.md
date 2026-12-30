@@ -21,3 +21,4 @@ GAMES: country from space (geo.py, made) | city from space at night | flag with 
 REAL FOOTAGE: rocket landing seen from above | hurricane flown through | the Sun's biggest flare | lightning seen from orbit | volcano seen from the space station
 LONG: the deepest place on Earth metre by metre | falling into Jupiter | a journey to the edge of the universe | every way the world almost ended
 MADE for 30 Dec: jump on six worlds (worlds.py, jump.script.py), Mars landing camera (mars.py), flags without colour (flags.py), jump into Jupiter (jupiter.py), long: survive on every planet (planets.py, survive.py). Render with rend.sh (background job, 2-h limit: start it again, finished frames are skipped), then chain.sh.
+UPLOADED for 30 Dec: jump jdpZrswmlUk, mars qXsVddH6T20, survive (long) Hozrsa1EzVw, flags uPfcOmFXjxo, jupiter gCgAbRZZA34. Before: hole F7BNyGR0aTA, fire rTbhF5Jmf1c, journey (long) PZIT75n9aHM, geo Qte5y4rr7UY, deep TF1QDmsZj70.
