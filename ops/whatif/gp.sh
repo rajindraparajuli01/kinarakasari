@@ -1,5 +1,5 @@
 # sh gp.sh <film> [fps] : draws the missing frames, puts sound and words on them -> <film>.mp4
-cd /home/user/blend; n=$1; F=${2:-25}; /home/user/bpyenv/bin/python $n.py 67 8 all > $n.log 2>&1; tail -1 $n.log
+cd /home/user/blend; n=$1; F=${2:-25}; /home/user/bpyenv/bin/python $n.py 67 ${3:-8} all 0 1 > $n.log 2>&1; tail -1 $n.log
 python3 - $n $F <<'P'
 import json,sys,subprocess
 n,F=sys.argv[1:]; T=json.load(open(n+'_t.json')); a=['ffmpeg','-v','error','-y','-framerate',F,'-i',f'out/{n}/%04d.jpg','-i',n+'.wav']; f='[0]scale=1080:1920:flags=lanczos,unsharp=5:5:.4[v0]'

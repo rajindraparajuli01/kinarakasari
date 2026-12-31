@@ -3,7 +3,7 @@
 Test before writing: would a taxi driver in Birgunj, a student in Pokhara and a worker in Qatar all know the name? Is there one fact they would tell a friend? If not, drop it.
 Check facts in two sources. Tradition is told as tradition (भनिन्छ, मानिन्छ). Not done by the channels we looked at (Nepal3D: first car, Kathmandu lake, Nalapani, Jung Bahadur's bracelet, Mustang caves, Sindhuligadhi; Man Ra Marma: life in the old winters, salt from Tibet): their subjects are free, but their angle, title, script and pictures are not ours.
 1. न्यातपोल: why it never fell (made, 1 Jan)
-2. माछापुच्छ्रे: the peak nobody may climb; in 1957 two men turned back just below the top
+2. माछापुच्छ्रे: the peak nobody may climb; in 1957 two men turned back just below the top (made, 2 Jan; whatif/mach.py, machchain.sh, text posts/2027-01-02/mach.json)
 3. नेपालको झन्डा: why it is the only national flag that is not a rectangle, and the geometry written in the constitution
 4. यती: footprints of 1951, the "yeti hair", and what DNA said
 5. सगरमाथा was under the sea: shells and sea-lily fossils near the summit
