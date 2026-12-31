@@ -1,7 +1,7 @@
 # AI video clips, free and without a daily limit: LTX-Video 2B distilled (Lightricks, open weights) on this computer's processor.
 # usage: /home/user/ltx/venv/bin/python ai.py jobs.json tall|wide     jobs = [["out.mp4","prompt",seconds], ...]   (one load for all; never together with a voice job: ~11 GB)
 # Good at: landscapes, weather, objects, crowds from far, vehicles, light. Bad at: faces, hands, letters, flags. LOOK at every clip.
-# Rules: real footage first; no real people, no news event shown as if filmed, no victims, nothing sexual. Stamp every clip "AI video".
+# Rules: real footage first; no real people, no news event shown as if filmed, no victims, nothing sexual. No stamp on screen (user, 31 Dec).
 import sys,json,torch,os,time,gc
 from diffusers import LTXConditionPipeline,LTXVideoTransformer3DModel,AutoencoderKLLTXVideo
 import imageio

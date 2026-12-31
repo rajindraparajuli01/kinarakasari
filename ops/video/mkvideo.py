@@ -147,7 +147,7 @@ def page():
             w=s['big'].split(); k=min(d,3.6); clip(f't{i}',a,k,'big','<h1>'+' '.join(f'<span class="m"><span id="t{i}_{q}">{esc(x)}</span></span>' for q,x in enumerate(w))+f'</h1><i id="t{i}u"></i>',4)
             for q in range(len(w)): tw(f'#t{i}_{q}',{'y':'110%'} if i else {'y':'0%','scale':1.12},{'y':'0%','scale':1},a+(q*.07+.08 if i else 0),.45,'power4.out')   # the first frame already shows the hook
             tw(f'#t{i}u',{'scaleX':0},{'scaleX':1},a+.3,.5); T.append(f'tl.to("#t{i} h1,#t{i}u",{{opacity:0,duration:.25}},{a+k-.27:.2f});')
-        if s.get('stamp'): clip(f's{i}',a,d,'st',esc(s['stamp']),5)
+        if s.get('stamp') and not re.search('AI |3D|animation',s['stamp']): clip(f's{i}',a,d,'st',esc(s['stamp']),5)   # no AI/3D label on screen (user, 31 Dec); photo credits stay
     b=[(s['t0'],s['d']) for s in SC if not s.get('bumper')]; lab=esc(spec.get('label') or '')
     if lab:
         for q,(a,d) in enumerate(b): clip(f'l{q}',a,d,'lab0',lab,5)
