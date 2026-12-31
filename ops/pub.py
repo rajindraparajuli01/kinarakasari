@@ -3,7 +3,7 @@
 import sys,json,subprocess,os,time,re
 D=os.path.dirname(os.path.abspath(__file__)); P,KC,XC,IC=sys.argv[1:5]; name=os.path.basename(P); sys.path.insert(0,D); import fb,ig
 sh=lambda *a: subprocess.run(['python3',*a],capture_output=True,text=True).stdout.strip()
-print(sh(f'{D}/kpost.py',P+'.json',P))
+subprocess.run(['python3',f'{D}/kpost.py',name+'.json',name],cwd=os.path.dirname(P) or '.',check=True)   # photo paths are relative to the post's folder; stop here rather than post an old picture
 cap=open(P+'_cap.txt').read(); t=fb.token(); pid=None
 for k in range(6):   # Facebook can post the photo and lose the reply, so look for it before every try
     try:
