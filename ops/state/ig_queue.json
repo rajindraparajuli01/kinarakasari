@@ -1,14 +1,6 @@
 {
- "last_feed": 1798687428.2957063,
+ "last_feed": 1798690349.446542,
  "queue": [
-  {
-   "name": "leb",
-   "kind": "photo",
-   "url": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.30808-6/982480246_122117531943564428_8433877058603627559_n.jpg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=e5c1b6&_nc_ohc=GAExWjOfV68Q7kNvwEeDg5I&_nc_oc=AdobDKT53768wQ8jsqBs_u3RggP_tg-s43Jfo0OXopdBhLafvtcvnmHZ5WhKrShgKOE&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AMAeTUEEAAAA&_nc_gid=9Otdv-AVx4HN_pELDZ4elg&_nc_tpa=Q5bMBQJbPUQy693OfTD6mqDZ6_YlQjpEOIWJwQsRhE2Ar2Xx9hHkZxJzo1vdSoILhyPWT5NphLCLB9WQ&oh=00_AQZLDG5P_OTQA50sTNLdIXZR25AKBZ_XQND3cC1AxuN6iw&oe=6B3B9052",
-   "caption": "🇳🇵 लेबनानमा शान्तिको ड्युटी गरिरहेका ५५३ नेपाली सैनिकका परिवारका लागि ठूलो खबर आएको छ।\n\nदक्षिणी लेबनानको राष्ट्रसंघीय शान्ति मिसन (युनिफिल) को म्यान्डेट आज, डिसेम्बर ३१ मा समाप्त भएको छ। राष्ट्रसंघीय सुरक्षा परिषद्ले डिसेम्बर १८ मा १३ मतले यो निर्णय गरेको थियो। चीन र रुस मतदानमा अनुपस्थित रहेका थिए।\n\n🕊️ मिसन कहिले सुरु भएको थियो? सन् १९७८ मा, दक्षिणी लेबनानमा इजरायली सैन्य हस्तक्षेपपछि।\n🪖 के सबै सैनिक भोलि नै फर्किन्छन्? फर्किँदैनन्। फिर्ती चरणबद्ध हुनेछ र सन् २०२७ भित्र सक्ने लक्ष्य छ।\n📋 त्यसबेलासम्म के गर्छन्? नियमित गस्ती र युद्धविराम अनुगमन सकिनेछ। बारुदी सुरुङ हटाउने र मानवीय सहायतामा सहयोग गर्ने सीमित काम भने जारी रहनेछ।\n\nनेपाली सैनिकको फिर्ती राष्ट्रसंघको योजनाअनुसार हुने नेपाली सेनाका प्रवक्ता राजेन्द्र श्रेष्ठले बताएका छन्।\n\nतपाईंको परिवार वा गाउँबाट कोही शान्ति सेनामा जानुभएको छ? सलाम लेख्नुहोस् 🫡👇\n\n📷 फाइल तस्बिर (नेपाल): U.S. Army photo by Staff Sgt. Angel Heraldez, public domain, via Wikimedia Commons\n\n#NepaliArmy #UNIFIL #Peacekeepers #नेपालीसेना #Nepal #KinaRaKasari\n",
-   "ig_comment": "553 Nepali peacekeepers will come home from Lebanon by the end of 2027. एउटा सलाम 🫡👇",
-   "story": "https://scontent-iad3-2.xx.fbcdn.net/v/t39.30808-6/982480028_122117532009564428_784760689638435410_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6e20c1&_nc_ohc=arL_4DTmWNMQ7kNvwFOr5Y7&_nc_oc=AdqbfRXEqrOvhSVWkcoiT4XwBb7LldtEqXKunM26cL50wIASsOsHKVkKtDcfv-nZ1wI&_nc_zt=23&_nc_ht=scontent-iad3-2.xx&edm=AMAeTUEEAAAA&_nc_gid=V6lLCbKv1qViKWEb9LdBCw&_nc_tpa=Q5bMBQJCbw28zGlY5-OmKdi3HBM1pThthZxYMzbrpwhsnZc-W9oGoQtTwRkWJT4ANFv4X-y7iYdQkZH0&oh=00_AQbuytRSrvQO36BIgyM-Af-gVSZpcGjI2jlXSCpZQQidAQ&oe=6B3B9138"
-  },
   {
    "name": "gbs",
    "kind": "photo",
@@ -1366,6 +1358,20 @@
    "media_id": "18225653605352325",
    "comment": null,
    "at": 1798687496
+  },
+  {
+   "name": "leb",
+   "kind": "photo",
+   "media_id": "18108935732421132",
+   "comment": "18050729972684626",
+   "at": 1798690350
+  },
+  {
+   "name": "leb",
+   "kind": "story",
+   "media_id": "18125884205063122",
+   "comment": null,
+   "at": 1798690366
   }
  ],
  "hold_until": 1798034156.157859
