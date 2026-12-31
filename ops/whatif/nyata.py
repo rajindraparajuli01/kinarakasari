@@ -122,7 +122,7 @@ w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; n=w.node_tree.nodes; l=
 sd=bpy.data.lights.new('s','SUN'); sd.angle=.03; sun=bpy.data.objects.new('s',sd); S.collection.objects.link(sun)
 def light(h0,h1,col,p,rot,bg=.75): CR[0].color=(*h0,1); CR[1].color=(*h1,1); sd.color=col; sd.energy=p; sun.rotation_euler=[math.radians(x) for x in rot]; n['Background'].inputs[1].default_value=bg
 day=lambda: light((.98,.72,.48),(.16,.40,.80),(1,.82,.60),3.6,(52,0,-38)); morn=lambda: light((1,.62,.40),(.30,.42,.72),(1,.70,.45),3.4,(66,0,-52)); storm=lambda: light((.86,.56,.34),(.24,.24,.32),(1,.70,.45),3.0,(56,0,-42),.7)
-cam=bpy.data.objects.new('c',bpy.data.cameras.new('c')); S.collection.objects.link(cam); S.camera=cam; cam.data.clip_end=1500; cam.data.sensor_fit='VERTICAL'; cam.data.sensor_height=36
+cam=bpy.data.objects.new('c',bpy.data.cameras.new('c')); S.collection.objects.link(cam); S.camera=cam; WH=os.environ.get('WH'); r.resolution_x,r.resolution_y=map(int,(WH or '1080x1920').split('x')); cam.data.clip_end=1500; cam.data.sensor_fit='VERTICAL'; cam.data.sensor_height=36
 def look(p,t,lens=30,sh=0,f=0):
     j=V([noise.noise(V((f*.9,k*7.1,2)))*sh for k in range(3)]); cam.data.lens=lens; cam.location=V(p)+j; cam.rotation_euler=(V(t)+j*.4-V(p)).to_track_quat('-Z','Y').to_euler()
 sm=lambda x:(lambda x:x*x*(3-2*x))(max(0,min(1,x))); mix=lambda a,b,t:V(a)*(1-t)+V(b)*t
@@ -182,12 +182,15 @@ def shot(k):
         def mv(u,t,f):
             o=sm((t-1.2)/1.6)*(1-sm((t-6.0)/1.3)); [setattr(p,'location',(0,0,o*(i*1.0 if i<5 else 4+(i-6)*1.5 if i>6 else 0))) for i,p in enumerate(P)]; [setattr(q,'hide_render',o>.02) for p in (st,gd) for q in p.children_recursive]
             a=-1.9+u*.75; look((math.cos(a)*(50+13*o),math.sin(a)*(50+13*o),13+5*o),(0,0,15.5+5*o),30)
+    elif k==9:   # banner
+        light((1,.50,.28),(.24,.28,.55),(1,.60,.34),3.4,(70,0,-48)); crowd(30,9)
+        def mv(u,t,f): look((-14,-104,15),(-34,0,15.5),30)
     else:
         light((1,.50,.28),(.24,.28,.55),(1,.60,.34),3.4,(70,0,-48)); C=crowd(34,9)
         def mv(u,t,f): [setattr(c.location,'z',c.location.z) for c in C]; look(mix((3.4,-31,2.1),(9,-47,9),sm(u)),mix((0,0,12.5),(0,0,15.5),sm(u)),mix((26,0,0),(30,0,0),sm(u))[0])
     return mv
-mv=shot(SH); N=int(LEN[SH]*FPS); os.makedirs(f'out/nyata_{SH}',exist_ok=True); fs=[int(float(x)*(N-1)) for x in sys.argv[4].split(',')] if len(sys.argv)>4 else range(N)
+mv=shot(SH); N=int((LEN+[1,1])[SH]*FPS); os.makedirs(f'out/nyata_{SH}',exist_ok=True); fs=[int(float(x)*(N-1)) for x in sys.argv[4].split(',')] if len(sys.argv)>4 else range(N)
 for f in fs:
     p=f'/home/user/blend/out/nyata_{SH}/{f:04d}.jpg'
     if len(sys.argv)<5 and os.path.exists(p): continue
-    q=time.time(); u=f/(N-1); mv(u,u*BASE[SH],f); r.filepath=p; bpy.ops.render.render(write_still=True); print('shot',SH,f,'of',N,round(time.time()-q,1),flush=True)
+    q=time.time(); u=f/(N-1); mv(u,u*(BASE+[1,1])[SH],f); r.filepath=p; bpy.ops.render.render(write_still=True); print('shot',SH,f,'of',N,round(time.time()-q,1),flush=True)

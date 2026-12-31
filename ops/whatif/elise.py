@@ -50,7 +50,7 @@ for x in (RM-.35,RM+.35,RB-.25,RB+.25): rail(x)
 def ball(m): bpy.ops.mesh.primitive_uv_sphere_add(radius=BR,segments=48,ring_count=24); bpy.ops.object.shade_smooth(); o=bpy.context.object; o.data.materials.append(m); return o
 gold,_=mat((1,.55,.08),.16,.75,.55); sil,_=mat((.55,.85,1),.16,.6,.55); A=ball(gold); C=ball(sil)
 def light(e,s,c): d=bpy.data.lights.new('l','AREA'); d.energy=e; d.size=s; d.color=c; o=bpy.data.objects.new('l',d); S.collection.objects.link(o); return o
-K=light(900,5,(1,.93,.85)); F=light(500,6,(.45,.6,1)); cam=bpy.data.objects.new('c',bpy.data.cameras.new('c')); S.collection.objects.link(cam); S.camera=cam; cam.data.lens=30; cam.data.sensor_fit='VERTICAL'; cam.data.sensor_height=36
+K=light(900,5,(1,.93,.85)); F=light(500,6,(.45,.6,1)); cam=bpy.data.objects.new('c',bpy.data.cameras.new('c')); S.collection.objects.link(cam); S.camera=cam; WH=os.environ.get('WH'); r.resolution_x,r.resolution_y=map(int,(WH or '1080x1920').split('x')); cam.data.lens=30; cam.data.sensor_fit='VERTICAL'; cam.data.sensor_height=36
 def aim(o,p,t): o.location=p; o.rotation_euler=(V(t)-V(p)).to_track_quat('-Z','Y').to_euler()
 def hop(H,t,rad):
     if t<=H[0][0]: d=H[0][0]-t; a=ang(t); return V((math.cos(a)*rad,math.sin(a)*rad,zz(H[0][0])+BR+.5*22*d*d))

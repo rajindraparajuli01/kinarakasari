@@ -9,6 +9,7 @@ D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); import yt,fb
 P,C,XC=sys.argv[1:4]; LONG=sys.argv[4:]==['long']; name=os.path.basename(P); mp4=P+('_v.mp4' if LONG else '.mp4'); cap=open(P+'_cap.txt').read(); SF=P+'_pub.json'; COVER=P+'_cover.jpg'
 if __name__=='__main__' and not LONG and not os.path.exists(COVER): sys.exit('make the cover first: python3 cover.py ... '+COVER)
 st=json.load(open(SF)) if os.path.exists(SF) else {}
+M=json.load(open(P+'_yt.json')); AI=M.pop('ai',False); TT_AI=M.pop('tt_ai',True); NOYT=M.pop('noyt',False)   # ai: realistic AI scenes (YouTube's switch; not needed for plain animation or a clone of one's own voice). tt_ai: TikTok wants its switch for a cloned voice, not for a simulation. noyt: an English-channel video that is only shared here
 BUF_ORG,BUF_TIKTOK='6b2fa74ea5ce6d526cb95c32','6b2fa7b601be4a856c0684c0'
 def save(k,v): st[k]=v; json.dump(st,open(SF,'w')); print(k,v,flush=True)
 def curl(*a): return json.loads(subprocess.run(['curl','-s','-m','600',*a],capture_output=True).stdout or b'{}')
@@ -18,8 +19,8 @@ def yt_posted(title):   # an upload can succeed and lose its reply, so every ste
 def wait():   # seconds until the planned time
     a=json.load(open(P+'_yt.json')).get('publishAt'); return datetime.datetime.fromisoformat(a.replace('Z','+00:00')).timestamp()-time.time() if a else 0
 def youtube():
-    m=json.load(open(P+'_yt.json')); at=m.pop('publishAt',None); v={'id':yt_posted(m['title'])}
-    if not v['id']: v=yt.resumable('kina',f'{yt.G}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{'snippet':{**m,'categoryId':'25','defaultLanguage':'ne','defaultAudioLanguage':'ne'},'status':{**({'privacyStatus':'private','publishAt':at} if wait()>60 else {'privacyStatus':'public'}),'selfDeclaredMadeForKids':False,'containsSyntheticMedia':True}},P+'.mp4','video/mp4')
+    m=dict(M); at=m.pop('publishAt',None); v={'id':yt_posted(m['title'])}
+    if not v['id']: v=yt.resumable('kina',f'{yt.G}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{'snippet':{**m,'categoryId':'27','defaultLanguage':'ne','defaultAudioLanguage':'ne'},'status':{**({'privacyStatus':'private','publishAt':at} if wait()>60 else {'privacyStatus':'public'}),'selfDeclaredMadeForKids':False,'containsSyntheticMedia':AI}},P+'.mp4','video/mp4')
     if not v.get('id'): raise Exception(json.dumps(v)[:300])
     save('youtube',v['id'])
     if LONG and not os.path.exists(P+'_thumb.jpg'): subprocess.run(['ffmpeg','-v','error','-y','-ss','1.2','-i',P+'.mp4','-frames:v','1','-vf','scale=1280:720','-q:v','2',P+'_thumb.jpg'],check=True)
@@ -114,7 +115,7 @@ def tt_send(b64):
     u=curl('-X','POST','https://uploads.buffer.com/uploads','-H','Tus-Resumable: 1.0.0','-H','Content-Type: application/offset+octet-stream','-H',f'Upload-Length: {n}','-H',f"Upload-Metadata: filename {b64(name+'.mp4')},organizationId {b64(BUF_ORG)}",'--data-binary',f'@{f}')
     if not u.get('id'): raise Exception('Buffer upload '+json.dumps(u)[:300])
     for k in range(20):
-        p=buffer('mutation($i:CreatePostInput!){createPost(input:$i){... on PostActionSuccess{post{id}} ... on MutationError{message}}}',i={'text':cap[:2200],'channelId':BUF_TIKTOK,'schedulingType':'automatic','mode':'shareNow','needsApproval':False,'assets':[{'video':{'id':u['id'],'metadata':{'thumbnailOffset':at}}}],'metadata':{'tiktok':{'isAiGenerated':True}}})['createPost']
+        p=buffer('mutation($i:CreatePostInput!){createPost(input:$i){... on PostActionSuccess{post{id}} ... on MutationError{message}}}',i={'text':cap[:2200],'channelId':BUF_TIKTOK,'schedulingType':'automatic','mode':'shareNow','needsApproval':False,'assets':[{'video':{'id':u['id'],'metadata':{'thumbnailOffset':at}}}],'metadata':{'tiktok':{'isAiGenerated':TT_AI}}})['createPost']
         if p.get('post') or 'ready' not in p.get('message','') and 'process' not in p.get('message',''): break
         time.sleep(10)
     if not p.get('post'): raise Exception('Buffer post '+json.dumps(p)[:300])
@@ -128,7 +129,7 @@ def tiktok_draft():
     if c not in ('200','201'): raise Exception('TikTok upload HTTP '+c)
     save('tiktok',d.get('publish_id')); print('TikTok DRAFT in the inbox')
 for k,f in (('youtube',youtube),('yt_engaged',yt_long_engage),('facebook',facebook_long),('tiktok',tiktok),('engaged',long_engage)) if LONG else (('youtube',youtube),('facebook',facebook),('engaged',long_engage),('tiktok',tiktok),('instagram',instagram)):
-    if st.get(k): continue
+    if st.get(k) or NOYT and k=='youtube': continue
     if LONG and k!='youtube' and wait()>0:
         if wait()>900: print('planned for later: run this again from 15 min before the time',flush=True); break
         time.sleep(wait()+120)

@@ -25,7 +25,7 @@ if __name__=='__main__':
         f,m=sys.argv[3],json.load(open(sys.argv[4]))
         if not os.path.exists(m.get('thumbnail') or ''): sys.exit('make the thumbnail first (Shorts: cover.py, 1080x1920) and name it in "thumbnail"')
         st={'privacyStatus':'private','publishAt':m['publishAt'],'selfDeclaredMadeForKids':False} if m.get('publishAt') else {'privacyStatus':'public','selfDeclaredMadeForKids':False}
-        st['containsSyntheticMedia']=True
+        st['containsSyntheticMedia']=m.get('ai',False)   # only realistic AI scenes need YouTube's switch
         sn={k:m[k] for k in ('title','description','tags','categoryId') if k in m}
         if m.get('lang'): sn['defaultLanguage']=m['lang']; sn['defaultAudioLanguage']=m['lang']
         v=resumable(ch,f'{G}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{'snippet':sn,'status':st},f,'video/mp4')
