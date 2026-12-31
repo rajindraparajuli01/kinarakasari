@@ -12,7 +12,7 @@ def wiki(**k):
         try: return json.loads(r).get('query',{}).get('pages',{}).values()
         except ValueError: n<2 and pause()
     raise SystemExit('Wikimedia is busy, try later: '+r[:150].decode(errors='replace'))
-def free(l): return bool(re.match(r'(?i)(cc0|cc[ -]by(-sa)?[ -]\d|public domain|pd)',l))   # no NC, no ND
+def free(l): return bool(re.match(r'(?i)(cc0|public domain|pd)',l))   # only what needs no credit (user, 31 Dec)
 def info(p): i=p['videoinfo'][0]; m=i['extmetadata']; t=lambda k:re.sub('<.*?>','',m.get(k,{}).get('value','')).strip(); return i,t('LicenseShortName'),' '.join(t('Artist').split())[:80]
 if sys.argv[1]=='find':
     q=sys.argv[2]; n=int((sys.argv[3:] or [15])[0])

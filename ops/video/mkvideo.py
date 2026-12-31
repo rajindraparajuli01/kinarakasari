@@ -12,7 +12,7 @@ from bumper import bumper
 H=os.path.dirname(os.path.abspath(__file__)); SR=44100; FPS=25; GAP=.34 if (sys.argv+['']*2)[4]=='ne' else .22   # like a newsreader: short breaths inside a story, a clear pause before the next one
 spec=json.load(open(sys.argv[1])); OUT=os.path.abspath(sys.argv[2]); FMT=sys.argv[3] if len(sys.argv)>3 else 'short'; LANG=sys.argv[4] if len(sys.argv)>4 else 'en'
 W,Hh=(1080,1920) if FMT=='short' else (1920,1080); BR=spec.get('brand','gilded'); ACC='#e8be5c' if BR=='gilded' else '#ffd400'; ACC2='#8c5a1e' if BR=='gilded' else '#00b8cc'
-MUSIC={'kina':'"Deliberate Thought"','gilded':'"Dark Fog"'}[BR]+' Kevin MacLeod (incompetech.com), CC BY 4.0'   # the licence needs this credit: it is also shown on screen
+for _s in spec['scenes']: assert not re.search('CC.BY|GFDL',_s.get('stamp') or ''),'this picture needs a credit; use public domain, CC0, Pexels or our own: '+_s['stamp']   # nothing is credited on screen (user, 31 Dec)
 tmp=tempfile.mkdtemp(dir=os.environ.get('TMPD','/tmp')); run=lambda *a: subprocess.run([str(x) for x in a],check=True)
 kinds=[x.get('bumper') for x in spec['scenes']]
 if not spec.get('part') and 'intro' not in kinds: spec['scenes'].insert(1,{'bumper':'intro'})
@@ -147,11 +147,9 @@ def page():
             w=s['big'].split(); k=min(d,3.6); clip(f't{i}',a,k,'big','<h1>'+' '.join(f'<span class="m"><span id="t{i}_{q}">{esc(x)}</span></span>' for q,x in enumerate(w))+f'</h1><i id="t{i}u"></i>',4)
             for q in range(len(w)): tw(f'#t{i}_{q}',{'y':'110%'} if i else {'y':'0%','scale':1.12},{'y':'0%','scale':1},a+(q*.07+.08 if i else 0),.45,'power4.out')   # the first frame already shows the hook
             tw(f'#t{i}u',{'scaleX':0},{'scaleX':1},a+.3,.5); T.append(f'tl.to("#t{i} h1,#t{i}u",{{opacity:0,duration:.25}},{a+k-.27:.2f});')
-        if s.get('stamp') and not re.search('AI |3D|animation',s['stamp']): clip(f's{i}',a,d,'st',esc(s['stamp']),5)   # no AI/3D label on screen (user, 31 Dec); photo credits stay
     b=[(s['t0'],s['d']) for s in SC if not s.get('bumper')]; lab=esc(spec.get('label') or '')
     if lab:
         for q,(a,d) in enumerate(b): clip(f'l{q}',a,d,'lab0',lab,5)
-    clip('mc',b[-1][0],b[-1][1],'mus','Music: '+esc(MUSIC),5)
     F=''.join(f"@font-face{{font-family:Mk;font-weight:{w};src:url('assets/Mukta-{n}.ttf')}}" for n,w in (('SemiBold',600),('Bold',700),('ExtraBold',800)))
     css=F+f'''*{{margin:0;padding:0;box-sizing:border-box}}body{{background:#000}}#root{{position:relative;width:{W}px;height:{Hh}px;overflow:hidden;font-family:Mk;color:#fff}}#bg{{position:absolute;left:0;top:0;width:{W}px;height:{Hh}px;object-fit:cover}}
 .clip{{position:absolute}}.shade{{inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 22%,transparent {'45%' if short else '58%'},rgba(0,0,0,.72) {'64%' if short else '92%'},rgba(0,0,0,.55))}}

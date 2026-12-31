@@ -1,4 +1,4 @@
-# Fetch licensed HD photos from Wikimedia Commons. usage: python3 wm.py <outdir> "<query or Category:Name>" [n] (Category: browses a category; use it when search is busy)  -> <slug>_<i>.jpg + credits.txt (only files >=1920 px wide, free licences)
+# Fetch licensed HD photos from Wikimedia Commons. usage: python3 wm.py <outdir> "<query or Category:Name>" [n] (Category: browses a category; use it when search is busy)  -> <slug>_<i>.jpg + credits.txt (only files >=1920 px wide that need NO credit: public domain or CC0; user, 31 Dec)
 import sys,os,re,json,time,urllib.parse as up,urllib.request as ur,html
 UA={'User-Agent':'FreeMediaSearch/1.0 (small photo and video search script; low volume)'}
 import time,urllib.error
@@ -12,7 +12,7 @@ def R(u,t=60):
 def J(u): return json.loads(R(u))
 out,q=sys.argv[1],sys.argv[2]; n=int(sys.argv[3]) if len(sys.argv)>3 else 3; os.makedirs(out,exist_ok=True)
 slug=re.sub(r'[^a-z0-9]+','_',q.lower()).strip('_')
-api='https://commons.wikimedia.org/w/api.php?'+up.urlencode(dict(action='query',format='json',**(dict(generator='categorymembers',gcmtitle=q,gcmtype='file',gcmlimit=40) if q.startswith('Category:') else dict(generator='search',gsrsearch=f'filetype:bitmap {q}',gsrnamespace=6,gsrlimit=30)),prop='imageinfo',iiprop='url|size|extmetadata|mime',iiurlwidth=1920))
+api='https://commons.wikimedia.org/w/api.php?'+up.urlencode(dict(action='query',format='json',**(dict(generator='categorymembers',gcmtitle=q,gcmtype='file',gcmlimit=200) if q.startswith('Category:') else dict(generator='search',gsrsearch=f'filetype:bitmap {q}',gsrnamespace=6,gsrlimit=50)),prop='imageinfo',iiprop='url|size|extmetadata|mime',iiurlwidth=1920))
 for _t in range(4):
     _d=J(api)
     if (_d.get('error') or {}).get('code')!='cirrussearch-too-busy-error': break
@@ -22,7 +22,7 @@ pages=sorted(_d.get('query',{}).get('pages',{}).values(),key=lambda p:p.get('ind
 for p in pages:
     ii=(p.get('imageinfo') or [{}])[0]; m=ii.get('extmetadata',{})
     lic=m.get('LicenseShortName',{}).get('value','')
-    if ii.get('mime')!='image/jpeg' or ii.get('width',0)<1920 or not re.search(r'CC BY|CC0|Public domain|PD',lic,re.I) or 'NC' in lic or 'ND' in lic: continue
+    if ii.get('mime')!='image/jpeg' or ii.get('width',0)<1920 or not re.match(r'CC0|Public domain|PD|No restrictions',lic,re.I): continue
     art=' '.join(html.unescape(re.sub('<[^>]+>','',m.get('Artist',{}).get('value','unknown'))).split())
     f=f'{out}/{slug}_{k}.jpg'
     for t in range(3):
