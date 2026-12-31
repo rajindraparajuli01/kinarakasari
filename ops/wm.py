@@ -1,6 +1,6 @@
 # Fetch licensed HD photos from Wikimedia Commons. usage: python3 wm.py <outdir> "<query or Category:Name>" [n] (Category: browses a category; use it when search is busy)  -> <slug>_<i>.jpg + credits.txt (only files >=1920 px wide, free licences)
 import sys,os,re,json,time,urllib.parse as up,urllib.request as ur,html
-UA={'User-Agent':'KinaRaKasariBot/1.0 (social media news page; contact via page)'}
+UA={'User-Agent':'FreeMediaSearch/1.0 (small photo and video search script; low volume)'}
 import time,urllib.error
 def R(u,t=60):
     # honour Wikimedia's Retry-After on 429 (waits as the server asks; max 6 tries)

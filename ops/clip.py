@@ -2,7 +2,7 @@
 #                                                python3 clip.py get <commons title | pexels id> out.mp4   -> 1080p mp4 without sound + licence line in <folder>/credits.txt
 # LOOK at every clip before use: right place, no watermark, no unrelated identifiable person beside a sensitive claim.
 import sys,json,subprocess,re,os,urllib.parse as U
-UA='KinaRaKasariBot/1.0 (social media news page; contact via page)'   # the same name as wm.py: one honest client
+UA='FreeMediaSearch/1.0 (small photo and video search script; low volume)'   # the same name as wm.py: one honest client
 import time
 def pause(): time.sleep(47)   # Wikimedia asks for 45 s after a 429
 def curl(u,*o): return subprocess.run(['curl','-sL','-m','90','-A',UA,u,*o],capture_output=True).stdout
