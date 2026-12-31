@@ -1,15 +1,6 @@
 {
- "last_feed": 1798684239.224738,
+ "last_feed": 1798687428.2957063,
  "queue": [
-  {
-   "name": "sidreel_reel",
-   "cover": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.30808-6/981028974_122117530755564428_5916075635108213389_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=054031&_nc_ohc=8oSRGjLja08Q7kNvwFcN6eH&_nc_oc=AdpohbgEx_cQFSLGYLgrHHxbaYq1Mr-tPSvefuRHdoNd5jTLQNEsdCXUBMDZimveTRw&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AMAeTUEEAAAA&_nc_gid=b2GpUX6XFsM6rRbOiPy_bQ&_nc_tpa=Q5bMBQLW8Ej3eA8_-NAguJY3rRQTb84NTe1NrBOxh5Thj6dyvOe_ZiET6u8QN8NLmBUawJjWT2i5U0a-&oh=00_AQYEx4PaOP16RwEKXm6N5GNTt1xCQa7mii-8-dCNkymiJw&oe=6B3B7D11",
-   "kind": "reel",
-   "url": "https://buffer-media-uploads.s3.amazonaws.com/6b2fa74ea5ce6d526cb95c32/6b35be03d4a4df948b0547bd?f=.mp4",
-   "caption": "🥇 एघार वर्षका सिद्धार्थ रानाले दिल्लीमा नेपालको झन्डा उँचो बनाएका छन्!\n\nनयाँ दिल्लीको तालकटोरा स्टेडियममा भइरहेको अन्तर्राष्ट्रिय कराँते प्रतियोगिताको ३७ किलो तौल समूहमा उनले भारतीय प्रतिद्वन्द्वीलाई ६–० ले हराएर स्वर्ण पदक जितेका हुन्। प्रतियोगितामा नेपाल, भारत, भुटान र श्रीलंकासहितका देशका ७०० भन्दा बढी खेलाडी सहभागी छन्।\n\n🥋 तपाईंले सानोमा कुन खेल खेल्नुहुन्थ्यो? कमेन्टमा लेख्नुहोस् 👇\n\nSiddhartha Rana, 11, has won karate gold for Nepal in New Delhi with a 6–0 victory.\n\nयो आवाज हाम्रो आफ्नै आवाजको एआई क्लोन हो। दृश्यहरू एआई भिडियो हुन्, वास्तविक खेलका होइनन्।\n🎵 \"Deliberate Thought\" by Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#Karate #NepalSports #SiddharthaRana #Nepal #कराँते #KinaRaKasari\n",
-   "ig_comment": "सिद्धार्थलाई बधाई दिन एउटा 🥇 कमेन्ट गर्नुहोस्! तपाईंले सानोमा कुन खेल खेल्नुहुन्थ्यो? 👇",
-   "story": "https://buffer-media-uploads.s3.amazonaws.com/6b2fa74ea5ce6d526cb95c32/6b35be03d4a4df948b0547bd?f=.mp4"
-  },
   {
    "name": "nyr",
    "kind": "photo",
@@ -1361,6 +1352,20 @@
    "media_id": "18121633913015284",
    "comment": null,
    "at": 1798684257
+  },
+  {
+   "name": "sidreel_reel",
+   "kind": "reel",
+   "media_id": "18114346286252852",
+   "comment": "17923262388504486",
+   "at": 1798687429
+  },
+  {
+   "name": "sidreel_reel",
+   "kind": "story",
+   "media_id": "18225653605352325",
+   "comment": null,
+   "at": 1798687496
   }
  ],
  "hold_until": 1798034156.157859
