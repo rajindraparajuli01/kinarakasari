@@ -1,15 +1,6 @@
 {
- "last_feed": 1798693257.8514268,
+ "last_feed": 1798696485.991127,
  "queue": [
-  {
-   "name": "v_resreel_reel",
-   "cover": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.30808-6/982298467_122117578035564428_1612735017724057236_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=054031&_nc_ohc=FhlJTCwwWscQ7kNvwFVd9qs&_nc_oc=AdpwcCwTgEE5GDwq1Quu3ZV-NM2SFqtXVqRII4XD-OzE9Qzltjvc6FpIB0BmX0sBJjM&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&edm=AMAeTUEEAAAA&_nc_gid=_lvZ_Av6AzM05zXMXVb1Pg&_nc_tpa=Q5bMBQKpKCPwwAts45ASzayFJGcV7icyyT4KE03LADBDnTo3HfnnvUZWLoKcvpTdgkYiRfKqxMgFNGmp&oh=00_AQY4qwFi6U-TaG6-Wgqjowzv-Vl_q38CW3YEmTmCzsE0cg&oe=6B3BCF93",
-   "kind": "reel",
-   "url": "https://buffer-media-uploads.s3.amazonaws.com/6b2fa74ea5ce6d526cb95c32/6b35eaac35c3e8495655f847?f=.mp4",
-   "caption": "😅 \"भोलिदेखि पक्का जिम जान्छु!\" यो वाक्य यो वर्ष पनि सुनिनेछ, होइन त?\n\nनयाँ वर्षको संकल्पबारे अध्ययनले के भन्छ?\n📉 करिब २९ प्रतिशतको संकल्प दुई हप्तामै टुट्छ।\n💪 तर ६ महिनापछि पनि ४६ प्रतिशत सफल थिए। परिवर्तन चाहेर पनि संकल्प नगर्नेमा भने ४ प्रतिशत मात्र सफल भए।\n📅 नयाँ बानी बस्न औसतमा ६६ दिन लाग्छ। कसैलाई १८ दिन पुग्छ, कसैलाई २५० दिनभन्दा बढी पनि लाग्न सक्छ।\n✅ एक दिन छुट्दैमा बानी बिग्रिँदैन।\n\nसाना टिप्स: एउटा मात्र लक्ष्य रोज्नुहोस्, सानोबाट सुरु गर्नुहोस्, साथीलाई सुनाउनुहोस्।\n\nयो वर्षको तपाईंको संकल्प के हो? कमेन्टमा लेख्नुहोस्! 👇\n\nIn one well-known study, people who made a New Year's resolution were far more likely to succeed than those who did not.\n\n🎵 \"Deliberate Thought\" by Kevin MacLeod (incompetech.com), CC BY 4.0\n\n#NewYear2027 #NewYearResolution #नयाँवर्ष #Nepal #Motivation #KinaRaKasari\n",
-   "ig_comment": "यो वर्ष तपाईंको एउटा संकल्प के हो? 🎯👇",
-   "story": "https://buffer-media-uploads.s3.amazonaws.com/6b2fa74ea5ce6d526cb95c32/6b35eaac35c3e8495655f847?f=.mp4"
-  },
   {
    "name": "gbs",
    "kind": "photo",
@@ -1395,6 +1386,20 @@
    "media_id": "18112709477568409",
    "comment": null,
    "at": 1798693277
+  },
+  {
+   "name": "v_resreel_reel",
+   "kind": "reel",
+   "media_id": "18130770374473976",
+   "comment": "18356619328252060",
+   "at": 1798696486
+  },
+  {
+   "name": "v_resreel_reel",
+   "kind": "story",
+   "media_id": "17909896095608150",
+   "comment": null,
+   "at": 1798696555
   }
  ],
  "hold_until": 1798034156.157859
