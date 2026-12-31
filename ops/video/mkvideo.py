@@ -4,6 +4,7 @@
 # gfx: {"type":"count","to":1400,"pre":"","suf":"+","label":..} | {"type":"bars","title":..,"items":[[label,value,shown text]..]} | {"type":"list","title":..,"items":[..]} | {"type":"steps","title":..,"items":[[year,text]..]}
 #      {"type":"versus","a":[title,text],"b":[title,text]} | {"type":"map","on":["BGD"],"box":[lon0,lat0,lon1,lat1],"pins":[[name,lon,lat]..],"path":[[lon,lat]..]}
 # A scene {"bumper":"intro"|"outro"} places the channel intro/exit; by default the intro follows the first scene (the hook) and the exit comes last.
+# "story":true (3D stories, 1 Jan 2027): clear picture, use "big" titles, no gfx boxes.
 # "part":true = one piece of a longer video: no automatic intro/exit. Parts rendered in the same format are joined with join.sh.
 # Steps: voice (clone.py, cached) -> camera shots with depth (cv2) -> captions and graphics on top (HyperFrames) -> voice + quiet music + sounds at -14 LUFS.
 import sys,json,os,subprocess,wave,tempfile,hashlib,shutil,html,re
@@ -13,6 +14,7 @@ H=os.path.dirname(os.path.abspath(__file__)); SR=44100; FPS=25; GAP=.34 if (sys.
 spec=json.load(open(sys.argv[1])); OUT=os.path.abspath(sys.argv[2]); FMT=sys.argv[3] if len(sys.argv)>3 else 'short'; LANG=sys.argv[4] if len(sys.argv)>4 else 'en'
 W,Hh=(1080,1920) if FMT=='short' else (1920,1080); BR=spec.get('brand','gilded'); ACC='#e8be5c' if BR=='gilded' else '#ffd400'; ACC2='#8c5a1e' if BR=='gilded' else '#00b8cc'
 for _s in spec['scenes']: assert not re.search('CC.BY|GFDL',_s.get('stamp') or ''),'this picture needs a credit; use public domain, CC0, Pexels or our own: '+_s['stamp']   # nothing is credited on screen (user, 31 Dec)
+STORY=spec.get('story')   # 3D stories: the picture stays clear, titles at the top, captions lower, hardly any darkening
 tmp=tempfile.mkdtemp(dir=os.environ.get('TMPD','/tmp')); run=lambda *a: subprocess.run([str(x) for x in a],check=True)
 kinds=[x.get('bumper') for x in spec['scenes']]
 if not spec.get('part') and 'intro' not in kinds: spec['scenes'].insert(1,{'bumper':'intro'})
@@ -88,7 +90,7 @@ def shoot():
         for k,f in enumerate(g):
             if last is not None and k<7 and not s.get('bumper') and not SC[j-1].get('bumper'):   # whip into the next scene
                 u=ease((k+1)/8); o=int(W*(1-u)); f=np.concatenate([last[:,W-o:],f[:,:W-o]],1) if o else f; b=int(W*.06*np.sin(np.pi*u))|1; f=cv2.blur(f,(b,1))
-            if s.get('gfx'): f=(cv2.GaussianBlur(cv2.resize(f,None,fx=.25,fy=.25),(0,0),5)*.5).astype('u1'); f=cv2.resize(f,(W,Hh),interpolation=cv2.INTER_LINEAR)
+            if s.get('gfx') and not STORY: f=(cv2.GaussianBlur(cv2.resize(f,None,fx=.25,fy=.25),(0,0),5)*.5).astype('u1'); f=cv2.resize(f,(W,Hh),interpolation=cv2.INTER_LINEAR)
             p.stdin.write(np.ascontiguousarray(f).tobytes()); keep=f
         last=np.array(keep); print('shot',j+1,'of',len(SC),flush=True)
     p.stdin.close(); assert p.wait()==0,'background video failed'
@@ -151,7 +153,7 @@ def page():
     if lab:
         for q,(a,d) in enumerate(b): clip(f'l{q}',a,d,'lab0',lab,5)
     F=''.join(f"@font-face{{font-family:Mk;font-weight:{w};src:url('assets/Mukta-{n}.ttf')}}" for n,w in (('SemiBold',600),('Bold',700),('ExtraBold',800)))
-    css=F+f'''*{{margin:0;padding:0;box-sizing:border-box}}body{{background:#000}}#root{{position:relative;width:{W}px;height:{Hh}px;overflow:hidden;font-family:Mk;color:#fff}}#bg{{position:absolute;left:0;top:0;width:{W}px;height:{Hh}px;object-fit:cover}}
+    css=F+(f'.shade{{background:linear-gradient(180deg,rgba(0,0,0,.30),transparent 26%,transparent 56%,rgba(0,0,0,.42) 72%,rgba(0,0,0,.15))!important}}.big{{bottom:auto!important;top:{205 if short else 90}px!important}}'+('.cap{top:1235px!important}' if short else '') if STORY else '')+f'''*{{margin:0;padding:0;box-sizing:border-box}}body{{background:#000}}#root{{position:relative;width:{W}px;height:{Hh}px;overflow:hidden;font-family:Mk;color:#fff}}#bg{{position:absolute;left:0;top:0;width:{W}px;height:{Hh}px;object-fit:cover}}
 .clip{{position:absolute}}.shade{{inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 22%,transparent {'45%' if short else '58%'},rgba(0,0,0,.72) {'64%' if short else '92%'},rgba(0,0,0,.55))}}
 .cap{{left:{110 if short else 200}px;right:{190 if short else 200}px;{'top:1075px;height:190px' if short else 'bottom:70px;height:150px'};display:flex;align-items:{'center' if short else 'flex-end'};justify-content:center;text-align:center;font-weight:800;font-size:{66 if short else 58}px;line-height:1.3;text-shadow:0 0 10px #000,0 4px 8px #000,0 0 26px rgba(0,0,0,.8)}}
 .big{{left:{90 if short else 130}px;right:{90 if short else 500}px;{'bottom:880px' if short else 'top:300px'};text-align:{'center' if short else 'left'}}}.big h1{{font-weight:800;font-size:{118 if short else 122}px;line-height:1.28;color:{ACC};text-shadow:0 6px 26px rgba(0,0,0,.85),0 0 6px #000}}.big .m{{display:inline-block;overflow:hidden;padding:12px 6px 0;vertical-align:top}}.big .m span{{display:inline-block}}.big i{{display:block;height:12px;width:260px;margin:{'14px auto 0' if short else '14px 0 0'};background:{ACC2};transform-origin:{'center' if short else 'left'}}}
