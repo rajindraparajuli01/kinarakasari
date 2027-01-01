@@ -20,6 +20,7 @@ Check facts in two sources. Tradition is told as tradition (भनिन्छ, 
 16. Accidents and disasters everybody remembers: only from the official report, respectful, no victims shown, nobody blamed
 Palace massacre of 2001 and other cases with living people: not without the user's word.
 ## Gravity Plays (English): one simple question or one tune, understood without sound or language in one second, a different mechanism and ending every time
+FROM 3 JAN: 1:30-2:50 min with world-famous free tunes, our own beat and drops (PLAN.md).
 Ours, not theirs: the tension is "will it finish?", the music comes exactly from the hits, every film ends with something that could not be guessed. Not used by us: "it only takes N dominoes to ...", eight marbles playing one song, triangle to wheel, country marble races with the floor opening.
 1. Two marbles play "Für Elise" down a spiral (elise.py)
 2. One ball, 60 seconds of dominoes that draw a picture you only see from above
