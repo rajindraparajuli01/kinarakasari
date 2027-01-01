@@ -5,7 +5,7 @@ const isDrop=i=>TY[i]&&TY[i][0]=='d',rd=t=>Math.max(0,last(S,t));
 // the road: distance z=V*t, bending left-right and up-down
 const px=z=>7*Math.sin(z*.021)+2.5*Math.sin(z*.05+1),py=z=>2.2*Math.sin(z*.027+2)-z*.03;
 const at=(t,x,y=0)=>{const z=V*t,d=(px(z+.1)-px(z-.1))/.2,n=Math.hypot(1,d);return new T.Vector3(px(z)+x/n,py(z)+y,-z+x*d/n)},yaw=t=>{const z=V*t;return -Math.atan((px(z+.1)-px(z-.1))/.2)};
-const hue=[.62,.52,.78,.92,.08,.58,.45,.72,.97,.14,.6],L={gold:{c:0,w:1.15,r:R0,col:0xffa012},bass:{c:-2.35,w:0,r:.46,col:0xdfe8ff},side:{c:2.3,w:.45,r:.25,col:0xff3d8b}};
+const hue=[.62,.52,.78,.92,.56,.66,.44,.74,.97,.58,.7],L={gold:{c:0,w:1.15,r:R0,col:0xffa012},bass:{c:-2.35,w:0,r:.46,col:0xdfe8ff},side:{c:2.3,w:.45,r:.25,col:0xff3d8b}};
 const keys=[]; for(const v in L){const n=D.voices[v],a=n.map(x=>x[1]),lo=Math.min(...a),hi=Math.max(...a); L[v].t=n.map(x=>x[0]); L[v].p=n.map(([t,m],i)=>{const u=(m-lo)/(hi-lo||1),x=L[v].c+L[v].w*(u*2-1)*.95; keys.push({v,t,i,u,x}); return [t,x,m]})} keys.sort((a,b)=>a.t-b.t); const KT=keys.map(k=>k.t);
 const geo={gold:new RoundedBoxGeometry(.82,.2,.62,3,.07),bass:new RoundedBoxGeometry(1.5,.26,1.9,3,.1),side:new RoundedBoxGeometry(.62,.16,.62,3,.06)},small=new RoundedBoxGeometry(.8,.2,.5,3,.07);
 const pool=[...Array(120)].map((_,i)=>{const m=new T.Mesh(small,phys(0xffffff)); m.castShadow=m.receiveShadow=true; s.add(m); return m});
