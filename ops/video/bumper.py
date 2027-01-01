@@ -66,7 +66,7 @@ def bumper(brand,kind,W,H,out):
         else:
             by=gy+ti.height/2+90*k; fb=F('Montserrat',50*k,800); b1=pill(word,fb,(254,44,85),(255,255,255),k); b2=pill('FOLLOWING' if tall else 'SUBSCRIBED',fb,(66,66,66),(255,255,255),k,True)
             subs=[(text('NEW VIDEOS EVERY DAY',F('Montserrat',44*k,700),(255,240,215,255),k),by+130*k,.8),(text('@thegildedhourglass',F('Montserrat',46*k,700),(240,185,80,255),k),by+205*k,.9)]
-    elif intro: subs=[(text('KINA RA KASARI',F('Poppins-ExtraBold',86*k),(255,255,255,255),k),y0+100*k,.7),(text('NEWS  •  FACTS  •  EXPLAINED',F('Poppins-SemiBold',42*k),(245,166,50,255),k),y0+172*k,.78)]
+    elif intro: subs=[(text('KINA RA KASARI',F('Poppins-ExtraBold',86*k),(255,255,255,255),k),y0+100*k,.7),(text('HISTORY  •  MYSTERY  •  TRUE STORIES',F('Poppins-SemiBold',42*k),(245,166,50,255),k),y0+172*k,.78)]
     else:
         by=y0+235*k; b1=pill(word,F('Poppins-ExtraBold',66*k),(255,255,255),(8,10,14),k)
         subs=[(text('भिडियो मन पर्‍यो? लाइक र सेयर गर्नुहोस्',F('Mukta-Bold',66*k),(255,255,255,255),k),y0+100*k,.5),(text('Facebook · Instagram · YouTube: Kina Ra Kasari',F('Poppins-SemiBold',36*k),(165,215,232,255),k),by+130*k,.68),(text('TikTok: @kina.ra.kassari',F('Poppins-SemiBold',36*k),(165,215,232,255),k),by+185*k,.76)]
