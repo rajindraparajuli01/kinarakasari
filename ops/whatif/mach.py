@@ -92,7 +92,7 @@ def shot(k):
             o(t); a=3.45-.5*u if k==0 else 3.0+.35*u if k==21 else 3.35+.5*u; R=62-10*sm(u) if k==0 else 90+8*u if k==21 else 30+3*u; z=60+7*u if k==0 else 50 if k==21 else 73+3*u
             look((math.cos(a)*R,math.sin(a)*R,z),(0,0,58 if k==0 else 52 if k==21 else 65.5),(38 if k!=24 else 36)*(1.25 if TALL else 1)); fl and fl((0,0,68),t)
     elif k==1:
-        noon(); peak((-58,0,0)); e=peak((62,0,0),fn=ever); box((0,60,1.2),(1400,900,2),GRN[1]); ridge(300,34,HILL,.16,1); [box((x,-20,z),(w,.5,.7),YEL) for x,z,w in ((-58,70,60),(62,88.6,60))]; o=clouds(16,80,130,14)
+        noon(); fade=lambda fn: lambda X,Y: (fn(X,Y)+4)*np.clip((72-np.maximum(abs(X),abs(Y)))/24,0,1)**.8-4; peak((-58,0,0),fn=fade(machh)); e=peak((62,0,0),fn=fade(ever)); box((0,60,1.2),(1400,900,2),GRN[1]); ridge(300,34,HILL,.16,1); [box((x,-20,z),(w,.5,.7),YEL) for x,z,w in ((-58,70,60),(62,88.6,60))]; o=clouds(16,80,130,14)
         def mv(u,t,f): o(t); e.scale=(1,1,max(.05,sm((t-.6)/1.8))); look((-14+22*u,-212,64),(2,0,44),40)
     elif k in (2,25):
         (dawn if k==2 else dusk)(); box((0,60,-.1),(500,330,.2),WATER); peak((6,330,0),1.45,.0,300); ridge(235,40,HILL,.16,1); ridge(205,20,GRN[1],.2,3); random.seed(4)
