@@ -18,8 +18,6 @@ EVERY DAY: 3-4 Shorts, 15-25 s, 1080x1920, no talking: public at 17:00Z, 20:00Z,
 EVERY MONDAY from 4 Jan, 18:00Z: one long video of 8-10 min, 1920x1080: our simulations in longer versions, new angles and a few new ones, not the same Shorts one after another. Draw it bit by bit from Saturday.
 NIGHT RUN 23:05: numbers in one line into state/test30.json; like and one short question comment on newly public videos (state/gilded_engaged.json); write the Shorts, look at 3-4 small test frames of each, improve once, check that the notes meet the hits and -14 LUFS; draw one after the other; upload with yt.py (title under 60 characters, #shorts, 1-2 lines of description, categoryId 24, lang en); keep the mp4s three days for Kina; share one at about 8 AM; then go on drawing Kina's long video.
 
-AFTER 08:00Z on 1 Jan, FIRST: `python3 yt.py video gilded /home/user/blend/ny_en.mp4 gilded/jan01/ny.json` (New Year wish, public at once), like and comment it, then delete this line. Kina's wish is already out everywhere.
-AFTER 08:00Z on 1 Jan (quota): `python3 banner.py gilded assets/gp_banner.jpg assets/gp_desc.txt "marble music" ...` once, then delete this line.
 MAKING ONE: a film file like whatif/pend.py or race.py (shared parts gp.py), `python3 x.py sound`, test frames, then `sh gp.sh x`, cover with gpcover.py (clean frame, words off the subject).
 
 ## Both
