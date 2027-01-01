@@ -8,7 +8,8 @@ L=sys.argv[1]; ID='Zyphra/ZONOS3-Mini'; REF='/home/user/voices/ref.wav'
 load=lambda: WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=torch.get_num_threads())
 c=lambda s:re.sub(r'[^\w\u0900-\u097f]','',s.lower())
 def clear(f,t): return difflib.SequenceMatcher(None,c(t),c(' '.join(s.text for s in W.transcribe(librosa.load(f,sr=16000)[0],language=L)[0])),autojunk=False).ratio()
-todo=json.load(open(sys.argv[2]))
+todo=[[t,f] for t,f in json.load(open(sys.argv[2])) if not os.path.exists(f)]   # finished lines are kept, so a restart costs nothing
+if not todo: sys.exit()
 if L=='ne':
     best={}
     for seed in (1,2,3):
