@@ -1,4 +1,4 @@
-# Gravity Plays channel art. usage: WH=1000x1000 bpyenv python gpart.py 100 64 logo | WH=2560x1440 ... banner  -> out/gpart_<kind>.png (see-through), finished by gpart2.py
+# Keys of Gravity channel art. usage: WH=1000x1000 bpyenv python gpart.py 100 64 logo | WH=2560x1440 ... banner  -> out/gpart_<kind>.png (see-through), finished by gpart2.py
 import sys,math,random; from gp import run
 K=sys.argv[3]; sys.argv[3:]=['frames','0']; F='/home/user/kinarakasari/ops/fonts/Poppins-ExtraBold.ttf'
 def build(g):
@@ -36,10 +36,10 @@ def build(g):
         for s in (-.22,.22): g.tube([(x,y+s,z) for x,y,z in P],.07,g.mat(c,.2,.1,.5))
     g.light(1150,9,(1,.95,.9),(-9,-17,12)); g.light(700,9,(.55,.6,1),(12,-13,3)); g.light(900,7,(1,.35,.8),(3,9,9)); g.light(300,10,(.9,.92,1),(0,-24,-2))
     if K=='logo':
-        planet((0,1.5,1.75),1.72,3.05,30,math.radians(24),math.radians(-15),(-2.45,-.62),.47); text('GRAVITY',2,0,-1.2,(.96,.96,1),.3,7.5); text('PLAYS',2,0,-2.95,(1,.60,.02),.5,5.5)
+        planet((0,1.5,1.75),1.72,3.05,30,math.radians(24),math.radians(-15),(-2.45,-.62),.47); text('KEYS OF',2,0,-1.2,(.96,.96,1),.3,5.9); text('GRAVITY',2,0,-2.72,(1,.60,.02),.5,6.6)
         note(-3.15,0,3.0,.62,(.15,.95,.85),1,-.15); note(3.35,0,3.35,.5,(1,.3,.7),0,.2); g.look((0,-34,1.5),(0,0,0),36*34/11.1)
     else:
-        text('GRAVITY',2,0,1.2,(.96,.96,1),.3,7.5); text('PLAYS',2,0,-.2,(1,.60,.02),.5,5.1)
+        text('KEYS OF',2,0,1.22,(.96,.96,1),.3,6.0); text('GRAVITY',2,0,-.27,(1,.60,.02),.5,7.3)
         planet((9.1,2,.15),1.45,2.75,30,math.radians(22),math.radians(-13),(-2.5,-.62),.38); pend(-9.5,3.1,4.6,11,4.0)
         note(-5.35,-1,1.05,.62,(.15,.95,.85),1,-.15); note(5.15,-1,1.1,.62,(1,.3,.7),0,.2); note(-4.75,-1,-1.0,.5,(1,.75,.15),0,-.2); note(4.35,-1,-1.0,.48,(.45,.55,1),1,.12)
         N=34   # a big wave of keys under everything, two marbles on it (seen on TV and in the full picture)
