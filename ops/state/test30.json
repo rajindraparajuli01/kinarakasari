@@ -12,5 +12,24 @@
  "english": {
   "views_december": "about 3000",
   "best_recent": "flags quiz 469"
+ },
+ "days": {
+  "2027-01-01": {
+   "kina": {
+    "name": "Kina Ra Kasari",
+    "subscriberCount": 49,
+    "viewCount": 7107
+   },
+   "gilded": {
+    "name": "The Gilded Hourglass",
+    "subscriberCount": 102,
+    "viewCount": 10579
+   },
+   "jFw5d737-3k": 4,
+   "Lr1u9ukccx0": 8,
+   "kzhXvAhBhgs": 0,
+   "fb_followers": 23,
+   "fb_wish": 187
+  }
  }
 }
