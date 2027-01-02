@@ -1,0 +1,2 @@
+Categories: amelia "Category:Amelia Earhart|Amelia Earhart portrait 1937" · plane "Category:Lockheed Model 10 Electra|Amelia Earhart Electra 1937" · island "Category:Nikumaroro|Nikumaroro atoll" · itasca "USCGC Itasca 1929" · ocean "Category:Howland Island|Pacific Ocean aerial" · clips from ops/video/clips: phone, file, finger, lab · beach = trees on a beach: "driftwood tree lagoon atoll".
+Real, HD, public-domain photos of Earhart are fine; no AI image of her, no remains. Check each photo's own title: searches return look-alikes. Sources: see build.py.

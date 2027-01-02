@@ -1,0 +1,46 @@
+{
+ "start": "2027-01-01",
+ "end": "2027-01-30",
+ "kina": {
+  "youtube_subs": 48,
+  "youtube_views": 6802,
+  "youtube_videos": 95,
+  "typical_short_views": 24,
+  "facebook_followers": 23,
+  "best_fb_reel": 473
+ },
+ "english": {
+  "views_december": "about 3000",
+  "best_recent": "flags quiz 469"
+ },
+ "days": {
+  "2027-01-01": {
+   "kina": {
+    "name": "Kina Ra Kasari",
+    "subscriberCount": 49,
+    "viewCount": 7107
+   },
+   "gilded": {
+    "name": "The Gilded Hourglass",
+    "subscriberCount": 102,
+    "viewCount": 10579
+   },
+   "jFw5d737-3k": 4,
+   "Lr1u9ukccx0": 8,
+   "kzhXvAhBhgs": 0,
+   "fb_followers": 23,
+   "fb_wish": 187
+  },
+  "2027-01-02": {
+   "at": "13:42Z",
+   "nyata_long_yt": 46,
+   "sports_long_yt": 67,
+   "wish_yt": 9,
+   "wish_gilded": 620,
+   "elise": 1043,
+   "pend": 942,
+   "race": 502,
+   "note": "gilded numbers at 08:10Z"
+  }
+ }
+}

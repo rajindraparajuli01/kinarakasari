@@ -1,0 +1,395 @@
+{
+ "long": [
+  {
+   "text": "In October 2026, a team landed on a remote Pacific island to check a strange shape in a satellite picture. They hoped it was the most famous missing plane in the world.",
+   "big": "THE SHAPE IN THE LAGOON",
+   "cat": "island"
+  },
+  {
+   "text": "It belonged, they thought, to Amelia Earhart, who vanished in 1937. What they found ended one theory. But it did not end the mystery.",
+   "big": "WHERE IS AMELIA EARHART?",
+   "cat": "amelia"
+  },
+  {
+   "text": "This is Day 30 of our Mystery series: the last flight of Amelia Earhart.",
+   "big": "DAY 30",
+   "cat": "plane"
+  },
+  {
+   "text": "By 1937, Earhart was one of the most famous pilots alive. Five years earlier, she had become the first woman to fly alone, without stopping, across the Atlantic Ocean.",
+   "big": "FIRST WOMAN ACROSS, ALONE",
+   "cat": "amelia"
+  },
+  {
+   "text": "Now she wanted something even bigger, a flight around the world. Her plane was a twin engined Lockheed Electra, and her navigator was Fred Noonan.",
+   "gfx": {
+    "type": "list",
+    "title": "THE LAST FLIGHT",
+    "items": [
+     "Pilot: Amelia Earhart",
+     "Navigator: Fred Noonan",
+     "Plane: Lockheed Electra"
+    ]
+   },
+   "cat": "plane"
+  },
+  {
+   "text": "They left Miami on the first of June, and flew east across South America, Africa and Asia. By the end of the month they had reached Lae, in New Guinea, with about twenty two thousand miles behind them.",
+   "gfx": {
+    "type": "count",
+    "to": 22000,
+    "pre": "",
+    "suf": "",
+    "label": "miles already flown"
+   },
+   "cat": "plane"
+  },
+  {
+   "text": "Only the Pacific was left, and the next stop was the hardest. Howland Island is a flat strip of land, barely more than a mile long, and more than two and a half thousand miles from Lae.",
+   "gfx": {
+    "type": "steps",
+    "title": "THE HARDEST LEG",
+    "items": [
+     [
+      "1",
+      "Take off from Lae"
+     ],
+     [
+      "2",
+      "2,556 miles of ocean"
+     ],
+     [
+      "3",
+      "Find one tiny island"
+     ]
+    ]
+   },
+   "cat": "howl"
+  },
+  {
+   "text": "They took off on the second of July, heavily loaded with fuel, for a flight of about twenty hours. At Howland, a Coast Guard ship called the Itasca was waiting to guide them in.",
+   "big": "2 JULY 1937",
+   "cat": "itasca"
+  },
+  {
+   "text": "As morning came, the ship could hear Earhart's voice, strong and clear. But she could not hear the ship. Each side was calling, and only one of them was getting through.",
+   "gfx": {
+    "type": "versus",
+    "a": [
+     "THE SHIP",
+     "Could hear her"
+    ],
+    "b": [
+     "EARHART",
+     "Could not hear the ship"
+    ]
+   },
+   "cat": "phone"
+  },
+  {
+   "text": "Then came a message that everyone on board remembered. She said that they must be close, but could not see the ship, and that gas was running low.",
+   "big": "GAS IS RUNNING LOW",
+   "cat": "itasca"
+  },
+  {
+   "text": "About an hour later, she reported that they were flying along a line, running north and south. Then the radio went quiet. It was the last message the ship ever received from her.",
+   "big": "THE LAST MESSAGE",
+   "cat": "ocean"
+  },
+  {
+   "text": "The Navy and the Coast Guard searched the ocean for more than two weeks. It cost four million dollars, and it was the most expensive search in American history up to that time.",
+   "gfx": {
+    "type": "count",
+    "to": 4,
+    "pre": "$",
+    "suf": " million",
+    "label": "the cost of the search in 1937"
+   },
+   "cat": "ocean"
+  },
+  {
+   "text": "They found nothing. No wreckage, no life raft, and no sign of Earhart or Noonan. In January 1939, she was officially declared dead.",
+   "big": "NOTHING WAS FOUND",
+   "cat": "ocean"
+  },
+  {
+   "text": "The Navy's conclusion was simple. The plane had run out of fuel, and come down in the sea near Howland. It is still the explanation that most historians accept.",
+   "big": "THE SIMPLEST ANSWER",
+   "cat": "file"
+  },
+  {
+   "text": "But that last message left a door open. If she was flying along a line to the south, it might have led her to another island, about four hundred miles away.",
+   "big": "ANOTHER ISLAND?",
+   "cat": "island"
+  },
+  {
+   "text": "Today it is called Nikumaroro. It has a wide, flat reef, and some researchers believe that the Electra could have landed there, leaving Earhart and Noonan as castaways.",
+   "gfx": {
+    "type": "versus",
+    "a": [
+     "THEORY ONE",
+     "Lost at sea"
+    ],
+    "b": [
+     "THEORY TWO",
+     "Castaways"
+    ]
+   },
+   "cat": "island"
+  },
+  {
+   "text": "In 1940, a British officer reported that human bones had been found on that island, along with part of a shoe and a box for a navigation instrument. He wondered if they could be hers.",
+   "big": "1940",
+   "cat": "file"
+  },
+  {
+   "text": "A doctor in Fiji measured the bones, and decided that they came from a man. Then the bones were lost. In 2018, an anthropologist studied his old measurements again, and argued that they fitted Earhart after all.",
+   "gfx": {
+    "type": "steps",
+    "title": "THE LOST BONES",
+    "items": [
+     [
+      "1940",
+      "Found on the island"
+     ],
+     [
+      "1941",
+      "A doctor says: a man"
+     ],
+     [
+      "2018",
+      "A new study disagrees"
+     ]
+    ]
+   },
+   "cat": "finger"
+  },
+  {
+   "text": "Other experts were not convinced. The study had only seven old measurements to work with, and the box was later linked to a survey team. Without the bones, nobody can test their DNA.",
+   "big": "NO BONES, NO DNA",
+   "cat": "lab"
+  },
+  {
+   "text": "Meanwhile, others kept looking at sea. Deep sea teams have scanned the ocean floor around Howland Island again and again, with sonar. None of them has found her plane.",
+   "big": "THE DEEP SEARCH",
+   "cat": "ocean"
+  },
+  {
+   "text": "Then, in 2020, somebody noticed a shape in a satellite picture of Nikumaroro. It was long, it was bright, and it was lying in the lagoon. It became known as the Taraia Object.",
+   "big": "THE TARAIA OBJECT",
+   "cat": "island"
+  },
+  {
+   "text": "One university had a special reason to care. Purdue, in Indiana, had once employed Earhart and helped to pay for her plane. So it backed an expedition to go and look.",
+   "gfx": {
+    "type": "list",
+    "title": "THE 2026 EXPEDITION",
+    "items": [
+     "17 team members",
+     "7 days near the island",
+     "4 days on shore"
+    ]
+   },
+   "cat": "amelia"
+  },
+  {
+   "text": "Bad weather kept interrupting the work. But when the team finally reached the place, there was no metal. There was wood.",
+   "big": "NO METAL",
+   "cat": "island"
+  },
+  {
+   "text": "The object was most likely a group of large trees, washed up on a bank of sand. The bright surface that had looked like metal was a natural mineral coating.",
+   "gfx": {
+    "type": "versus",
+    "a": [
+     "FROM SPACE",
+     "It looked like metal"
+    ],
+    "b": [
+     "ON THE GROUND",
+     "Trees"
+    ]
+   },
+   "cat": "beach"
+  },
+  {
+   "text": "The leader of the expedition, Rick Pettigrew, did not call it a failure. He said that the hypothesis had been tested, and that the results were in.",
+   "big": "\"THE RESULTS ARE IN\"",
+   "cat": "file"
+  },
+  {
+   "text": "And that is how a mystery like this gets smaller. One idea is checked, and crossed off the list. Purdue says that it is still committed to the search.",
+   "gfx": {
+    "type": "list",
+    "title": "STILL NOT FOUND",
+    "items": [
+     "The plane",
+     "Amelia Earhart",
+     "Fred Noonan"
+    ]
+   },
+   "cat": "island"
+  },
+  {
+   "text": "There are other stories too, such as the claim that she was captured, or that she came home under another name. No solid evidence has ever been found for them.",
+   "big": "STORIES WITHOUT PROOF",
+   "cat": "file"
+  },
+  {
+   "text": "So here is what we know. On the second of July, 1937, Earhart and Noonan came close enough for a ship to hear them clearly. Then they disappeared, and nobody has ever found their plane.",
+   "big": "WHAT WE KNOW",
+   "cat": "plane"
+  },
+  {
+   "text": "Perhaps it is lying deep in the ocean near Howland Island. Perhaps it reached another shore. Which do you think it was, the sea or the island? Tell me in the comments.",
+   "big": "THE SEA, OR THE ISLAND?",
+   "cat": "ocean"
+  },
+  {
+   "text": "And if you like real mysteries told carefully, subscribe for the next case.",
+   "big": "SUBSCRIBE",
+   "cat": "amelia"
+  }
+ ],
+ "short1": [
+  {
+   "text": "They thought this was Amelia Earhart's plane. Then they went to look.",
+   "big": "IS THIS HER PLANE?",
+   "cat": "island"
+  },
+  {
+   "text": "In 2020, somebody noticed a long, bright shape in a satellite picture of a Pacific island. Earhart had vanished over that ocean in 1937.",
+   "big": "THE TARAIA OBJECT",
+   "cat": "amelia"
+  },
+  {
+   "text": "In October 2026, a team backed by Purdue University finally reached it. There was no metal. There was wood.",
+   "gfx": {
+    "type": "list",
+    "title": "THE 2026 EXPEDITION",
+    "items": [
+     "17 team members",
+     "7 days near the island",
+     "4 days on shore"
+    ]
+   },
+   "cat": "island"
+  },
+  {
+   "text": "The object was most likely a group of large trees, washed up on a bank of sand. The bright surface that had looked like metal was a natural mineral coating.",
+   "gfx": {
+    "type": "versus",
+    "a": [
+     "FROM SPACE",
+     "It looked like metal"
+    ],
+    "b": [
+     "ON THE GROUND",
+     "Trees"
+    ]
+   },
+   "cat": "beach"
+  },
+  {
+   "text": "One theory is crossed off the list. Her plane is still missing.",
+   "big": "STILL MISSING",
+   "cat": "plane"
+  },
+  {
+   "text": "The full story is on the channel.",
+   "big": "FULL STORY ON THE CHANNEL",
+   "cat": "plane"
+  }
+ ],
+ "short2": [
+  {
+   "text": "The ship could hear Amelia Earhart. She could not hear the ship.",
+   "gfx": {
+    "type": "versus",
+    "a": [
+     "THE SHIP",
+     "Could hear her"
+    ],
+    "b": [
+     "EARHART",
+     "Could not hear the ship"
+    ]
+   },
+   "cat": "phone"
+  },
+  {
+   "text": "It was the second of July, 1937. She was looking for a tiny island in the Pacific, on a flight around the world, and a Coast Guard ship was waiting to guide her in.",
+   "big": "2 JULY 1937",
+   "cat": "itasca"
+  },
+  {
+   "text": "Then came a message that everyone on board remembered. She said that they must be close, but could not see the ship, and that gas was running low.",
+   "big": "GAS IS RUNNING LOW",
+   "cat": "itasca"
+  },
+  {
+   "text": "About an hour later, she reported that they were flying along a line, running north and south. Then the radio went quiet. It was the last message the ship ever received from her.",
+   "big": "THE LAST MESSAGE",
+   "cat": "ocean"
+  },
+  {
+   "text": "Her plane has never been found. Do you think it went down at sea, or reached another island?",
+   "big": "SEA OR ISLAND?",
+   "cat": "ocean"
+  },
+  {
+   "text": "The full story is on the channel.",
+   "big": "FULL STORY ON THE CHANNEL",
+   "cat": "plane"
+  }
+ ],
+ "short3": [
+  {
+   "text": "Bones were found on a desert island in 1940. Were they Amelia Earhart's?",
+   "big": "1940",
+   "cat": "island"
+  },
+  {
+   "text": "A British officer reported them, along with part of a shoe and a box for a navigation instrument. Earhart had disappeared over the Pacific three years earlier.",
+   "big": "THE OFFICER'S REPORT",
+   "cat": "file"
+  },
+  {
+   "text": "A doctor in Fiji measured the bones, and decided that they came from a man. Then the bones were lost. In 2018, an anthropologist studied his old measurements again, and argued that they fitted Earhart after all.",
+   "gfx": {
+    "type": "steps",
+    "title": "THE LOST BONES",
+    "items": [
+     [
+      "1940",
+      "Found on the island"
+     ],
+     [
+      "1941",
+      "A doctor says: a man"
+     ],
+     [
+      "2018",
+      "A new study disagrees"
+     ]
+    ]
+   },
+   "cat": "finger"
+  },
+  {
+   "text": "Other experts were not convinced. The study had only seven old measurements to work with, and the box was later linked to a survey team. Without the bones, nobody can test their DNA.",
+   "big": "NO BONES, NO DNA",
+   "cat": "lab"
+  },
+  {
+   "text": "So the best clue in the case may be the one that somebody lost.",
+   "big": "THE LOST CLUE",
+   "cat": "amelia"
+  },
+  {
+   "text": "The full story is on the channel.",
+   "big": "FULL STORY ON THE CHANNEL",
+   "cat": "plane"
+  }
+ ]
+}
