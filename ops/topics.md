@@ -5,7 +5,7 @@ Check facts in two sources. Tradition is told as tradition (भनिन्छ, 
 1. न्यातपोल: why it never fell (made, 1 Jan)
 2. माछापुच्छ्रे: the peak nobody may climb; in 1957 two men turned back just below the top (made, 2 Jan; whatif/mach.py, machchain.sh, text posts/2027-01-02/mach.json)
 3. नेपालको झन्डा: why it is the only national flag that is not a rectangle, and the geometry written in the constitution (made, 3 Jan; whatif/flag.py, flagchain.sh; Shankar Nath Rimal died 26 Dec 2026)
-4. यती: footprints of 1951, the "yeti hair", and what DNA said
+4. यती: the government rule that a yeti may not be killed, footprints of 1951, what DNA said (made, 4 Jan; kg/yeti.js, whatif/yetisay.py)
 5. सगरमाथा was under the sea: shells and sea-lily fossils near the summit
 6. ५ घण्टा ४५ मिनेट: why Nepal's clock has 45 minutes
 7. How the height of सगरमाथा was measured from the plains without climbing, and what changed in 2020
