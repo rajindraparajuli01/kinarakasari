@@ -1,0 +1,3 @@
+# after yetichain.sh: the three videos. Restart any time.
+cd /home/user/blend/clips && for k in $(seq 0 25); do [ -s yeti_${k}s.mp4 ] || ffmpeg -v error -y -i yeti_$k.mp4 -filter_complex "[0]crop=1080:1080,split[a][b];[b]scale=270:270,boxblur=12,scale=1920:1920,crop=1080:1920,eq=brightness=-.12[c];[c][a]overlay=0:420" -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p yeti_${k}s.mp4; done
+cd /home/user/kinarakasari/ops/posts/2027-01-04; for x in "yeti long" "yetireel short" "yeti_v short"; do set -- $x; [ -s $1.mp4 ] || TMPD=/home/user/blend python3 ../../video/mkvideo.py $1.json $1.mp4 $2 ne 2>&1 | tail -3; ffmpeg -hide_banner -i $1.mp4 -af ebur128 -f null - 2>&1 | grep -E "Duration|I:" | tail -2; done
